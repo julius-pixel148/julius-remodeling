@@ -2953,6 +2953,34 @@ def about_page
       </div>
     </section>
 
+    <!-- FAQ -->
+    <section class="sheet sec" id="faq" aria-labelledby="faq-t" style="background:var(--paper-2)">
+      <div class="wrap">
+        <div class="faq">
+          <div class="head">
+            <div><p class="eyebrow">FAQ</p><h2 id="faq-t">Common <em>questions.</em></h2></div>
+            <p>Anything else, ask us at your consultation.</p>
+          </div>
+          <div>
+            <details open><summary><span class="mono">01</span>Do you remodel single-family homes?<span class="pm" aria-hidden="true"></span></summary>
+              <p>Yes. Most of our work is in houses across Seattle and the Eastside: kitchens, bathrooms, laundry rooms, flooring, and whole-home remodels. We handle demolition, plumbing, electrical, and mechanical work, and coordinate permits when required.</p></details>
+            <details><summary><span class="mono">02</span>What does "one team, one license, one budget" mean?<span class="pm" aria-hidden="true"></span></summary>
+              <p>Your project runs through one coordinated team under one license, against one budget agreed before demolition. You don't manage separate trades or reconcile separate invoices, and change orders are documented and priced in writing.</p></details>
+            <details><summary><span class="mono">03</span>Can you handle a single room, or only full renovations?<span class="pm" aria-hidden="true"></span></summary>
+              <p>Both. Whether you're renovating a single bathroom or reimagining an entire home, the process is the same: organized, transparent, and carefully executed.</p></details>
+            <details><summary><span class="mono">04</span>What happens at the free consultation?<span class="pm" aria-hidden="true"></span></summary>
+              <p>We meet and discuss your ideas, needs, priorities, and budget. From there we develop the scope, design, material selections, and project plan, and you receive a clear proposal.</p></details>
+            <details><summary><span class="mono">05</span>Do you remodel condos and apartments too?<span class="pm" aria-hidden="true"></span></summary>
+              <p>Yes. We handle the HOA approvals, certificates of insurance, elevator reservations, and work-hour rules that buildings require, before any work starts. <a href="/condo-remodeling" style="text-decoration:underline">See how condo and apartment remodeling works</a>.</p></details>
+            <details><summary><span class="mono">06</span>Are you licensed, insured, and bonded?<span class="pm" aria-hidden="true"></span></summary>
+              <p>Yes. Julius Remodeling Group is a licensed, insured, and bonded Washington general contractor (License JULIURG780NJ), and you can <a href="https://secure.lni.wa.gov/verify/Detail.aspx?UBI=604945953&amp;LIC=JULIURG780NJ&amp;SAW=" target="_blank" rel="noopener" style="text-decoration:underline">verify it with Washington L&amp;I</a>. Our subcontractors are licensed too and held to the same standard of accountability.</p></details>
+            <details><summary><span class="mono">07</span>Do you handle plumbing, electrical, and permits?<span class="pm" aria-hidden="true"></span></summary>
+              <p>Yes. We manage demolition, plumbing, electrical, and mechanical work, and we coordinate permits whenever a project requires them. We also specialize in waterproofing, custom tile, detailed finishes, and fine trim and paint.</p></details>
+          </div>
+        </div>
+      </div>
+    </section>
+
     #{cta_band("Let's talk about <em>your vision.</em>")}
 
     </main>
@@ -3207,6 +3235,53 @@ Dir.glob(File.join(ROOT, "*.html")).sort.each do |path|
 end
 puts "SEO titles, descriptions, canonical links, clean links, and schema applied to #{seo_count} pages"
 
+
+# Real business details written into the HTML (site.js still fills them in too). Search engines and AI crawlers
+# such as GPTBot, ClaudeBot and PerplexityBot read the raw page without running scripts, so "[Phone]" must never ship.
+require "cgi"
+CFG = File.read(File.join(ROOT, "site.js"))[/var CONFIG = \{(.*?)\};/m, 1].to_s.scan(/(\w+):\s*"([^"]*)"/).to_h
+TEL = "tel:+1" + CFG["phone"].to_s.gsub(/\D/, "")[-10..-1].to_s
+Dir[File.join(ROOT, "*.html")].each do |path|
+  t = File.read(path)
+  n = t.gsub(%r{(data-k="(\w+)"[^>]*>)\[[^\]<]+\]}) { CFG[$2] ? "#{$1}#{CGI.escapeHTML(CFG[$2])}" : $& }
+  n = n.gsub(%r{href="tel:"(?=[^>]*data-tel)}, %(href="#{TEL}"))
+  File.write(path, n) if n != t
+end
+left = Dir[File.join(ROOT, "*.html")].select { |f| File.read(f) =~ /data-k="\w+"[^>]*>\[[^\]<]+\]/ }
+puts left.empty? ? "business details written into every page" : "placeholders left in: #{left.map { |f| File.basename(f) }.join(", ")}"
+
+# llms.txt: a plain summary of the business for AI assistants (ChatGPT, Claude, Perplexity, Gemini), per llmstxt.org.
+llms = []
+llms << "# Julius Remodeling Group"
+llms << ""
+llms << "> Family-owned, licensed, bonded, and insured general contractor based in Bellevue, Washington. Kitchen, bathroom, basement, and whole-home remodeling, condo and apartment renovations, home additions, and ADUs across Seattle and the Eastside. Over 15 years of experience, more than 1,500 completed projects, and a 4.98 average rating from 58 reviews."
+llms << ""
+llms << "One team, one license, and one budget agreed before demolition: a single point of contact runs the project, every trade works under the company's license, and change orders are priced in writing."
+llms << ""
+llms << "## Contact"
+llms << "- Phone: #{CFG["phone"]}"
+llms << "- Email: #{CFG["email"]}"
+llms << "- Office: #{CFG["address"]}"
+llms << "- Hours: #{CFG["hours"]}"
+llms << "- Washington general contractor license #{CFG["license"]}: https://secure.lni.wa.gov/verify/Detail.aspx?UBI=604945953&LIC=JULIURG780NJ&SAW="
+llms << "- Free consultation: #{SITE}/consultation"
+llms << "- Google reviews: #{GOOGLE_URL}"
+llms << "- Instagram: https://www.instagram.com/juliusremodeling/"
+llms << "- YouTube: https://www.youtube.com/@Juliusremodelinggroup"
+llms << ""
+llms << "## Services"
+ALL.each { |x| d = SEO[x[:slug]]; llms << "- [#{jtext(x[:name])}](#{SITE}/#{x[:slug]})#{d && d[1] ? ": #{jtext(d[1])}" : ""}" }
+llms << ""
+llms << "## Service areas"
+AREAS.each { |a| llms << "- [Remodeling in #{a[:name]}, WA](#{SITE}/#{a[:slug]})" }
+llms << ""
+llms << "## Company"
+llms << "- [About the company and FAQ](#{SITE}/about)"
+llms << "- [Current specials](#{SITE}/specials)"
+llms << "- [All service areas](#{SITE}/service-areas)"
+llms << "- Repairs and service calls are handled by the sister company Julius Services: https://www.juliusservices.com/"
+File.write(File.join(ROOT, "llms.txt"), llms.join("\n") + "\n")
+puts "wrote llms.txt"
 
 # Cache-busting: every page loads site.css and site.js with a version that changes whenever the file changes,
 # so browsers never mix a new page with an old saved copy of the styles or scripts.
