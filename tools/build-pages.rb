@@ -101,15 +101,30 @@ end
 # and the holiday heading on specials.html. Set on: false after the season and rebuild to remove all of it.
 HOLIDAY = {
   on: true,
-  tag: "Black Friday",
-  eyebrow: "Black Friday &amp; holiday season",
-  hub_lede: "Our Black Friday and holiday season specials are here.",
+  tag: "Christmas sale",
+  eyebrow: "Christmas season &amp; end-of-year sale",
+  hub_lede: "Our Christmas season specials are here, and our end-of-year sale lets you book a 2027 project at 2026 pricing.",
+}
+# ---------------------------------------------------------------- Christmas theme + end-of-year price lock
+# on: true  = red and green top bar on every page, falling snow and a "Merry Christmas" price-lock section on the
+#             home page, the holiday specials in Christmas colors, and the price-lock offer on specials.html.
+# on: false = back to the normal holiday look. Turn it off after the sale ends (deadline below) and rebuild.
+CHRISTMAS = {
+  on: true,
+  deadline: "December 31, 2026",
+  terms: [
+    "Offer valid for remodeling contracts signed by December 31, 2026, for projects scheduled to start in 2027.",
+    "Your contract is priced at our 2026 rates, and that price holds for your 2027 start date.",
+    "A signed contract is required to lock in 2026 pricing.",
+    "Changes to the scope after signing, including change orders, are priced when they are requested.",
+    "Julius Remodeling Group reserves the right to modify or discontinue the promotion, subject to applicable laws and commitments already made.",
+  ],
 }
 # ---------------------------------------------------------------- Thanksgiving theme
 # on: true  = autumn top bar on every page, falling leaves and a "Thankful" section on the home page,
 #             and the holiday specials section in autumn colors.
 # on: false = back to the normal Black Friday look. Change it and rebuild.
-THANKSGIVING = { on: true }
+THANKSGIVING = { on: false }
 TG_LEAF = "M0-13C3-10 4-7 3-4 6-6 9-6 12-5 10-2 8 0 5 1 8 3 9 6 9 9 6 9 3 8 1 6 1 9 0 12 0 14-1 12-1 9-1 6-3 8-6 9-9 9-9 6-8 3-5 1-8 0-10-2-12-5-9-6-6-6-3-4-4-7-3-10 0-13Z"
 def tg_leaves(from = 0, to = 100, count = 16)
   leaves = (0...count).map { |i|
@@ -121,6 +136,84 @@ def tg_leaves(from = 0, to = 100, count = 16)
     %(<i style="left:#{x.round(1)}%;animation-duration:#{dur}s;animation-delay:#{delay}s;--s:#{size}"><svg viewBox="-14 -14 28 30" width="26" height="28"><path d="#{TG_LEAF}" fill="#{color}"/><path d="M0 12v6" stroke="#{color}" stroke-width="1.4"/></svg></i>)
   }.join
   %(<div class="tg-leaves" aria-hidden="true">#{leaves}</div>)
+end
+# Six-armed snowflake: three crossing lines with a small "V" near the end of each arm
+XM_FLAKE = (0...6).map { |k|
+  a = k * Math::PI / 3
+  pt = ->(r, da) { "#{(r * Math.sin(a + da)).round(2)} #{(-r * Math.cos(a + da)).round(2)}" }
+  "M0 0L#{pt.(10, 0)}M#{pt.(6.5, 0)}L#{pt.(9.2, 0.42)}M#{pt.(6.5, 0)}L#{pt.(9.2, -0.42)}"
+}.join
+def xm_snow(from = 0, to = 100, count = 22)
+  flakes = (0...count).map { |i|
+    x = from + ((i * 6.3 + (i.odd? ? 2 : 0)) % 100) * (to - from) / 100.0
+    dur = 13 + (i * 7 % 11)
+    delay = -(i * 1.9 % 18).round(1)
+    size = [0.7, 1.1, 0.5, 0.9, 1.4, 0.6][i % 6]
+    color = i % 5 == 3 ? "#e6cc8f" : "#ffffff"
+    inner = i % 3 == 1 ? %(<circle r="4.5" fill="#{color}"/>) : %(<path d="#{XM_FLAKE}" stroke="#{color}" stroke-width="1.5" stroke-linecap="round" fill="none"/>)
+    %(<i style="left:#{x.round(1)}%;animation-duration:#{dur}s;animation-delay:#{delay}s;--s:#{size}"><svg viewBox="-12 -12 24 24" width="24" height="24">#{inner}</svg></i>)
+  }.join
+  %(<div class="xm-snow" aria-hidden="true">#{flakes}</div>)
+end
+def xm_terms
+  %(<details class="xm-terms"><summary>Price-lock terms</summary><ul>#{CHRISTMAS[:terms].map { |t| "<li>#{t}</li>" }.join}</ul></details>)
+end
+XM_STEPS = [
+  ["01", "Book by Dec 31", "Free consultation, then sign your contract before the year ends."],
+  ["02", "Build in 2027", "Pick a start date that works for you anytime in 2027."],
+  ["03", "Pay 2026 prices", "Your price is locked at our 2026 rates, so next year's increases don't touch your project."],
+]
+def xm_steps
+  %(<ol class="xm-steps">#{XM_STEPS.map { |n, h, p| %(<li><span class="mono">#{n}</span><b>#{h}</b><span>#{p}</span></li>) }.join}</ol>)
+end
+def home_christmas_section
+  <<~HTML.chomp
+    <!-- SEASON -->
+    <section class="xm-home" aria-labelledby="xm-t">
+      #{xm_snow}
+      <div class="wrap">
+        <figure><img src="assets/photos/team-family.jpg?v=2" width="1274" height="1336" loading="lazy" alt="The Julius Remodeling family and team in matching Julius shirts"><figcaption>Merry Christmas, from our family to yours.</figcaption></figure>
+        <div>
+          <p class="eyebrow">Merry Christmas · End-of-year sale</p>
+          <h2 id="xm-t">Book your 2027 project. <em>Keep 2026 pricing.</em></h2>
+          <p>Thinking about a remodel next year? Book it now. Sign your contract by #{CHRISTMAS[:deadline]}, schedule your project for 2027, and lock in our 2026 pricing before next year's rates take effect.</p>
+          #{xm_steps}
+          <div class="acts">
+            <a href="consultation.html" class="btn btn-xm">Lock in 2026 pricing <span class="ar" aria-hidden="true">→</span></a>
+            <a href="specials.html" class="btn btn-line">See our Christmas specials</a>
+          </div>
+          #{xm_terms}
+        </div>
+      </div>
+    </section>
+    <!-- /SEASON -->
+  HTML
+end
+# Price-lock band on specials.html
+def specials_christmas_section
+  return "" unless CHRISTMAS[:on]
+  <<~HTML
+    <section class="xm-home xm-sp" id="price-lock" aria-labelledby="xm-t">
+      #{xm_snow(0, 100, 16)}
+      <div class="wrap xm-one">
+        <div>
+          <p class="eyebrow">End-of-year sale · Ends #{CHRISTMAS[:deadline]}</p>
+          <h2 id="xm-t">Book 2027 now. <em>Pay 2026 prices.</em></h2>
+          <p>Sign your remodeling contract by #{CHRISTMAS[:deadline]} for a project that starts in 2027, and your price stays at our 2026 rates.</p>
+          <div class="acts"><a href="consultation.html" class="btn btn-xm">Lock in 2026 pricing <span class="ar" aria-hidden="true">→</span></a></div>
+          #{xm_terms}
+        </div>
+        #{xm_steps}
+      </div>
+    </section>
+
+  HTML
+end
+# The seasonal section on the home page: Christmas, Thanksgiving, or nothing
+def home_season_section
+  return home_christmas_section if CHRISTMAS[:on]
+  return home_thanks_section.sub("<!-- THANKSGIVING -->", "<!-- SEASON -->").sub("<!-- /THANKSGIVING -->", "<!-- /SEASON -->") if THANKSGIVING[:on]
+  "<!-- SEASON -->\n<!-- /SEASON -->"
 end
 def home_thanks_section
   return "<!-- THANKSGIVING -->\n<!-- /THANKSGIVING -->" unless THANKSGIVING[:on]
@@ -154,6 +247,7 @@ end
 def holiday_bar(current)
   return "" unless HOLIDAY[:on]
   return "" if %w[specials consultation].include?(current.to_s)
+  return %(\n      <a class="hbar xm" href="specials.html"><span class="hb-tag">Merry Christmas</span><span class="hb-long">End-of-year sale: book your 2027 project now and keep 2026 pricing</span><span class="hb-short">Book 2027 at 2026 prices</span><span class="hb-go">See the specials <span aria-hidden="true">→</span></span></a>) if CHRISTMAS[:on]
   return %(\n      <a class="hbar tg" href="specials.html"><span class="hb-tag">Happy Thanksgiving</span><span class="hb-long">Grateful for you. Black Friday specials: up to #{holiday_max_amount} toward finish materials</span><span class="hb-short">Black Friday specials are here</span><span class="hb-go">See the specials <span aria-hidden="true">→</span></span></a>) if THANKSGIVING[:on]
 %(\n      <a class="hbar" href="specials.html"><span class="hb-tag">#{HOLIDAY[:tag]}</span><span class="hb-long">Holiday specials: up to #{holiday_max_amount} toward finish materials for your remodel</span><span class="hb-short">Holiday specials are here</span><span class="hb-go">See the specials <span aria-hidden="true">→</span></span></a>)
 end
@@ -168,13 +262,13 @@ def home_holiday_section
   }.join
   <<~HTML.chomp
     <!-- HOLIDAY -->
-    <section class="hol#{THANKSGIVING[:on] ? " tg" : ""}" aria-labelledby="hol-t">
+    <section class="hol#{CHRISTMAS[:on] ? " xm" : THANKSGIVING[:on] ? " tg" : ""}" aria-labelledby="hol-t">
       <svg class="hol-stars" viewBox="0 0 1320 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">#{stars}</svg>
       <div class="wrap hol-in">
         <div class="hol-copy">
-          <p class="hol-tag"><span>#{HOLIDAY[:tag]}</span><span>#{THANKSGIVING[:on] ? "Thanksgiving week" : "Holiday season"}</span></p>
+          <p class="hol-tag"><span>#{HOLIDAY[:tag]}</span><span>#{CHRISTMAS[:on] ? "Christmas season" : THANKSGIVING[:on] ? "Thanksgiving week" : "Holiday season"}</span></p>
           <h2 id="hol-t">The season for <em>a new space.</em></h2>
-          <p>This holiday season, our specials put real money toward the finish materials for your remodel. Claim one, book your free consultation, and start the new year with the room you've been waiting for.</p>
+          <p>#{CHRISTMAS[:on] ? "This Christmas season, our specials put real money toward the finish materials for your remodel. Claim one, book your free consultation, and start 2027 with the room you've been waiting for, at 2026 prices." : "This holiday season, our specials put real money toward the finish materials for your remodel. Claim one, book your free consultation, and start the new year with the room you've been waiting for."}</p>
           <div class="hol-acts"><a href="specials.html" class="btn btn-brass">Explore the specials <span class="ar" aria-hidden="true">→</span></a><a href="consultation.html" class="btn btn-line">Book a free consultation</a></div>
         </div>
         <div class="hol-tickets">#{tickets}</div>
@@ -259,6 +353,8 @@ end
 # To change the YouTube videos shown, edit YT_VIDEOS (the id is the part after "v=" in the video's address).
 IG_URL = "https://www.instagram.com/juliusremodeling/"
 IG_HANDLE = "@juliusremodeling"
+# Google Business Profile (reviews, map listing)
+GOOGLE_URL = "https://share.google/4Djvtt4BP1Cz9QSX2"
 YT_URL = "https://www.youtube.com/@Juliusremodelinggroup"
 YT_VIDEOS = [
   ["Z-EL9TteaCM", "Kitchen renovation on a budget"],
@@ -267,7 +363,7 @@ YT_VIDEOS = [
 IG_PHOTOS = %w[kitchen-1 bath-1 bath-wetroom kitchen-wood bath-2 laundry]  # keys from PHOTOS
 IG_GLYPH = %(<svg class="ig-glyph" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>)
 YT_GLYPH = %(<svg class="yt-glyph" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg>)
-SOCIAL_STRIP = %(\n        <div class="ig-strip"><p class="l">#{IG_GLYPH}#{YT_GLYPH}Follow along for our latest projects</p><div class="links"><a href="#{IG_URL}" target="_blank" rel="noopener">Instagram #{IG_HANDLE} ↗</a><a href="#{YT_URL}" target="_blank" rel="noopener">YouTube ↗</a></div></div>)
+SOCIAL_STRIP = %(\n        <div class="ig-strip"><p class="l">#{IG_GLYPH}#{YT_GLYPH}Follow along for our latest projects</p><div class="links"><a href="#{IG_URL}" target="_blank" rel="noopener">Instagram #{IG_HANDLE} ↗</a><a href="#{YT_URL}" target="_blank" rel="noopener">YouTube ↗</a><a href="#{GOOGLE_URL}" target="_blank" rel="noopener">Google ↗</a></div></div>)
 
 def home_social_section
   vids = YT_VIDEOS.map { |id, t|
@@ -333,7 +429,7 @@ def footer(home: false, news: true)
           <div><h4 class="mono">Exterior &amp; outdoor</h4><ul>#{li.(EXTERIOR)}</ul></div>
           <div><h4 class="mono">Interior &amp; systems</h4><ul>#{li.(INTERIOR)}</ul></div>
           <div><h4 class="mono"><a href="service-areas.html">Service areas</a></h4><ul>#{li.(AREAS)}</ul></div>
-          <div><h4 class="mono">Contact</h4><ul><li><a href="tel:" data-tel data-k="phone">[Phone]</a></li><li><a href="mailto:ask@juliusremodeling.com" data-mail data-k="email">ask@juliusremodeling.com</a></li><li data-k="hours">[Business hours]</li><li data-k="address">[Address]</li><li><a href="#{LICENSE_URL}" target="_blank" rel="noopener">WA License <span data-k="license">[License #]</span> ↗</a></li><li data-k="insurance">[Insurance details]</li><li><a href="https://www.youtube.com/@Juliusremodelinggroup" target="_blank" rel="noopener">YouTube ↗</a></li><li><a href="#{IG_URL}" target="_blank" rel="noopener">Instagram ↗</a></li></ul></div>
+          <div><h4 class="mono">Contact</h4><ul><li><a href="tel:" data-tel data-k="phone">[Phone]</a></li><li><a href="mailto:ask@juliusremodeling.com" data-mail data-k="email">ask@juliusremodeling.com</a></li><li data-k="hours">[Business hours]</li><li data-k="address">[Address]</li><li><a href="#{LICENSE_URL}" target="_blank" rel="noopener">WA License <span data-k="license">[License #]</span> ↗</a></li><li data-k="insurance">[Insurance details]</li><li><a href="https://www.youtube.com/@Juliusremodelinggroup" target="_blank" rel="noopener">YouTube ↗</a></li><li><a href="#{IG_URL}" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="#{GOOGLE_URL}" target="_blank" rel="noopener">Google reviews ↗</a></li></ul></div>
         </div>
         <div class="legal mono"><span>© 2026 Julius Remodeling Group</span><span class="flinks"><a href="about.html">About us</a><a href="specials.html">Specials</a><a href="newsletter.html">Newsletter</a><a href="terms-and-conditions.html">Terms &amp; Conditions</a><a href="privacy-policy.html">Privacy Policy</a></span><span>Bellevue, WA · Serving Seattle &amp; the Eastside</span></div>
       </div>
@@ -2505,7 +2601,7 @@ end
 #   image:           a photo in assets/photos/ ONLY if you own it or have permission (official press/media kit, or a
 #                    licensed stock photo). nil = a designed gift tile is shown instead.
 GIVEAWAY = {
-  on: true,
+  on: false,  # November 2026 ended. Update for the new month, then set back to true.
   month: "November 2026",
   ends: "2026-11-30T23:59:59-08:00",
   title: "November giveaways. <em>Your next project comes with a little extra fun.</em>",
@@ -2650,7 +2746,8 @@ def specials_jump
   best = PROMOS.map { |pr| pr[:amount].delete("$,").to_i }.max
   gw = GIVEAWAY[:on] ? %(<a class="sp-tile sp-gw" href="#giveaway"><span class="mono">#{GIVEAWAY[:month]} giveaway</span><b>Free gift</b><span class="t">#{GIVEAWAY[:gifts].map { |g| g[:name] }.join(" <i>or</i> ")}</span><span class="go">See the giveaway ↓</span></a>) : ""
   rw = %(<a class="sp-tile sp-rw" href="#rewards"><span class="mono">Booking rewards</span><b>Up to $#{best.to_s.reverse.scan(/\d{1,3}/).join(",").reverse}</b><span class="t">toward finish materials for your kitchen or bathroom</span><span class="go">See the rewards ↓</span></a>)
-  %(<div class="sp-jump">#{gw}#{rw}</div>)
+  xm = CHRISTMAS[:on] ? %(<a class="sp-tile sp-xm" href="#price-lock"><span class="mono">End-of-year sale</span><b>2026 pricing</b><span class="t">on any project booked by #{CHRISTMAS[:deadline]} and built in 2027</span><span class="go">See the price lock ↓</span></a>) : ""
+  %(<div class="sp-jump">#{xm}#{gw}#{rw}</div>)
 end
 
 def promos_hub
@@ -2668,13 +2765,13 @@ def promos_hub
     <section class="dark page-top" aria-labelledby="h1">
       <div class="wrap">
         <p class="eyebrow">#{HOLIDAY[:on] ? HOLIDAY[:eyebrow] : "Specials"}</p>
-        <h1 id="h1">#{HOLIDAY[:on] ? "Holiday <em>specials.</em>" : "Current <em>specials.</em>"}</h1>
+        <h1 id="h1">#{CHRISTMAS[:on] ? "Christmas <em>specials.</em>" : HOLIDAY[:on] ? "Holiday <em>specials.</em>" : "Current <em>specials.</em>"}</h1>
         <p class="lede">#{HOLIDAY[:on] ? HOLIDAY[:hub_lede] + " " : ""}Limited-time offers on remodeling projects across Seattle and the Eastside. Choose an offer to see the details and how to claim it.</p>
         #{specials_jump}
       </div>
     </section>
 
-    #{giveaway_section}<section class="sheet sec rw" id="rewards" aria-labelledby="rw-t">
+    #{specials_christmas_section}#{giveaway_section}<section class="sheet sec rw" id="rewards" aria-labelledby="rw-t">
       <div class="wrap">
         <div class="rw-head">
           <p class="eyebrow">Booking rewards</p>
@@ -2885,17 +2982,19 @@ File.write(File.join(ROOT, "about.html"), about_page)
   s = s.sub(%r{<header class="top[^"]*" id="hdr">.*?</header>}m) { header(cur, home: home) }
   s = s.sub(%r{<footer class="dark">.*?</footer>}m) { footer(home: home) }
   if home
-    if s.include?("<!-- THANKSGIVING -->")
-      s = s.sub(%r{<!-- THANKSGIVING -->.*?<!-- /THANKSGIVING -->}m) { home_thanks_section }
+    if s =~ /<!-- (SEASON|THANKSGIVING) -->/
+      s = s.sub(%r{<!-- (SEASON|THANKSGIVING) -->.*?<!-- /\1 -->}m) { home_season_section }
     else
-      s = s.sub("<!-- HOLIDAY -->") { home_thanks_section + "\n\n<!-- HOLIDAY -->" }
+      s = s.sub("<!-- HOLIDAY -->") { home_season_section + "\n\n<!-- HOLIDAY -->" }
     end
     s = s.sub(%r{\n  <!-- TG-LEAVES -->.*?<!-- /TG-LEAVES -->}m, "")
-    hero_on = %(<section class="hero dark photo tg" aria-labelledby="h1">\n  <!-- TG-LEAVES -->#{tg_leaves(58, 98, 10)}<!-- /TG-LEAVES -->)
-    hero_off = %(<section class="hero dark photo" aria-labelledby="h1">)
-    s = s.sub(%r{<section class="hero dark photo(?: tg)?" aria-labelledby="h1">}) { THANKSGIVING[:on] ? hero_on : hero_off }
-    eb = THANKSGIVING[:on] ? "Happy Thanksgiving" : "Home remodeling"
-    s = s.sub(%r{<p class="eyebrow">(?:Home remodeling|Happy Thanksgiving) · Seattle &amp; the Eastside</p>}) { %(<p class="eyebrow">#{eb} · Seattle &amp; the Eastside</p>) }
+    s = s.sub(%r{\n  <!-- HERO-FX -->.*?<!-- /HERO-FX -->}m, "")
+    hero = if CHRISTMAS[:on] then %(<section class="hero dark photo xm" aria-labelledby="h1">\n  <!-- HERO-FX -->#{xm_snow(52, 98, 14)}<!-- /HERO-FX -->)
+           elsif THANKSGIVING[:on] then %(<section class="hero dark photo tg" aria-labelledby="h1">\n  <!-- HERO-FX -->#{tg_leaves(58, 98, 10)}<!-- /HERO-FX -->)
+           else %(<section class="hero dark photo" aria-labelledby="h1">) end
+    s = s.sub(%r{<section class="hero dark photo(?: tg| xm)?" aria-labelledby="h1">}) { hero }
+    eb = CHRISTMAS[:on] ? "Merry Christmas" : THANKSGIVING[:on] ? "Happy Thanksgiving" : "Home remodeling"
+    s = s.sub(%r{<p class="eyebrow">(?:Home remodeling|Happy Thanksgiving|Merry Christmas) · Seattle &amp; the Eastside</p>}) { %(<p class="eyebrow">#{eb} · Seattle &amp; the Eastside</p>) }
     if s.include?("<!-- HOLIDAY -->")
       s = s.sub(%r{<!-- HOLIDAY -->.*?<!-- /HOLIDAY -->}m) { home_holiday_section }
     else
@@ -3075,7 +3174,7 @@ Dir.glob(File.join(ROOT, "*.html")).sort.each do |path|
         "aggregateRating" => { "@type" => "AggregateRating", "ratingValue" => "4.98", "ratingCount" => "58", "bestRating" => "5" },
         "hasCredential" => { "@type" => "EducationalOccupationalCredential", "credentialCategory" => "Washington State contractor license", "identifier" => "JULIURG780NJ", "recognizedBy" => { "@type" => "GovernmentOrganization", "name" => "Washington State Department of Labor & Industries" } },
         "knowsAbout" => ALL.map { |x| jtext(x[:name]) },
-        "sameAs" => ["https://www.instagram.com/juliusremodeling/", "https://www.youtube.com/@Juliusremodelinggroup"],
+        "sameAs" => ["https://www.instagram.com/juliusremodeling/", "https://www.youtube.com/@Juliusremodelinggroup", GOOGLE_URL],
         "slogan" => "Transforming homes. Elevating lives.",
       }
       "#{$1}#{JSON.generate(biz)}#{$2}"
