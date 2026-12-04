@@ -182,9 +182,9 @@ def home_christmas_section
             <a href="consultation.html" class="btn btn-xm">Lock in 2026 pricing <span class="ar" aria-hidden="true">→</span></a>
             <a href="specials.html" class="btn btn-line">See our Christmas specials</a>
           </div>
-          #{xm_terms}
         </div>
       </div>
+      <div class="wrap xm-fine">#{xm_terms}</div>
     </section>
     <!-- /SEASON -->
   HTML
@@ -201,10 +201,10 @@ def specials_christmas_section
           <h2 id="xm-t">Book 2027 now. <em>Pay 2026 prices.</em></h2>
           <p>Sign your remodeling contract by #{CHRISTMAS[:deadline]} for a project that starts in 2027, and your price stays at our 2026 rates.</p>
           <div class="acts"><a href="consultation.html" class="btn btn-xm">Lock in 2026 pricing <span class="ar" aria-hidden="true">→</span></a></div>
-          #{xm_terms}
         </div>
         #{xm_steps}
       </div>
+      <div class="wrap xm-fine">#{xm_terms}</div>
     </section>
 
   HTML

@@ -1213,3 +1213,12 @@ html.menu-open .top .music{display:grid}
 @media (max-width:860px){.xm-home .wrap,.xm-sp .xm-one{grid-template-columns:1fr}.xm-steps{grid-template-columns:1fr}}
 @media (max-width:640px){.xm-snow i:nth-child(n+10){display:none}.sp-jump{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.xm-snow{display:none}}
+/* Price-lock terms: full-width fine print under the section */
+.xm-home .wrap.xm-fine{display:block;margin-top:clamp(36px,4vw,56px);padding-top:18px;border-top:1px solid rgba(214,184,116,.3)}
+.xm-terms{margin:0;font-size:13.5px}
+.xm-terms summary{display:inline-flex;align-items:center;gap:8px;font:600 11.5px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;list-style:none}
+.xm-terms summary::-webkit-details-marker{display:none}
+.xm-terms summary::after{content:"+";font-size:15px;letter-spacing:0}
+.xm-terms[open] summary::after{content:"–"}
+.xm-terms ul{columns:2 340px;column-gap:48px;display:block;margin:14px 0 0;padding-left:16px}
+.xm-terms li{break-inside:avoid;margin:0 0 8px;line-height:1.55}
