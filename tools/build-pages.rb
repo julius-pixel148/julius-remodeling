@@ -355,6 +355,9 @@ IG_URL = "https://www.instagram.com/juliusremodeling/"
 IG_HANDLE = "@juliusremodeling"
 # Google Business Profile (reviews, map listing)
 GOOGLE_URL = "https://share.google/4Djvtt4BP1Cz9QSX2"
+# Google Business Profile on Maps (place CID). Ties the site to the verified profile in schema, footer and contact links.
+GOOGLE_MAPS = "https://maps.google.com/?cid=3967277286247585445"
+GEO = { "@type" => "GeoCoordinates", "latitude" => 47.6179154, "longitude" => -122.2010982 }
 YT_URL = "https://www.youtube.com/@Juliusremodelinggroup"
 YT_VIDEOS = [
   ["Z-EL9TteaCM", "Kitchen renovation on a budget"],
@@ -429,7 +432,7 @@ def footer(home: false, news: true)
           <div><h4 class="mono">Exterior &amp; outdoor</h4><ul>#{li.(EXTERIOR)}</ul></div>
           <div><h4 class="mono">Interior &amp; systems</h4><ul>#{li.(INTERIOR)}</ul></div>
           <div><h4 class="mono"><a href="service-areas.html">Service areas</a></h4><ul>#{li.(AREAS)}</ul></div>
-          <div><h4 class="mono">Contact</h4><ul><li><a href="tel:" data-tel data-k="phone">[Phone]</a></li><li><a href="mailto:ask@juliusremodeling.com" data-mail data-k="email">ask@juliusremodeling.com</a></li><li data-k="hours">[Business hours]</li><li data-k="address">[Address]</li><li><a href="#{LICENSE_URL}" target="_blank" rel="noopener">WA License <span data-k="license">[License #]</span> ↗</a></li><li data-k="insurance">[Insurance details]</li><li><a href="https://www.youtube.com/@Juliusremodelinggroup" target="_blank" rel="noopener">YouTube ↗</a></li><li><a href="#{IG_URL}" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="#{GOOGLE_URL}" target="_blank" rel="noopener">Google reviews ↗</a></li></ul></div>
+          <div><h4 class="mono">Contact</h4><ul><li><a href="tel:" data-tel data-k="phone">[Phone]</a></li><li><a href="mailto:ask@juliusremodeling.com" data-mail data-k="email">ask@juliusremodeling.com</a></li><li data-k="hours">[Business hours]</li><li><a href="#{GOOGLE_MAPS}" target="_blank" rel="noopener" data-k="address">[Address]</a></li><li><a href="#{LICENSE_URL}" target="_blank" rel="noopener">WA License <span data-k="license">[License #]</span> ↗</a></li><li data-k="insurance">[Insurance details]</li><li><a href="https://www.youtube.com/@Juliusremodelinggroup" target="_blank" rel="noopener">YouTube ↗</a></li><li><a href="#{IG_URL}" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="#{GOOGLE_URL}" target="_blank" rel="noopener">Google reviews ↗</a></li></ul></div>
         </div>
         <div class="legal mono"><span>© 2026 Julius Remodeling Group</span><span class="flinks"><a href="about.html">About us</a><a href="specials.html">Specials</a><a href="newsletter.html">Newsletter</a><a href="terms-and-conditions.html">Terms &amp; Conditions</a><a href="privacy-policy.html">Privacy Policy</a></span><span>Bellevue, WA · Serving Seattle &amp; the Eastside</span></div>
       </div>
@@ -2127,7 +2130,7 @@ def tail_html
   %(<nav class="mbar" aria-label="Quick actions"><a href="tel:" data-tel class="f-call"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg><span>Call <span class="num" data-k="phone">(425) 699-9636</span></span></a><a href="consultation.html" class="f-cta">Free consultation <span aria-hidden="true">→</span></a></nav>\n\n<script src="site.js"></script>\n</body>\n</html>\n)
 end
 
-LD_BUSINESS = ->(area, url) { %({"@context":"https://schema.org","@type":"GeneralContractor","name":"Julius Remodeling Group","image":"https://www.juliusremodeling.com/assets/logo.jpg","telephone":"+1-425-699-9636","url":"#{url}","address":{"@type":"PostalAddress","streetAddress":"800 Bellevue Way NE, Suite 500","addressLocality":"Bellevue","addressRegion":"WA","postalCode":"98004","addressCountry":"US"},"areaServed":#{area},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.98","ratingCount":"58","bestRating":"5"}}) }
+LD_BUSINESS = ->(area, url) { %({"@context":"https://schema.org","@type":"GeneralContractor","@id":"https://www.juliusremodeling.com/#business","name":"Julius Remodeling Group","hasMap":"#{GOOGLE_MAPS}","image":"https://www.juliusremodeling.com/assets/logo.jpg","telephone":"+1-425-699-9636","url":"#{url}","address":{"@type":"PostalAddress","streetAddress":"800 Bellevue Way NE, Suite 500","addressLocality":"Bellevue","addressRegion":"WA","postalCode":"98004","addressCountry":"US"},"areaServed":#{area},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.98","ratingCount":"58","bestRating":"5"}}) }
 
 # Home page "Services" list: entries 06 onward, one per service group after Remodeling.
 HOME_SVC_BLURBS = {
@@ -3202,7 +3205,8 @@ Dir.glob(File.join(ROOT, "*.html")).sort.each do |path|
         "aggregateRating" => { "@type" => "AggregateRating", "ratingValue" => "4.98", "ratingCount" => "58", "bestRating" => "5" },
         "hasCredential" => { "@type" => "EducationalOccupationalCredential", "credentialCategory" => "Washington State contractor license", "identifier" => "JULIURG780NJ", "recognizedBy" => { "@type" => "GovernmentOrganization", "name" => "Washington State Department of Labor & Industries" } },
         "knowsAbout" => ALL.map { |x| jtext(x[:name]) },
-        "sameAs" => ["https://www.instagram.com/juliusremodeling/", "https://www.youtube.com/@Juliusremodelinggroup", GOOGLE_URL],
+        "sameAs" => ["https://www.instagram.com/juliusremodeling/", "https://www.youtube.com/@Juliusremodelinggroup", GOOGLE_MAPS, GOOGLE_URL],
+        "hasMap" => GOOGLE_MAPS, "geo" => GEO,
         "slogan" => "Transforming homes. Elevating lives.",
       }
       "#{$1}#{JSON.generate(biz)}#{$2}"
@@ -3265,7 +3269,7 @@ llms << "- Office: #{CFG["address"]}"
 llms << "- Hours: #{CFG["hours"]}"
 llms << "- Washington general contractor license #{CFG["license"]}: https://secure.lni.wa.gov/verify/Detail.aspx?UBI=604945953&LIC=JULIURG780NJ&SAW="
 llms << "- Free consultation: #{SITE}/consultation"
-llms << "- Google reviews: #{GOOGLE_URL}"
+llms << "- Google Business Profile (map and reviews): #{GOOGLE_MAPS}"
 llms << "- Instagram: https://www.instagram.com/juliusremodeling/"
 llms << "- YouTube: https://www.youtube.com/@Juliusremodelinggroup"
 llms << ""
