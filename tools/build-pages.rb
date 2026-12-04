@@ -356,6 +356,7 @@ IG_HANDLE = "@juliusremodeling"
 # Google Business Profile (reviews, map listing)
 GOOGLE_URL = "https://share.google/4Djvtt4BP1Cz9QSX2"
 # Google Business Profile on Maps (place CID). Ties the site to the verified profile in schema, footer and contact links.
+GOOGLE_REVIEW = "https://g.page/r/CaVWQxysmQ43EBM/review"  # "Leave us a review" form on the Google Business Profile
 GOOGLE_MAPS = "https://maps.google.com/?cid=3967277286247585445"
 GEO = { "@type" => "GeoCoordinates", "latitude" => 47.6179154, "longitude" => -122.2010982 }
 YT_URL = "https://www.youtube.com/@Juliusremodelinggroup"
@@ -366,7 +367,7 @@ YT_VIDEOS = [
 IG_PHOTOS = %w[kitchen-1 bath-1 bath-wetroom kitchen-wood bath-2 laundry]  # keys from PHOTOS
 IG_GLYPH = %(<svg class="ig-glyph" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>)
 YT_GLYPH = %(<svg class="yt-glyph" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg>)
-SOCIAL_STRIP = %(\n        <div class="ig-strip"><p class="l">#{IG_GLYPH}#{YT_GLYPH}Follow along for our latest projects</p><div class="links"><a href="#{IG_URL}" target="_blank" rel="noopener">Instagram #{IG_HANDLE} ↗</a><a href="#{YT_URL}" target="_blank" rel="noopener">YouTube ↗</a><a href="#{GOOGLE_URL}" target="_blank" rel="noopener">Google ↗</a></div></div>)
+SOCIAL_STRIP = %(\n        <div class="ig-strip"><p class="l">#{IG_GLYPH}#{YT_GLYPH}Follow along for our latest projects</p><div class="links"><a href="#{IG_URL}" target="_blank" rel="noopener">Instagram #{IG_HANDLE} ↗</a><a href="#{YT_URL}" target="_blank" rel="noopener">YouTube ↗</a><a href="#{GOOGLE_MAPS}" target="_blank" rel="noopener">Google ↗</a><a href="#{GOOGLE_REVIEW}" target="_blank" rel="noopener">Leave us a review ★</a></div></div>)
 
 def home_social_section
   vids = YT_VIDEOS.map { |id, t|
@@ -3270,6 +3271,7 @@ llms << "- Hours: #{CFG["hours"]}"
 llms << "- Washington general contractor license #{CFG["license"]}: https://secure.lni.wa.gov/verify/Detail.aspx?UBI=604945953&LIC=JULIURG780NJ&SAW="
 llms << "- Free consultation: #{SITE}/consultation"
 llms << "- Google Business Profile (map and reviews): #{GOOGLE_MAPS}"
+llms << "- Leave a Google review: #{GOOGLE_REVIEW}"
 llms << "- Instagram: https://www.instagram.com/juliusremodeling/"
 llms << "- YouTube: https://www.youtube.com/@Juliusremodelinggroup"
 llms << ""

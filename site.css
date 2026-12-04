@@ -1291,6 +1291,7 @@ html.menu-open .top .music{display:grid}
 .h-stars{color:var(--brass);letter-spacing:.25em}
 .h-quote-sm{margin:0;padding-top:24px;border-top:1px solid var(--rule)}
 .h-quote-sm blockquote{margin:0;font-size:18px}
+.h-rev-acts{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px}
 @media (max-width:860px){.h-rev-in{grid-template-columns:1fr}}
 /* follow along */
 .h-social{padding-top:clamp(72px,8vw,120px);padding-bottom:clamp(72px,8vw,120px)}
