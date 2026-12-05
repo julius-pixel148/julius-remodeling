@@ -589,9 +589,10 @@ dialog.claim::backdrop{background:rgba(14,13,11,.78)}
 .claim .x{flex:none;width:44px;height:44px;border:0;background:none;color:var(--ink);font:400 30px/1 var(--body);cursor:pointer;border-radius:2px}
 .claim .x:hover{background:var(--stone)}
 /* GoHighLevel hides the form until it reports ready; keep it visible so the pop-up is never blank */
-.claim iframe{display:block!important;position:static!important;width:100%;border:0;min-height:320px;opacity:1!important;visibility:visible!important;pointer-events:auto!important}
-.claim .fallback{padding:10px 24px 22px;font-size:14px;color:var(--muted);text-align:center}
-.claim .fallback a{text-decoration:underline}
+.claim .claim-form{padding:4px 26px 28px;gap:24px}
+.claim .claim-form .ef-sub{margin:0}
+.claim .claim-done{padding:4px 26px 30px}
+@media (max-width:520px){.claim .claim-form,.claim .claim-done{padding-left:18px;padding-right:18px}.claim .hd{padding-left:18px}}
 html:has(dialog.claim[open]){overflow:hidden}
 
 /* ===== Before & after, and the shower build series (bathroom page) ===== */

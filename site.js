@@ -58,18 +58,14 @@ var CONFIG = {
     var s = document.createElement("span"); s.className = "sr-only"; s.textContent = " (opens in a new tab)"; a.appendChild(s);
   });
 
-  // Offer pages: "Claim this discount" buttons open that page's form in a pop-up
+  // Offer pages: "Claim this offer" buttons open that page's claim form in a pop-up
   var claim = document.getElementById("claim");
   if (claim && claim.showModal) {
     document.querySelectorAll("[data-claim]").forEach(function(b){
       b.addEventListener("click", function(e){
         e.preventDefault(); claim.showModal();
-        // Load the form the first time the pop-up opens, so GoHighLevel's script can size it while it is visible
-        var f = claim.querySelector("iframe[data-src]");
-        if (f) {
-          f.src = f.getAttribute("data-src"); f.removeAttribute("data-src");
-          var s = document.createElement("script"); s.src = "https://link.msgsndr.com/js/form_embed.js"; document.body.appendChild(s);
-        }
+        var first = claim.querySelector("form:not([hidden]) input[name=first]");
+        if (first) first.focus();
       });
     });
     claim.querySelector(".x").addEventListener("click", function(){ claim.close(); });
@@ -341,6 +337,64 @@ if (hdrWrap) {
     box.classList.toggle("wide", !!src.dataset.full);
     box.showModal();
   }));
+})();
+
+// Offer claim form (in the pop-up on each offer page): check the answers, send the claim to the CRM
+// tagged with the offer, then show the thank-you.
+(() => {
+  const form = document.querySelector("[data-claim-form]");
+  if (!form) return;
+  const done = form.parentElement.querySelector("[data-done]");
+  const err = form.querySelector("[data-err]");
+  const val = (name) => (form.elements[name]?.value || "").trim();
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    form.querySelectorAll(".bad").forEach((x) => x.classList.remove("bad"));
+    const missing = [];
+    for (const [k, label] of [["first", "your first name"], ["last", "your last name"], ["phone", "a phone number"], ["email", "an email address"]]) {
+      if (!val(k)) { form.elements[k].classList.add("bad"); missing.push(label); }
+    }
+    if (val("email") && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val("email"))) { form.elements.email.classList.add("bad"); missing.push("a valid email address"); }
+    if (val("phone") && val("phone").replace(/\D/g, "").length < 10) { form.elements.phone.classList.add("bad"); missing.push("a full phone number"); }
+    if (missing.length) {
+      err.textContent = `Please add ${[...new Set(missing)].join(", ")}.`;
+      err.hidden = false;
+      form.querySelector(".bad")?.focus();
+      return;
+    }
+    err.hidden = true;
+    const trade = form.dataset.trade;
+    const btn = form.querySelector('button[type="submit"]');
+    const label = btn.innerHTML;
+    btn.disabled = true;
+    btn.textContent = "Sending…";
+    fetch(form.dataset.endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: `${val("first")} ${val("last")}`, phone: val("phone"), email: val("email"), address: val("address"),
+        timing: form.elements.timing.value, contact: form.elements.contact.value,
+        projects: [{ type: trade, desc: val("desc") || `${trade} remodel` }],
+        promo: form.dataset.promo, website: val("website"), page: location.pathname,
+      }),
+    })
+      .then((r) => r.json().catch(() => ({})).then((j) => ({ ok: r.ok && j.ok, error: j.error })))
+      .catch(() => ({ ok: false }))
+      .then((res) => {
+        btn.disabled = false;
+        btn.innerHTML = label;
+        if (!res.ok) {
+          err.textContent = `${res.error || "We couldn't send your claim."} You can also call us at (425) 699-9636.`;
+          err.hidden = false;
+          return;
+        }
+        done.querySelector("[data-name]").textContent = `${val("first")}.`;
+        form.hidden = true;
+        done.hidden = false;
+        done.focus();
+        if (window.dataLayer) window.dataLayer.push({ event: "offer_claim", offer: form.dataset.promo });
+      });
+  });
 })();
 
 // Estimate request form: add/remove projects, check the answers, show a thank-you summary.

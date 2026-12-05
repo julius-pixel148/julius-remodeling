@@ -2508,11 +2508,12 @@ end
 # ---------------------------------------------------------------- promotions
 # To add, change, or remove a deal, edit this list and run: ruby tools/build-pages.rb .
 # Each deal gets its own page (<slug>.html) and a card on specials.html.
-# form_id is that deal's GoHighLevel form; it opens in a pop-up from the "Claim this offer" buttons on that page only.
+# The "Claim this offer" buttons open the site's own short form in a pop-up. It sends the claim to the CRM
+# (juliusmanagement.com/api/leads) tagged with promo_key, which must match a key in the CRM's lib/crm/promos.ts.
 PROMOS = [
-  { slug: "bathroom-remodel-offer", amount: "$1,500", project: "bathroom remodel", label: "Bathroom remodeling", service: "bathroom-remodeling", form_id: "zVU6tpjeGSNDg2uBhzmy", form_name: "$1500 Discount Bathroom Remodeling", form_height: 720,
+  { slug: "bathroom-remodel-offer", amount: "$1,500", project: "bathroom remodel", label: "Bathroom remodeling", service: "bathroom-remodeling", promo_key: "bath-1500", trade: "Bathroom", example: "I'd like to convert my tub to a shower. I also have a leak under the vanity.",
     blurb: "Get $1,500 toward the finish materials for a full bathroom remodel, such as tile, vanity, fixtures, and lighting. One team handles the whole job." },
-  { slug: "kitchen-remodel-offer",  amount: "$1,000", project: "kitchen remodel",  label: "Kitchen remodeling",  service: "kitchen-remodeling", form_id: "sV78tURz979hTq0AppZt", form_name: "$1000 Off Kitchen Upgrade", form_height: 400,
+  { slug: "kitchen-remodel-offer",  amount: "$1,000", project: "kitchen remodel",  label: "Kitchen remodeling",  service: "kitchen-remodeling", promo_key: "kitchen-1000", trade: "Kitchen", example: "I'd like new countertops and a backsplash, and to replace the old cabinets.",
     blurb: "Get $1,000 toward the finish materials for a kitchen remodel, such as countertops, backsplash tile, flooring, and lighting. One team handles the whole job." },
 ]
 # Countdown timer from GoHighLevel. Change the timerId here to use a different timer.
@@ -2522,8 +2523,47 @@ def promo_ld(name, slug)
   %({"@context":"https://schema.org","@type":"WebPage","name":"#{name}","url":"https://www.juliusremodeling.com/#{slug}","publisher":{"@type":"Organization","name":"Julius Remodeling Group"}})
 end
 
+# The claim form inside the pop-up. site.js sends it to the CRM and shows the thank-you.
+def promo_form(pr)
+  timing = ["As soon as possible", "1–3 months", "3–6 months", "Just planning"]
+  contact = %w[Call Text Email]
+  chips = ->(name, values, checked = nil) { values.map { |v| %(<label><input type="radio" name="#{name}" value="#{v}"#{v == checked ? " checked" : ""}><span>#{v}</span></label>) }.join }
+  <<~HTML.strip
+    <form class="ef claim-form" data-claim-form data-promo="#{pr[:promo_key]}" data-trade="#{pr[:trade]}" data-endpoint="https://www.juliusmanagement.com/api/leads" novalidate>
+        <p class="ef-sub">Send this and we'll contact you within one business day to set up your free consultation. No obligation.</p>
+        <div class="ef-grid">
+          <label class="field"><span class="mono">First name *</span><input name="first" autocomplete="given-name" required></label>
+          <label class="field"><span class="mono">Last name *</span><input name="last" autocomplete="family-name" required></label>
+          <label class="field"><span class="mono">Phone *</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(206) 555-0123" required></label>
+          <label class="field"><span class="mono">Email *</span><input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+          <label class="field ef-wide"><span class="mono">Project address or city</span><input name="address" autocomplete="street-address" placeholder="Street, city, or ZIP code"></label>
+        </div>
+        <div class="ef-q"><span class="mono">When would you like to start?</span>
+          <div class="ef-chips" role="radiogroup" aria-label="When would you like to start?">#{chips.("timing", timing)}</div>
+        </div>
+        <label class="field"><span class="mono">About your #{pr[:project]} <i>(optional)</i></span>
+          <textarea name="desc" rows="3" placeholder="For example: #{pr[:example]}"></textarea></label>
+        <div class="ef-q"><span class="mono">Best way to reach you</span>
+          <div class="ef-chips" role="radiogroup" aria-label="Best way to reach you">#{chips.("contact", contact, "Call")}</div>
+        </div>
+        <label class="ef-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <p class="ef-err" data-err role="alert" hidden></p>
+        <div class="ef-foot">
+          <button type="submit" class="btn btn-ink">Claim my #{pr[:amount]} offer <span class="ar" aria-hidden="true">→</span></button>
+          <p class="ef-fine">Terms and conditions apply. We never share your information.</p>
+        </div>
+      </form>
+      <div class="ef-done claim-done" data-done hidden tabindex="-1">
+        <p class="eyebrow">Offer claimed</p>
+        <h2>Thank you, <em data-name></em></h2>
+        <p>Your claim for #{pr[:amount]} toward finish materials is in. We'll contact you within one business day to set up your free consultation.</p>
+        <p class="ef-fine">Need us sooner? Call <a href="tel:+14256999636">(425) 699-9636</a>.</p>
+      </div>
+  HTML
+end
+
 def promo_page(pr)
-  form_url = "https://api.leadconnectorhq.com/widget/form/#{pr[:form_id]}"
+  form_url = "consultation.html" # used only if the pop-up can't open
   band = cta_band("Ready for #{pr[:amount]} <em>toward finish materials?</em>").sub(%(<a href="consultation.html" class="btn btn-night">Book a free consultation), %(<a href="#{form_url}" data-claim class="btn btn-night">Claim this offer))
   title = "#{pr[:amount]} Toward Finish Materials for Your #{pr[:project].split.map(&:capitalize).join(' ')}"
   <<~HTML
@@ -2580,23 +2620,7 @@ def promo_page(pr)
         <div><span class="mono">Limited-time offer</span><h2 id="claim-t">#{pr[:amount]} toward finish materials</h2></div>
         <button type="button" class="x" aria-label="Close">×</button>
       </div>
-      <iframe
-        data-src="#{form_url}"
-        id="inline-#{pr[:form_id]}"
-        data-layout="{'id':'INLINE'}"
-        data-trigger-type="alwaysShow"
-        data-trigger-value=""
-        data-activation-type="alwaysActivated"
-        data-activation-value=""
-        data-deactivation-type="neverDeactivate"
-        data-deactivation-value=""
-        data-form-name="#{pr[:form_name]}"
-        data-height="#{pr[:form_height]}"
-        data-layout-iframe-id="inline-#{pr[:form_id]}"
-        data-form-id="#{pr[:form_id]}"
-        style="height:#{pr[:form_height]}px;min-height:#{pr[:form_height]}px"
-        title="#{pr[:form_name]}"></iframe>
-      <p class="fallback">Form not loading? <a href="#{form_url}" target="_blank" rel="noopener">Open it in a new tab</a> or call us.</p>
+      #{promo_form(pr)}
     </dialog>
 
     #{tail_html}
