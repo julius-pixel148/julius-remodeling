@@ -323,3 +323,22 @@ if (hdrWrap) {
   frame.parentNode.insertBefore(box, frame);
   try { var u = new URL(frame.src); u.searchParams.set("upgrades", type + ": " + items.join(", ")); frame.src = u.toString(); } catch(e){}
 })();
+
+// Process timeline: click a portal screen to see it full size.
+(() => {
+  const opens = document.querySelectorAll(".pp-open");
+  if (!opens.length || typeof HTMLDialogElement === "undefined") return;
+  const box = document.createElement("dialog");
+  box.className = "pp-box";
+  box.innerHTML = '<img alt=""><button type="button" aria-label="Close">×</button>';
+  document.body.appendChild(box);
+  const img = box.querySelector("img");
+  box.addEventListener("click", () => box.close());
+  opens.forEach((b) => b.addEventListener("click", () => {
+    const src = b.querySelector("img");
+    img.src = src.dataset.full || src.currentSrc || src.src;
+    img.alt = src.alt;
+    box.classList.toggle("wide", !!src.dataset.full);
+    box.showModal();
+  }));
+})();
