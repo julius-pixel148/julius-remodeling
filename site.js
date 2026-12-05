@@ -342,3 +342,90 @@ if (hdrWrap) {
     box.showModal();
   }));
 })();
+
+// Estimate request form: add/remove projects, check the answers, show a thank-you summary.
+(() => {
+  const form = document.getElementById("estimate-form");
+  if (!form) return;
+  const card = form.closest(".ef-card");
+  const list = form.querySelector("[data-projects]");
+  const tpl = card.querySelector("#ef-project");
+  const err = form.querySelector("[data-err]");
+  let n = 0;
+  const relabel = () => list.querySelectorAll(".ef-proj").forEach((p, i) => (p.querySelector("[data-label]").textContent = `Project ${i + 1}`));
+  const add = (focus) => {
+    n++;
+    const node = tpl.content.firstElementChild.cloneNode(true);
+    node.querySelectorAll(".ef-types input").forEach((r) => (r.name = `type-${n}`));
+    node.querySelector("[data-rm]").addEventListener("click", () => { node.remove(); relabel(); });
+    list.appendChild(node);
+    relabel();
+    if (focus) node.querySelector(".ef-types input").focus();
+  };
+  add(false);
+  form.querySelector("[data-add]").addEventListener("click", () => add(true));
+
+  const val = (name) => (form.elements[name]?.value || "").trim();
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    form.querySelectorAll(".bad").forEach((x) => x.classList.remove("bad"));
+    const projects = [...list.querySelectorAll(".ef-proj")].map((p) => ({
+      el: p,
+      type: p.querySelector(".ef-types input:checked")?.value || "",
+      desc: p.querySelector("[data-desc]").value.trim(),
+    }));
+    const missing = [];
+    projects.forEach((p) => { if (!p.desc) { p.el.querySelector("[data-desc]").classList.add("bad"); missing.push("a description of the work"); } });
+    for (const [k, label] of [["first", "your first name"], ["last", "your last name"], ["phone", "a phone number"], ["email", "an email address"]]) {
+      if (!val(k)) { form.elements[k].classList.add("bad"); missing.push(label); }
+    }
+    if (val("email") && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val("email"))) { form.elements.email.classList.add("bad"); missing.push("a valid email address"); }
+    if (val("phone") && val("phone").replace(/\D/g, "").length < 10) { form.elements.phone.classList.add("bad"); missing.push("a full phone number"); }
+    if (missing.length) {
+      err.textContent = `Please add ${[...new Set(missing)].join(", ")}.`;
+      err.hidden = false;
+      form.querySelector(".bad")?.focus();
+      return;
+    }
+    err.hidden = true;
+    const data = {
+      name: `${val("first")} ${val("last")}`, phone: val("phone"), email: val("email"),
+      address: val("address"), home: form.elements.home.value, timing: form.elements.timing.value,
+      budget: form.elements.budget.value, contact: form.elements.contact.value, source: val("source"),
+      projects: projects.map(({ type, desc }) => ({ type, desc })),
+    };
+    const btn = form.querySelector('button[type="submit"]');
+    const label = btn.innerHTML;
+    btn.disabled = true;
+    btn.textContent = "Sending…";
+    fetch(form.dataset.endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...data, website: val("website"), page: location.pathname }),
+    })
+      .then((r) => r.json().catch(() => ({})).then((j) => ({ ok: r.ok && j.ok, error: j.error })))
+      .catch(() => ({ ok: false }))
+      .then((res) => {
+        btn.disabled = false;
+        btn.innerHTML = label;
+        if (!res.ok) {
+          err.textContent = `${res.error || "We couldn't send your request."} You can also call us at (425) 699-9636.`;
+          err.hidden = false;
+          return;
+        }
+        const done = card.querySelector("[data-done]");
+        done.querySelector("[data-name]").textContent = `${val("first")}.`;
+        const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+        const rows = [
+          ...data.projects.map((p, i) => [`Project ${i + 1}`, `${p.type ? p.type + ": " : ""}${p.desc}`]),
+          ["Address", data.address], ["Home", data.home], ["Start", data.timing], ["Budget", data.budget],
+          ["Contact", `${data.phone} · ${data.email} · prefers ${data.contact.toLowerCase()}`],
+        ].filter(([, v]) => v);
+        done.querySelector("[data-sum]").innerHTML = rows.map(([k, v]) => `<li><b>${esc(k)}</b><span>${esc(v)}</span></li>`).join("");
+        form.hidden = true;
+        done.hidden = false;
+        done.focus();
+        done.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+  });
+})();
