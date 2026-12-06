@@ -1836,7 +1836,7 @@ def page(pg)
         <dl class="creds">
           <div><dt class="mono">License</dt><dd>WA <span data-k="license">[License #]</span></dd></div>
           <div><dt class="mono">Insurance</dt><dd data-k="insurance">[Insurance details]</dd></div>
-          <div><dt class="mono">Rating</dt><dd>4.98 ★ from 58 reviews</dd></div>
+          <div><dt class="mono">Rating</dt><dd>4.98 ★ from 76 reviews</dd></div>
           <div><dt class="mono">Projects completed</dt><dd>1,500+</dd></div>
         </dl>
       </div>
@@ -1880,7 +1880,7 @@ def page(pg)
         <figure class="quote">
           <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
           <blockquote style="margin:0"><p>“#{q[0]}”</p></blockquote>
-          <figcaption><cite><b>#{q[1]}</b> · #{q[2]} · <a href="index.html#reviews" style="text-decoration:underline">4.98 average from 58 reviews</a></cite></figcaption>
+          <figcaption><cite><b>#{q[1]}</b> · #{q[2]} · <a href="index.html#reviews" style="text-decoration:underline">4.98 average from 76 reviews</a></cite></figcaption>
         </figure>
       </div>
     </section>
@@ -2136,7 +2136,7 @@ def tail_html
   %(<nav class="mbar" aria-label="Quick actions"><a href="tel:" data-tel class="f-call"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg><span>Call <span class="num" data-k="phone">(425) 699-9636</span></span></a><a href="consultation.html" class="f-cta">Free consultation <span aria-hidden="true">→</span></a></nav>\n\n<script src="site.js"></script>\n</body>\n</html>\n)
 end
 
-LD_BUSINESS = ->(area, url) { %({"@context":"https://schema.org","@type":"GeneralContractor","@id":"https://www.juliusremodeling.com/#business","name":"Julius Remodeling Group","hasMap":"#{GOOGLE_MAPS}","image":"https://www.juliusremodeling.com/assets/logo.jpg","telephone":"+1-425-699-9636","url":"#{url}","address":{"@type":"PostalAddress","streetAddress":"800 Bellevue Way NE, Suite 500","addressLocality":"Bellevue","addressRegion":"WA","postalCode":"98004","addressCountry":"US"},"areaServed":#{area},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.98","ratingCount":"58","bestRating":"5"}}) }
+LD_BUSINESS = ->(area, url) { %({"@context":"https://schema.org","@type":"GeneralContractor","@id":"https://www.juliusremodeling.com/#business","name":"Julius Remodeling Group","hasMap":"#{GOOGLE_MAPS}","image":"https://www.juliusremodeling.com/assets/logo.jpg","telephone":"+1-425-699-9636","url":"#{url}","address":{"@type":"PostalAddress","streetAddress":"800 Bellevue Way NE, Suite 500","addressLocality":"Bellevue","addressRegion":"WA","postalCode":"98004","addressCountry":"US"},"areaServed":#{area},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.98","ratingCount":"76","bestRating":"5"}}) }
 
 # Home page "Services" list: entries 06 onward, one per service group after Remodeling.
 HOME_SVC_BLURBS = {
@@ -2197,7 +2197,7 @@ def city_page(area)
         <dl class="creds">
           <div><dt class="mono">License</dt><dd>WA <span data-k="license">[License #]</span></dd></div>
           <div><dt class="mono">Insurance</dt><dd data-k="insurance">[Insurance details]</dd></div>
-          <div><dt class="mono">Rating</dt><dd>4.98 ★ from 58 reviews</dd></div>
+          <div><dt class="mono">Rating</dt><dd>4.98 ★ from 76 reviews</dd></div>
           <div><dt class="mono">Office</dt><dd>Bellevue Way NE, Bellevue</dd></div>
         </dl>
       </div>
@@ -2256,7 +2256,7 @@ def city_page(area)
         <figure class="quote">
           <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
           <blockquote style="margin:0"><p>“#{q[0]}”</p></blockquote>
-          <figcaption><cite><b>#{q[1]}</b> · #{q[2]} · <a href="index.html#reviews" style="text-decoration:underline">4.98 average from 58 reviews</a></cite></figcaption>
+          <figcaption><cite><b>#{q[1]}</b> · #{q[2]} · <a href="index.html#reviews" style="text-decoration:underline">4.98 average from 76 reviews</a></cite></figcaption>
         </figure>
       </div>
     </section>
@@ -3232,7 +3232,7 @@ Dir.glob(File.join(ROOT, "*.html")).sort.each do |path|
         "address" => { "@type" => "PostalAddress", "streetAddress" => "800 Bellevue Way NE, Suite 500", "addressLocality" => "Bellevue", "addressRegion" => "WA", "postalCode" => "98004", "addressCountry" => "US" },
         "openingHours" => ["Mo-Fr 09:00-17:00", "Su 10:00-15:00"],
         "areaServed" => CITY_LD,
-        "aggregateRating" => { "@type" => "AggregateRating", "ratingValue" => "4.98", "ratingCount" => "58", "bestRating" => "5" },
+        "aggregateRating" => { "@type" => "AggregateRating", "ratingValue" => "4.98", "ratingCount" => "76", "bestRating" => "5" },
         "hasCredential" => { "@type" => "EducationalOccupationalCredential", "credentialCategory" => "Washington State contractor license", "identifier" => "JULIURG780NJ", "recognizedBy" => { "@type" => "GovernmentOrganization", "name" => "Washington State Department of Labor & Industries" } },
         "knowsAbout" => ALL.map { |x| jtext(x[:name]) },
         "sameAs" => ["https://www.instagram.com/juliusremodeling/", "https://www.youtube.com/@Juliusremodelinggroup", GOOGLE_MAPS, GOOGLE_URL] + PROFILES.map(&:last),
@@ -3288,7 +3288,7 @@ puts left.empty? ? "business details written into every page" : "placeholders le
 llms = []
 llms << "# Julius Remodeling Group"
 llms << ""
-llms << "> Family-owned, licensed, bonded, and insured general contractor based in Bellevue, Washington. Kitchen, bathroom, basement, and whole-home remodeling, condo and apartment renovations, home additions, and ADUs across Seattle and the Eastside. Over 15 years of experience, more than 1,500 completed projects, and a 4.98 average rating from 58 reviews."
+llms << "> Family-owned, licensed, bonded, and insured general contractor based in Bellevue, Washington. Kitchen, bathroom, basement, and whole-home remodeling, condo and apartment renovations, home additions, and ADUs across Seattle and the Eastside. Over 15 years of experience, more than 1,500 completed projects, and a 4.98 average rating from 76 reviews."
 llms << ""
 llms << "One team, one license, and one budget agreed before demolition: a single point of contact runs the project, every trade works under the company's license, and change orders are priced in writing."
 llms << ""

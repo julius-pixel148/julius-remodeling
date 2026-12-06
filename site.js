@@ -339,6 +339,39 @@ if (hdrWrap) {
   }));
 })();
 
+// Home page reviews: one at a time, next every 9 seconds; arrows, pause, and it stops while you hover or read.
+(() => {
+  const box = document.querySelector("[data-reviews]");
+  if (!box) return;
+  const items = [...box.querySelectorAll("[data-rv]")];
+  const num = box.querySelector("[data-rv-n]");
+  const pauseBtn = box.querySelector("[data-rq-pause]");
+  let i = 0, timer = null, paused = false, hover = false;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const show = (n) => {
+    items[i].hidden = true;
+    i = (n + items.length) % items.length;
+    items[i].hidden = false;
+    items[i].classList.remove("rq-anim"); void items[i].offsetWidth; items[i].classList.add("rq-anim");
+    num.textContent = i + 1;
+  };
+  const tick = () => { if (!paused && !hover && !document.hidden) show(i + 1); };
+  const start = () => { clearInterval(timer); if (!reduce) timer = setInterval(tick, 9000); };
+  box.querySelector("[data-rv-prev]").addEventListener("click", () => { show(i - 1); start(); });
+  box.querySelector("[data-rv-next]").addEventListener("click", () => { show(i + 1); start(); });
+  pauseBtn.addEventListener("click", () => {
+    paused = !paused;
+    pauseBtn.setAttribute("aria-pressed", String(paused));
+    pauseBtn.textContent = paused ? "Play" : "Pause";
+  });
+  box.addEventListener("mouseenter", () => (hover = true));
+  box.addEventListener("mouseleave", () => (hover = false));
+  box.addEventListener("focusin", () => (hover = true));
+  box.addEventListener("focusout", () => (hover = false));
+  if (reduce) { paused = true; pauseBtn.hidden = true; }
+  start();
+})();
+
 // Offer claim form (in the pop-up on each offer page): check the answers, send the claim to the CRM
 // tagged with the offer, then show the thank-you.
 (() => {
