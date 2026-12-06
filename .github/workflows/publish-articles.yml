@@ -1,0 +1,42 @@
+# Publishes scheduled articles. Every morning this rebuilds the site with today's date (Pacific time).
+# If an article in tools/articles.json has reached its date, its page, the Articles list, the home page strip,
+# the sitemap and llms.txt are updated and saved, and Vercel publishes the change. On other days nothing changes.
+# It can also be run by hand: GitHub > Actions > "Publish scheduled articles" > Run workflow.
+name: Publish scheduled articles
+
+on:
+  schedule:
+    - cron: "5 14 * * *"   # 14:05 UTC = 6:05 AM Pacific in winter (7:05 AM in summer)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-articles
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+
+      - name: Rebuild the site for today
+        run: ruby tools/build-pages.rb .
+
+      - name: Save and publish if anything changed
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Nothing new to publish today."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish scheduled articles ($(TZ=America/Los_Angeles date +%Y-%m-%d))"
+          git push

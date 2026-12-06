@@ -87,7 +87,7 @@ def header(current, home: false)
           <div class="dd svc"><a href="#{p}#services"#{svc_cur}>Services</a><div class="dd-panel two four">#{SERVICE_GROUPS.map { |(t, l)| %(<div><span class="mono">#{t}</span>#{links(l, current)}</div>) }.join}</div></div>
           <div class="dd"><a href="service-areas.html"#{area_cur}>Areas</a><div class="dd-panel areas">#{links(AREAS, current)}<a href="service-areas.html">All service areas</a></div></div>
           <a href="specials.html"#{promo_cur}>Specials</a>
-          <a href="about.html"#{current == "about" ? ' aria-current="page"' : ""}>About</a><a href="#{p}#reviews">Reviews</a><a href="#{p}#contact">Contact</a>
+          <a href="about.html"#{current == "about" ? ' aria-current="page"' : ""}>About</a><a href="articles.html"#{current == "articles" ? ' aria-current="page"' : ""}>Articles</a><a href="#{p}#contact">Contact</a>
         </nav>
         #{cta}
         <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
@@ -440,7 +440,7 @@ def footer(home: false, news: true)
           <div><h4 class="mono"><a href="service-areas.html">Service areas</a></h4><ul>#{li.(AREAS)}</ul></div>
           <div><h4 class="mono">Contact</h4><ul><li><a href="tel:" data-tel data-k="phone">[Phone]</a></li><li><a href="mailto:ask@juliusremodeling.com" data-mail data-k="email">ask@juliusremodeling.com</a></li><li data-k="hours">[Business hours]</li><li><a href="#{GOOGLE_MAPS}" target="_blank" rel="noopener" data-k="address">[Address]</a></li><li><a href="#{LICENSE_URL}" target="_blank" rel="noopener">WA License <span data-k="license">[License #]</span> ↗</a></li><li data-k="insurance">[Insurance details]</li><li><a href="https://www.youtube.com/@Juliusremodelinggroup" target="_blank" rel="noopener">YouTube ↗</a></li><li><a href="#{IG_URL}" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="#{GOOGLE_URL}" target="_blank" rel="noopener">Google reviews ↗</a></li></ul></div>
         </div>
-        <div class="legal mono"><span>© 2026 Julius Remodeling Group</span><span class="flinks"><a href="about.html">About us</a><a href="specials.html">Specials</a><a href="newsletter.html">Newsletter</a><a href="terms-and-conditions.html">Terms &amp; Conditions</a><a href="privacy-policy.html">Privacy Policy</a></span><span>Bellevue, WA · Serving Seattle &amp; the Eastside</span></div>
+        <div class="legal mono"><span>© 2026 Julius Remodeling Group</span><span class="flinks"><a href="about.html">About us</a><a href="specials.html">Specials</a><a href="articles.html">Articles</a><a href="newsletter.html">Newsletter</a><a href="terms-and-conditions.html">Terms &amp; Conditions</a><a href="privacy-policy.html">Privacy Policy</a></span><span>Bellevue, WA · Serving Seattle &amp; the Eastside</span></div>
       </div>
     </footer>
   HTML
@@ -3037,6 +3037,148 @@ File.write(File.join(ROOT, "promotions.html"), %(<!DOCTYPE html>\n<html lang="en
 File.write(File.join(ROOT, "newsletter.html"), newsletter_page)
 File.write(File.join(ROOT, "about.html"), about_page)
 
+# ---------------------------------------------------------------- articles
+# Every article lives in tools/articles.json (title, date, sections, sources). An article goes live on its date:
+# this script only writes the articles whose date has arrived (Pacific time). A GitHub Action
+# (.github/workflows/publish-articles.yml) runs this script every morning, so each one appears on its own.
+# To add an article: add an entry to tools/articles.json with a future date. To hold one back: move its date later.
+require "json"
+require "date"
+require "cgi"
+ARTICLES_ALL = JSON.parse(File.read(File.join(ROOT, "tools", "articles.json")), symbolize_names: true)
+ARTICLE_TODAY = ENV["BUILD_DATE"] ? Date.parse(ENV["BUILD_DATE"]) : (Time.now.utc - 8 * 3600).to_date
+ARTICLES = ARTICLES_ALL.select { |a| Date.parse(a[:date]) <= ARTICLE_TODAY }.sort_by { |a| [a[:date], a[:order]] }.reverse
+ARTICLE_MARK = "<!-- jr-article -->"
+def ah(s); CGI.escapeHTML(s.to_s); end
+def art_day(d); Date.parse(d).strftime("%B %-d, %Y"); end
+def art_short(d); Date.parse(d).strftime("%b %-d, %Y"); end
+def art_minutes(a)
+  words = ([a[:intro], a[:cta]] + a[:sections].flat_map { |s| [s[:heading]] + s[:paragraphs] }).join(" ").split.size
+  [(words / 200.0).ceil, 1].max
+end
+OFFER_LINK = { "bathroom-remodel-offer" => "See the $1,500 bathroom offer", "kitchen-remodel-offer" => "See the $1,000 kitchen offer" }
+
+def article_page(a)
+  more = (ARTICLES.select { |x| x[:category] == a[:category] && x[:slug] != a[:slug] } + ARTICLES.reject { |x| x[:slug] == a[:slug] }).uniq.first(3)
+  ld = JSON.generate({ "@context" => "https://schema.org", "@type" => "BlogPosting", "headline" => a[:title], "description" => a[:meta],
+    "datePublished" => a[:date], "dateModified" => a[:date], "url" => "https://www.juliusremodeling.com/#{a[:slug]}",
+    "author" => { "@type" => "Organization", "name" => "Julius Remodeling Group", "url" => "https://www.juliusremodeling.com/" },
+    "publisher" => { "@id" => "https://www.juliusremodeling.com/#business" }, "image" => "https://www.juliusremodeling.com/assets/logo.jpg",
+    "keywords" => a[:keyword], "articleSection" => a[:category] }).gsub("</", "<\\/")
+  body = a[:sections].map { |s| %(<h2>#{ah(s[:heading])}</h2>\n) + s[:paragraphs].map { |p| "<p>#{ah(p)}</p>" }.join("\n") }.join("\n")
+  offer = a[:offer] ? %(<a href="#{a[:offer]}.html" class="h-link">#{OFFER_LINK[a[:offer]]} <span aria-hidden="true">→</span></a>) : ""
+  sources = a[:sources].empty? ? "" : %(<details class="art-src"><summary class="mono">Sources (#{a[:sources].size})</summary><ul>#{a[:sources].map { |s| %(<li><a href="#{ah(s[:url])}" target="_blank" rel="noopener">#{ah(s[:title])} ↗</a></li>) }.join}</ul><p>We check facts on the publish date. Rules, rates and rebates change, so confirm the details for your project.</p></details>)
+  more_html = more.map { |x| %(<a href="#{x[:slug]}.html"><span class="mono">#{ah(x[:category])}</span><b>#{ah(x[:title])}</b></a>) }.join
+  <<~HTML
+    #{head_html(ah(a[:title]), ah(a[:meta]), ld)}
+    <body>
+    #{ARTICLE_MARK}
+    #{header("articles")}
+
+    <main id="top">
+
+    <section class="dark page-top art-top" aria-labelledby="h1">
+      <div class="wrap">
+        <p class="eyebrow"><a href="articles.html">Articles</a> · #{ah(a[:category])}</p>
+        <h1 id="h1">#{ah(a[:title])}</h1>
+        <p class="art-meta mono"><time datetime="#{a[:date]}">#{art_day(a[:date])}</time> · #{art_minutes(a)} min read · Julius Remodeling Group</p>
+      </div>
+    </section>
+
+    <section class="sheet sec art-sec">
+      <div class="wrap art-grid">
+        <article class="art-body">
+          <p class="art-lede">#{ah(a[:intro])}</p>
+          #{body}
+          <aside class="art-cta" aria-label="Free consultation">
+            <p class="mono">Ready to talk about your project?</p>
+            <p>#{ah(a[:cta])}</p>
+            <div class="art-acts"><a href="consultation.html" class="btn btn-ink">Book a free consultation <span class="ar" aria-hidden="true">→</span></a>#{offer}</div>
+          </aside>
+          #{sources}
+        </article>
+        <aside class="art-more" aria-label="More articles">
+          <p class="mono">More articles</p>
+          #{more_html}
+          <a href="articles.html" class="h-link">All articles <span aria-hidden="true">→</span></a>
+        </aside>
+      </div>
+    </section>
+
+    #{cta_band}
+
+    </main>
+
+    #{footer}
+
+    #{tail_html}
+  HTML
+end
+
+def articles_hub
+  cards = ARTICLES.map { |a|
+    %(<a class="art-card" href="#{a[:slug]}.html"><span class="mono">#{ah(a[:category])} · #{art_short(a[:date])}</span><h2>#{ah(a[:title])}</h2><p>#{ah(a[:meta])}</p><span class="go">Read · #{art_minutes(a)} min <span aria-hidden="true">→</span></span></a>)
+  }.join("\n        ")
+  cards = %(<p class="art-empty">Our first articles are on their way. Check back soon.</p>) if ARTICLES.empty?
+  ld = JSON.generate({ "@context" => "https://schema.org", "@type" => "Blog", "name" => "Julius Remodeling Group articles", "url" => "https://www.juliusremodeling.com/articles", "publisher" => { "@id" => "https://www.juliusremodeling.com/#business" } })
+  <<~HTML
+    #{head_html("Remodeling Articles", "Remodeling advice for Seattle and Eastside homeowners: costs, permits, Washington rules, and tips for kitchens, bathrooms and more.", ld)}
+    <body>
+    #{header("articles")}
+
+    <main id="top">
+
+    <section class="dark page-top" aria-labelledby="h1">
+      <div class="wrap">
+        <p class="eyebrow">Articles</p>
+        <h1 id="h1">Remodeling advice for <em>Seattle &amp; the Eastside.</em></h1>
+        <p class="lede">Costs, permits, Washington rules, and practical tips from our team, written for homeowners. New articles every Tuesday and Friday.</p>
+      </div>
+    </section>
+
+    <section class="sheet sec">
+      <div class="wrap">
+        <div class="art-list">
+        #{cards}
+        </div>
+      </div>
+    </section>
+
+    #{cta_band}
+
+    </main>
+
+    #{footer}
+
+    #{tail_html}
+  HTML
+end
+
+# Small "From our articles" strip on the home page, under the reviews.
+def home_articles_section
+  return "<!-- ARTICLES -->\n<!-- /ARTICLES -->" if ARTICLES.empty?
+  items = ARTICLES.first(3).map { |a| %(<a href="#{a[:slug]}.html"><span class="mono">#{art_short(a[:date])}</span><b>#{ah(a[:title])}</b></a>) }.join
+  <<~HTML.chomp
+    <!-- ARTICLES -->
+    <section class="sheet h-art" aria-labelledby="hart-t">
+      <div class="wrap">
+        <div class="h-art-head"><p class="eyebrow" id="hart-t">From our articles</p><a href="articles.html" class="h-link">All articles <span aria-hidden="true">→</span></a></div>
+        <div class="h-art-list">#{items}</div>
+      </div>
+    </section>
+    <!-- /ARTICLES -->
+  HTML
+end
+
+# Remove pages of articles that are no longer live (for example, if a date was moved later).
+live = ARTICLES.map { |a| "#{a[:slug]}.html" }
+Dir.glob(File.join(ROOT, "*.html")).each do |path|
+  File.delete(path) if File.read(path).include?(ARTICLE_MARK) && !live.include?(File.basename(path))
+end
+ARTICLES.each { |a| File.write(File.join(ROOT, "#{a[:slug]}.html"), article_page(a)) }
+File.write(File.join(ROOT, "articles.html"), articles_hub)
+puts "articles: #{ARTICLES.size} live of #{ARTICLES_ALL.size} (as of #{ARTICLE_TODAY})"
+
 { "index.html" => [nil, true], "condo-remodeling.html" => ["condo-remodeling", false], "consultation.html" => ["consultation", false] }.each do |file, (cur, home)|
   path = File.join(ROOT, file)
   s = File.read(path)
@@ -3082,6 +3224,11 @@ File.write(File.join(ROOT, "about.html"), about_page)
       s = s.sub("<!-- CTA BAND -->") { home_areas_section + "\n\n<!-- CTA BAND -->" }
     end
     s = s.sub(%r{<details><summary><span class="mono">06</span>.*?</details>(?=\n    </div>\n  </div>\n</section>)}m) { home_svc_groups }
+    if s.include?("<!-- ARTICLES -->")
+      s = s.sub(%r{<!-- ARTICLES -->.*?<!-- /ARTICLES -->}m) { home_articles_section }
+    else
+      s = s.sub(%r{(<section class="sheet sec h-rev" id="reviews".*?</section>)}m) { "#{$1}\n\n#{home_articles_section}" }
+    end
     s = s.sub(%r{<div class="areas">.*?</div>}m) {
       %(<div class="areas">\n          <span class="mono">Areas we serve</span>\n          <ul>#{AREAS.map { |a| %(<li><a href="#{a[:slug]}.html">#{a[:name]}</a></li>) }.join}</ul>\n        </div>)
     }
@@ -3091,7 +3238,7 @@ end
 puts "built #{PAGES.size} service pages, #{AREAS.size} city pages, and service-areas.html"
 
 # sitemap.xml for search engines (the hidden consultation page is left out on purpose)
-urls = [""] + ALL.map { |s| s[:slug] } + ["service-areas"] + AREAS.map { |a| a[:slug] } + ["about", "specials", "newsletter"] + PROMOS.map { |pr| pr[:slug] } + ["terms-and-conditions", "privacy-policy"]
+urls = [""] + ALL.map { |s| s[:slug] } + ["service-areas"] + AREAS.map { |a| a[:slug] } + ["about", "specials", "newsletter"] + PROMOS.map { |pr| pr[:slug] } + ["terms-and-conditions", "privacy-policy"] + ["articles"] + ARTICLES.map { |a| a[:slug] }
 File.write(File.join(ROOT, "sitemap.xml"), %(<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n) +
   urls.map { |u| "  <url><loc>https://www.juliusremodeling.com/#{u}</loc></url>" }.join("\n") + "\n</urlset>\n")
 puts "wrote sitemap.xml (#{urls.size} pages)"
@@ -3183,6 +3330,8 @@ SEO = {
   "privacy-policy"            => ["Privacy Policy | #{BRAND}", nil],
   "404"                       => ["Page Not Found | #{BRAND}", nil],
 }
+SEO["articles"] = ["Remodeling Articles: Seattle &amp; Eastside | #{BRAND}", nil]
+ARTICLES.each { |a| t = ah(a[:title]); SEO[a[:slug]] = [t.length > 46 ? t : "#{t} | #{BRAND}", ah(a[:meta])] }
 AREAS.each do |a|
   SEO[a[:slug]] = ["Home Remodeling in #{a[:name]}, WA | #{BRAND}",
     "Home remodeling in #{a[:name]}, WA: kitchens, bathrooms, basements, and whole homes. Licensed, insured, and bonded local contractor. Free consultation."]
@@ -3253,6 +3402,7 @@ Dir.glob(File.join(ROOT, "*.html")).sort.each do |path|
     crumbs = [["Home", "#{SITE}/"]]
     crumbs << ["Service areas", "#{SITE}/service-areas"] if AREAS.any? { |a| a[:slug] == slug }
     crumbs << ["Specials", "#{SITE}/specials"] if PROMOS.any? { |pr| pr[:slug] == slug }
+    crumbs << ["Articles", "#{SITE}/articles"] if ARTICLES.any? { |x| x[:slug] == slug }
     crumbs << [jtext(title.to_s.sub(/ \| .*\z/, "")), url]
     graph << { "@type" => "BreadcrumbList", "itemListElement" => crumbs.each_with_index.map { |(n, u), i| { "@type" => "ListItem", "position" => i + 1, "name" => n, "item" => u } } }
   end
@@ -3315,6 +3465,8 @@ llms << "## Company"
 llms << "- [About the company and FAQ](#{SITE}/about)"
 llms << "- [Current specials](#{SITE}/specials)"
 llms << "- [All service areas](#{SITE}/service-areas)"
+llms << "- [Articles: remodeling advice for Seattle and the Eastside](#{SITE}/articles)"
+ARTICLES.each { |x| llms << "  - [#{x[:title]}](#{SITE}/#{x[:slug]})" }
 llms << "- Repairs and service calls are handled by the sister company Julius Services: https://www.juliusservices.com/"
 File.write(File.join(ROOT, "llms.txt"), llms.join("\n") + "\n")
 puts "wrote llms.txt"
