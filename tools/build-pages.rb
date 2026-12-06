@@ -83,7 +83,7 @@ def header(current, home: false)
       <div class="wrap">
         <a href="#{home ? '#top' : 'index.html'}" class="logo" aria-label="Julius Remodeling Group, home"><img src="assets/wordmark.png" width="560" height="189" alt="Julius Remodeling Group"></a>
         <nav class="menu" id="nav" aria-label="Main">
-          <a href="#{p}#work">Projects</a>
+          <a href="projects.html"#{current == "projects" ? ' aria-current="page"' : ""}>Projects</a>
           <div class="dd svc"><a href="#{p}#services"#{svc_cur}>Services</a><div class="dd-panel two four">#{SERVICE_GROUPS.map { |(t, l)| %(<div><span class="mono">#{t}</span>#{links(l, current)}</div>) }.join}</div></div>
           <div class="dd"><a href="service-areas.html"#{area_cur}>Areas</a><div class="dd-panel areas">#{links(AREAS, current)}<a href="service-areas.html">All service areas</a></div></div>
           <a href="specials.html"#{promo_cur}>Specials</a>
@@ -440,7 +440,7 @@ def footer(home: false, news: true)
           <div><h4 class="mono"><a href="service-areas.html">Service areas</a></h4><ul>#{li.(AREAS)}</ul></div>
           <div><h4 class="mono">Contact</h4><ul><li><a href="tel:" data-tel data-k="phone">[Phone]</a></li><li><a href="mailto:ask@juliusremodeling.com" data-mail data-k="email">ask@juliusremodeling.com</a></li><li data-k="hours">[Business hours]</li><li><a href="#{GOOGLE_MAPS}" target="_blank" rel="noopener" data-k="address">[Address]</a></li><li><a href="#{LICENSE_URL}" target="_blank" rel="noopener">WA License <span data-k="license">[License #]</span> ↗</a></li><li data-k="insurance">[Insurance details]</li><li><a href="https://www.youtube.com/@Juliusremodelinggroup" target="_blank" rel="noopener">YouTube ↗</a></li><li><a href="#{IG_URL}" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="#{GOOGLE_URL}" target="_blank" rel="noopener">Google reviews ↗</a></li></ul></div>
         </div>
-        <div class="legal mono"><span>© 2026 Julius Remodeling Group</span><span class="flinks"><a href="about.html">About us</a><a href="specials.html">Specials</a><a href="articles.html">Articles</a><a href="newsletter.html">Newsletter</a><a href="terms-and-conditions.html">Terms &amp; Conditions</a><a href="privacy-policy.html">Privacy Policy</a></span><span>Bellevue, WA · Serving Seattle &amp; the Eastside</span></div>
+        <div class="legal mono"><span>© 2026 Julius Remodeling Group</span><span class="flinks"><a href="about.html">About us</a><a href="specials.html">Specials</a><a href="projects.html">Projects</a><a href="articles.html">Articles</a><a href="newsletter.html">Newsletter</a><a href="terms-and-conditions.html">Terms &amp; Conditions</a><a href="privacy-policy.html">Privacy Policy</a></span><span>Bellevue, WA · Serving Seattle &amp; the Eastside</span></div>
       </div>
     </footer>
   HTML
@@ -3179,6 +3179,138 @@ ARTICLES.each { |a| File.write(File.join(ROOT, "#{a[:slug]}.html"), article_page
 File.write(File.join(ROOT, "articles.html"), articles_hub)
 puts "articles: #{ARTICLES.size} live of #{ARTICLES_ALL.size} (as of #{ARTICLE_TODAY})"
 
+# ---------------------------------------------------------------- project pages
+# One page per finished job, from tools/projects.json (title, story, what we did, photos, before/after pairs).
+# city, year and review are optional: fill them in and rebuild, and they appear on the page.
+PROJECTS = JSON.parse(File.read(File.join(ROOT, "tools", "projects.json")), symbolize_names: true).sort_by { |p| p[:order] }
+SERVICE_NAME = { "kitchen-remodeling" => "kitchen remodeling", "bathroom-remodeling" => "bathroom remodeling", "basement-remodeling" => "basement remodeling" }
+
+def proj_img(ph, cls = "", lazy = true)
+  %(<img src="#{ph[:src]}" width="#{ph[:w]}" height="#{ph[:h]}"#{lazy ? ' loading="lazy"' : ""} alt="#{ah(ph[:alt])}"#{cls.empty? ? "" : %( class="#{cls}")}>)
+end
+
+def project_page(p)
+  ph = p[:photos]
+  cover = ph[p[:cover]]
+  used = p[:pairs].flatten
+  pairs = p[:pairs].map { |(b, a)|
+    %(<figure class="cmp#{ph[a][:portrait] ? " tall" : ""}" data-compare style="--pos:50%">
+          <div class="cmp-stage">#{proj_img(ph[a], "cmp-after")}<div class="cmp-before">#{proj_img(ph[b])}</div><span class="cmp-line" aria-hidden="true"></span><span class="mono cmp-tag b">Before</span><span class="mono cmp-tag a">After</span></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
+        </figure>)
+  }.join("\n        ")
+  rest = ph.each_with_index.reject { |_, i| used.include?(i) || i == p[:cover] && p[:pairs].any? }.map(&:first)
+  gallery = rest.map { |x| %(<figure>#{proj_img(x)}</figure>) }.join
+  video = p[:video] ? %(<figure class="proj-video"><video controls preload="none" playsinline poster="#{p[:video][:poster]}"><source src="#{p[:video][:src]}" type="video/mp4"></video><figcaption class="mono">#{ah(p[:video][:title])}</figcaption></figure>) : ""
+  meta = [p[:type], (p[:city].to_s.empty? ? nil : p[:city]), (p[:year].to_s.empty? ? nil : p[:year])].compact.map { |x| ah(x) }.join(" · ")
+  review = p[:review] ? %(<figure class="proj-review"><blockquote><p>“#{ah(p[:review][:text])}”</p></blockquote><figcaption><b>#{ah(p[:review][:name])}</b>#{p[:review][:source] ? " · #{ah(p[:review][:source])}" : ""}</figcaption></figure>) : ""
+  offer = p[:offer] ? %(<a href="#{p[:offer]}.html" class="h-link">#{OFFER_LINK[p[:offer]]} <span aria-hidden="true">→</span></a>) : ""
+  more = (PROJECTS.select { |x| x[:type] == p[:type] && x[:slug] != p[:slug] } + PROJECTS.reject { |x| x[:slug] == p[:slug] }).uniq.first(3)
+  hook = p[:hook] ? %(<section class="proj-hook" aria-labelledby="hook-t"><div class="wrap"><div><p class="eyebrow">#{ah(p[:hook][:eyebrow])}</p><h2 id="hook-t">#{ah(p[:hook][:question])}</h2><p>#{ah(p[:hook][:text])}</p></div><ul>#{p[:hook][:items].map { |x| "<li>#{ah(x)}</li>" }.join}</ul></div></section>) : ""
+  more_block = p[:no_more] ? "" : %(<div class="proj-more">
+          <div class="h-art-head"><p class="eyebrow">More projects</p><a href="projects.html" class="h-link">All projects <span aria-hidden="true">→</span></a></div>
+          <div class="proj-more-list">MORE_HTML</div>
+        </div>)
+  more_html = more.map { |x| c = x[:photos][x[:cover]]; %(<a href="#{x[:slug]}.html" class="proj-mini">#{proj_img(c)}<span class="mono">#{ah(x[:type])}</span><b>#{ah(x[:title])}</b></a>) }.join
+  ld = JSON.generate({ "@context" => "https://schema.org", "@type" => "CreativeWork", "name" => p[:title], "description" => p[:summary],
+    "url" => "https://www.juliusremodeling.com/#{p[:slug]}", "image" => ph.map { |x| "https://www.juliusremodeling.com/#{x[:src]}" },
+    "creator" => { "@id" => "https://www.juliusremodeling.com/#business" }, "about" => p[:type] }).gsub("</", "<\\/")
+  <<~HTML
+    #{head_html(ah(p[:title]), ah(p[:summary]), ld)}
+    <body>
+    #{header("projects")}
+
+    <main id="top">
+
+    <section class="dark page-top proj-top" aria-labelledby="h1">
+      <div class="wrap">
+        <p class="eyebrow"><a href="projects.html">Projects</a> · #{meta}</p>
+        <h1 id="h1">#{ah(p[:title])}</h1>
+        <p class="lede">#{ah(p[:summary])}</p>
+      </div>
+    </section>
+
+    #{hook}
+
+    <section class="sheet sec proj-sec">
+      <div class="wrap">
+        #{p[:pairs].any? ? %(<div class="proj-pairs">\n        #{pairs}\n        </div>\n        <p class="proj-hint mono">Drag the handle to compare before and after</p>) : %(<figure class="proj-cover">#{proj_img(cover, "", false)}</figure>)}
+        <div class="proj-grid">
+          <div class="proj-story">
+            <h2>#{p[:hook] ? "This #{p[:type].downcase}" : "The project"}</h2>
+            #{p[:story].map { |s| "<p>#{ah(s)}</p>" }.join("\n            ")}
+            #{review}
+          </div>
+          <aside class="proj-did">
+            <p class="mono">What we did here</p>
+            <ul>#{p[:did].map { |d| "<li>#{ah(d)}</li>" }.join}</ul>
+            <a href="#{p[:service]}.html" class="h-link">More about #{SERVICE_NAME[p[:service]] || "this service"} <span aria-hidden="true">→</span></a>
+          </aside>
+        </div>
+        #{gallery.empty? && video.empty? ? "" : %(<div class="proj-gallery">#{video}#{gallery}</div>)}
+        <aside class="art-cta proj-cta" aria-label="Free consultation">
+          <p class="mono">Want results like this?</p>
+          <p>Book a free consultation. We'll look at your space, talk through ideas and budget, and give you a written estimate.</p>
+          <div class="art-acts"><a href="consultation.html" class="btn btn-ink">Book a free consultation <span class="ar" aria-hidden="true">→</span></a>#{offer}</div>
+        </aside>
+        #{more_block.sub("MORE_HTML", more_html)}
+      </div>
+    </section>
+
+    </main>
+
+    #{footer}
+
+    #{tail_html}
+  HTML
+end
+
+def projects_hub
+  types = PROJECTS.map { |p| p[:type] }.uniq
+  cards = PROJECTS.map { |p|
+    c = p[:photos][p[:cover]]
+    ba = p[:pairs].any? ? %(<span class="mono proj-badge">Before &amp; after</span>) : ""
+    %(<a class="proj-card" href="#{p[:slug]}.html" data-type="#{ah(p[:type])}"><span class="proj-card-img">#{proj_img(c)}#{ba}</span><span class="mono">#{ah(p[:type])}</span><h2>#{ah(p[:title])}</h2><p>#{ah(p[:summary])}</p><span class="go">See the project <span aria-hidden="true">→</span></span></a>)
+  }.join("\n        ")
+  ld = JSON.generate({ "@context" => "https://schema.org", "@type" => "CollectionPage", "name" => "Julius Remodeling Group projects", "url" => "https://www.juliusremodeling.com/projects" })
+  <<~HTML
+    #{head_html("Remodeling Projects", "Finished kitchens, bathrooms and basements by Julius Remodeling Group, with before and after photos.", ld)}
+    <body>
+    #{header("projects")}
+
+    <main id="top">
+
+    <section class="dark page-top" aria-labelledby="h1">
+      <div class="wrap">
+        <p class="eyebrow">Projects</p>
+        <h1 id="h1">Real homes, <em>real results.</em></h1>
+        <p class="lede">Kitchens, bathrooms and basements we've finished, with before and after photos and what we did on each one.</p>
+      </div>
+    </section>
+
+    <section class="sheet sec">
+      <div class="wrap">
+        <div class="proj-filter" role="group" aria-label="Filter projects"><button type="button" aria-pressed="true" data-filter="">All</button>#{types.map { |t| %(<button type="button" aria-pressed="false" data-filter="#{ah(t)}">#{ah(t)}s</button>) }.join}</div>
+        <div class="proj-list">
+        #{cards}
+        </div>
+      </div>
+    </section>
+
+    #{cta_band}
+
+    </main>
+
+    #{footer}
+
+    #{tail_html}
+  HTML
+end
+
+PROJECTS.each { |p| File.write(File.join(ROOT, "#{p[:slug]}.html"), project_page(p)) }
+File.write(File.join(ROOT, "projects.html"), projects_hub)
+puts "projects: #{PROJECTS.size} project pages and projects.html"
+
 { "index.html" => [nil, true], "condo-remodeling.html" => ["condo-remodeling", false], "consultation.html" => ["consultation", false] }.each do |file, (cur, home)|
   path = File.join(ROOT, file)
   s = File.read(path)
@@ -3238,7 +3370,7 @@ end
 puts "built #{PAGES.size} service pages, #{AREAS.size} city pages, and service-areas.html"
 
 # sitemap.xml for search engines (the hidden consultation page is left out on purpose)
-urls = [""] + ALL.map { |s| s[:slug] } + ["service-areas"] + AREAS.map { |a| a[:slug] } + ["about", "specials", "newsletter"] + PROMOS.map { |pr| pr[:slug] } + ["terms-and-conditions", "privacy-policy"] + ["articles"] + ARTICLES.map { |a| a[:slug] }
+urls = [""] + ALL.map { |s| s[:slug] } + ["service-areas"] + AREAS.map { |a| a[:slug] } + ["about", "specials", "newsletter"] + PROMOS.map { |pr| pr[:slug] } + ["terms-and-conditions", "privacy-policy"] + ["articles"] + ARTICLES.map { |a| a[:slug] } + ["projects"] + PROJECTS.map { |p| p[:slug] }
 File.write(File.join(ROOT, "sitemap.xml"), %(<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n) +
   urls.map { |u| "  <url><loc>https://www.juliusremodeling.com/#{u}</loc></url>" }.join("\n") + "\n</urlset>\n")
 puts "wrote sitemap.xml (#{urls.size} pages)"
@@ -3330,6 +3462,8 @@ SEO = {
   "privacy-policy"            => ["Privacy Policy | #{BRAND}", nil],
   "404"                       => ["Page Not Found | #{BRAND}", nil],
 }
+SEO["projects"] = ["Remodeling Projects: Before &amp; After | #{BRAND}", nil]
+PROJECTS.each { |p| t = ah(p[:title]); SEO[p[:slug]] = [t.length > 46 ? t : "#{t} | #{BRAND}", ah(p[:summary])] }
 SEO["articles"] = ["Remodeling Articles: Seattle &amp; Eastside | #{BRAND}", nil]
 ARTICLES.each { |a| t = ah(a[:title]); SEO[a[:slug]] = [t.length > 46 ? t : "#{t} | #{BRAND}", ah(a[:meta])] }
 AREAS.each do |a|
@@ -3403,6 +3537,7 @@ Dir.glob(File.join(ROOT, "*.html")).sort.each do |path|
     crumbs << ["Service areas", "#{SITE}/service-areas"] if AREAS.any? { |a| a[:slug] == slug }
     crumbs << ["Specials", "#{SITE}/specials"] if PROMOS.any? { |pr| pr[:slug] == slug }
     crumbs << ["Articles", "#{SITE}/articles"] if ARTICLES.any? { |x| x[:slug] == slug }
+    crumbs << ["Projects", "#{SITE}/projects"] if PROJECTS.any? { |x| x[:slug] == slug }
     crumbs << [jtext(title.to_s.sub(/ \| .*\z/, "")), url]
     graph << { "@type" => "BreadcrumbList", "itemListElement" => crumbs.each_with_index.map { |(n, u), i| { "@type" => "ListItem", "position" => i + 1, "name" => n, "item" => u } } }
   end
@@ -3465,6 +3600,8 @@ llms << "## Company"
 llms << "- [About the company and FAQ](#{SITE}/about)"
 llms << "- [Current specials](#{SITE}/specials)"
 llms << "- [All service areas](#{SITE}/service-areas)"
+llms << "- [Projects: finished jobs with before and after photos](#{SITE}/projects)"
+PROJECTS.each { |x| llms << "  - [#{x[:title]}](#{SITE}/#{x[:slug]})" }
 llms << "- [Articles: remodeling advice for Seattle and the Eastside](#{SITE}/articles)"
 ARTICLES.each { |x| llms << "  - [#{x[:title]}](#{SITE}/#{x[:slug]})" }
 llms << "- Repairs and service calls are handled by the sister company Julius Services: https://www.juliusservices.com/"

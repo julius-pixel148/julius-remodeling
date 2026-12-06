@@ -372,6 +372,24 @@ if (hdrWrap) {
   start();
 })();
 
+// Project pages: drag the before/after slider; projects list: filter by type.
+document.querySelectorAll("[data-compare]").forEach((fig) => {
+  const r = fig.querySelector("input[type=range]");
+  const set = () => fig.style.setProperty("--pos", r.value + "%");
+  r.addEventListener("input", set);
+  set();
+});
+(() => {
+  const bar = document.querySelector(".proj-filter");
+  if (!bar) return;
+  bar.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-filter]");
+    if (!b) return;
+    bar.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    document.querySelectorAll(".proj-card").forEach((c) => (c.hidden = !!b.dataset.filter && c.dataset.type !== b.dataset.filter));
+  });
+})();
+
 // Offer claim form (in the pop-up on each offer page): check the answers, send the claim to the CRM
 // tagged with the offer, then show the thank-you.
 (() => {

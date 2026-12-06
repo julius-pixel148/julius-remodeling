@@ -1,0 +1,528 @@
+[
+ {
+  "slug": "project-kitchen-cabinet-refinish-cherry-to-white",
+  "order": 1,
+  "type": "Kitchen",
+  "service": "kitchen-remodeling",
+  "offer": "kitchen-remodel-offer",
+  "title": "Kitchen Cabinet Refinish: Cherry to White",
+  "summary": "Dark cherry cabinets refinished in white, with new white quartz, a full-height slab backsplash and new lighting, all without replacing the cabinets.",
+  "story": [
+   "The kitchen's layout and cabinet boxes were solid, but the room felt dark: cherry-stained cabinets, dark speckled granite, and a thin glass tile strip as the backsplash.",
+   "Instead of tearing everything out, we refinished the cabinets the family already had in a durable white finish, and updated everything around them: white quartz counters with soft gray veining, a full-height quartz slab backsplash behind the range, a white island, wood-and-glass pendants, and floating wood shelves. The kitchen looks brand new, for a fraction of the cost of new cabinets."
+  ],
+  "did": [
+   "Existing cabinets refinished in white",
+   "White quartz counters",
+   "Full-height quartz slab backsplash behind the range",
+   "Island refinished in white",
+   "Wood-and-glass pendant lights",
+   "Floating wood shelves"
+  ],
+  "cover": 1,
+  "pairs": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "photos": [
+   {
+    "src": "assets/photos/kitchen-white-sink-before.jpg",
+    "w": 1600,
+    "h": 1200,
+    "alt": "Before: kitchen with brown cherry-stained cabinets, dark speckled granite counters, a glass tile accent backsplash, and a brushed nickel pendant",
+    "label": "Before",
+    "portrait": false
+   },
+   {
+    "src": "assets/photos/kitchen-white-sink-after.jpg",
+    "w": 1600,
+    "h": 1200,
+    "alt": "After: the same kitchen with white painted cabinets, white quartz counters with gray veining, wood-and-glass pendants over the island, and floating wood shelves",
+    "label": "After",
+    "portrait": false
+   },
+   {
+    "src": "assets/photos/kitchen-white-range-before.jpg",
+    "w": 1600,
+    "h": 1200,
+    "alt": "Before: range wall with brown cabinets, a stainless hood, a glass tile strip backsplash, and dark granite counters",
+    "label": "Before",
+    "portrait": false
+   },
+   {
+    "src": "assets/photos/kitchen-white-range-after.jpg",
+    "w": 1600,
+    "h": 1200,
+    "alt": "After: the range wall with white cabinets, a full-height quartz slab backsplash behind the range, white quartz counters, and a white island",
+    "label": "After",
+    "portrait": false
+   }
+  ],
+  "city": "",
+  "year": "",
+  "review": null,
+  "no_more": true,
+  "hook": {
+   "eyebrow": "Kitchen refresh",
+   "question": "Tired of old brown cabinets?",
+   "text": "What if we painted them bright instead of replacing them? A refresh keeps the cabinets you already have and changes everything you see. Here's what it can include:",
+   "items": [
+    "Cabinets painted in a bright, durable finish",
+    "New handles and hardware",
+    "Damaged areas repaired before painting",
+    "New sink and faucet",
+    "New countertops",
+    "New backsplash, even full-height slab",
+    "Fresh paint on walls and trim",
+    "New appliances",
+    "Pendant lights over the island",
+    "Island and bar brought to one height for a single, wider counter",
+    "Waterfall edges on the island"
+   ]
+  }
+ },
+ {
+  "slug": "project-blue-bathroom-marble-shower",
+  "order": 2,
+  "type": "Bathroom",
+  "service": "bathroom-remodeling",
+  "offer": "bathroom-remodel-offer",
+  "title": "From a Blue Tub to a Marble-Look Walk-In Shower",
+  "summary": "A dated blue bathroom with a tub and gold sliding doors, rebuilt around a frameless walk-in shower in bold marble-look tile.",
+  "story": [
+   "This bathroom still had its original colors: a blue tub behind gold-framed sliding doors, a blue toilet and a blue sink.",
+   "We took it down to the studs and rebuilt it around a walk-in shower. The tub became a frameless glass shower in white marble-look tile with bold black veining and a long black penny-tile niche. A gray shaker vanity with a white quartz top, an LED light bar, a one-piece toilet and dark large-format floor tile finish the room, under the existing skylight."
+  ],
+  "did": [
+   "Tub-to-shower conversion",
+   "Frameless glass walk-in shower",
+   "Marble-look wall tile with a long black niche",
+   "Gray shaker vanity with quartz top",
+   "LED light bar and new mirror",
+   "Large-format floor tile and one-piece toilet"
+  ],
+  "cover": 2,
+  "pairs": [
+   [
+    0,
+    2
+   ]
+  ],
+  "video": {
+   "src": "assets/photos/bath-marble-tour.mp4",
+   "poster": "assets/photos/bath-marble-tour-poster.jpg",
+   "title": "Walk-through of the finished bathroom"
+  },
+  "photos": [
+   {
+    "src": "assets/photos/bath-marble-before.jpg",
+    "w": 1200,
+    "h": 1600,
+    "alt": "Before: a dated bathroom with a blue tub behind gold-framed sliding doors, a blue toilet, and a blue sink",
+    "label": "Before",
+    "portrait": true
+   },
+   {
+    "src": "assets/photos/bath-marble-after.jpg",
+    "w": 1200,
+    "h": 1600,
+    "alt": "After: the same bathroom with a frameless glass walk-in shower in bold marble-look tile and a long black niche",
+    "label": "",
+    "portrait": true
+   },
+   {
+    "src": "assets/photos/bath-marble-room.jpg",
+    "w": 1200,
+    "h": 1600,
+    "alt": "Bathroom with a frameless glass shower in white marble-look tile with bold black veining, a long black penny-tile niche, a gray shaker vanity with a white top, and a skylight",
+    "label": "After",
+    "portrait": true
+   },
+   {
+    "src": "assets/photos/bath-marble-vanity.jpg",
+    "w": 1200,
+    "h": 1600,
+    "alt": "Gray shaker vanity with a white quartz top and chrome faucet under a frameless mirror and an LED light bar, beside a one-piece toilet on dark large-format floor tile",
+    "label": "",
+    "portrait": true
+   }
+  ],
+  "city": "",
+  "year": "",
+  "review": null,
+  "no_more": true,
+  "hook": {
+   "eyebrow": "Bathroom remodel",
+   "question": "Still stepping over an old tub?",
+   "text": "What if that tub became a bright walk-in shower? We take the bathroom down to the studs and rebuild it to last. Here's what a bathroom remodel can include:",
+   "items": [
+    "Tub-to-shower conversion",
+    "Frameless glass walk-in shower",
+    "Waterproofing under every tile, flood-tested",
+    "Wall and floor tile to the ceiling",
+    "Built-in niche and shower bench",
+    "New shower valve, rain head and hand shower",
+    "Curbless or low-curb entry",
+    "New vanity, countertop and faucet",
+    "LED mirror and new lighting",
+    "Quiet exhaust fan vented outside",
+    "Heated floors",
+    "Grab bars and blocking for later"
+   ]
+  }
+ },
+ {
+  "slug": "project-charcoal-steam-shower-primary-bath",
+  "order": 3,
+  "type": "Bathroom",
+  "service": "bathroom-remodeling",
+  "offer": "bathroom-remodel-offer",
+  "title": "A Charcoal Steam Shower Primary Bathroom",
+  "summary": "A primary bathroom built around a fully enclosed steam shower, with charcoal tile to the ceiling, a pebble floor and a wood double vanity.",
+  "story": [
+   "The goal was a spa-like primary bathroom with a real steam shower.",
+   "A steam shower has to be sealed to keep the steam in, so the glass runs all the way to the ceiling and the tile wraps the ceiling too. Inside: charcoal tile, a long pebble mosaic niche, a pebble floor with a linear drain, a ceiling rain head and a grab bar. Outside the shower, a wood double vanity with vessel sinks, a lit mirror and black heated towel racks, all under a skylight."
+  ],
+  "did": [
+   "Steam shower with a steam system",
+   "Frameless glass enclosure to the ceiling",
+   "Charcoal tile on walls and ceiling",
+   "Pebble floor, linear drain and long pebble niche",
+   "Wood double vanity with vessel sinks and lit mirror",
+   "Heated towel racks"
+  ],
+  "cover": 2,
+  "pairs": [],
+  "photos": [
+   {
+    "src": "assets/photos/bath-dark-shower.jpg",
+    "w": 1204,
+    "h": 1600,
+    "alt": "Shower with charcoal tile on the walls and ceiling, a long pebble mosaic niche with a grab bar below it, a pebble floor, and a linear drain",
+    "label": "",
+    "portrait": true
+   },
+   {
+    "src": "assets/photos/bath-dark-glass.jpg",
+    "w": 1204,
+    "h": 1600,
+    "alt": "Steam shower fully enclosed in frameless glass with charcoal tile, a ceiling-mounted rain head, a pebble floor, and a black heated towel rack on the wall beside it",
+    "label": "",
+    "portrait": true
+   },
+   {
+    "src": "assets/photos/bath-dark-vanity.jpg",
+    "w": 1600,
+    "h": 1204,
+    "alt": "Primary bathroom with a wood double vanity and two vessel sinks, a lit mirror, a frameless glass shower in charcoal tile, black heated towel racks, and a skylight",
+    "label": "",
+    "portrait": false
+   }
+  ],
+  "city": "",
+  "year": "",
+  "review": null
+ },
+ {
+  "slug": "project-tub-to-shower-subway-tile",
+  "order": 4,
+  "type": "Bathroom",
+  "service": "bathroom-remodeling",
+  "offer": "bathroom-remodel-offer",
+  "title": "Tub-to-Shower Conversion in White Subway Tile",
+  "summary": "A tub with a shower curtain became an easy-to-use walk-in shower with a bench, a niche and matte black fixtures.",
+  "story": [
+   "The old setup was a tub with a shower curtain and square white wall tile.",
+   "We removed the tub and built a walk-in shower in white subway tile, with a built-in bench, a black niche and black fixtures. It's easier to step into, easier to clean, and the room feels larger."
+  ],
+  "did": [
+   "Tub removed, walk-in shower built",
+   "Waterproofed shower pan",
+   "White subway tile walls",
+   "Built-in bench and niche",
+   "Matte black fixtures"
+  ],
+  "cover": 1,
+  "pairs": [
+   [
+    0,
+    1
+   ]
+  ],
+  "photos": [
+   {
+    "src": "assets/photos/bath-subway-before.jpg",
+    "w": 1200,
+    "h": 1600,
+    "alt": "Before: a dated bathroom with a tub, a shower curtain, and square white wall tile",
+    "label": "Before",
+    "portrait": true
+   },
+   {
+    "src": "assets/photos/bath-subway-after.jpg",
+    "w": 1200,
+    "h": 1600,
+    "alt": "Bathroom after a tub-to-shower conversion: a walk-in shower in white subway tile with a bench, a black niche and fixtures, a white vanity with a granite top, and dark floor tile",
+    "label": "After",
+    "portrait": true
+   }
+  ],
+  "city": "",
+  "year": "",
+  "review": null
+ },
+ {
+  "slug": "project-fiberglass-tub-to-tile-surround",
+  "order": 5,
+  "type": "Bathroom",
+  "service": "bathroom-remodeling",
+  "offer": "bathroom-remodel-offer",
+  "title": "Old Fiberglass Tub to a Tiled Tub Surround",
+  "summary": "A worn one-piece fiberglass tub and surround replaced with a new tub and marble-look tile to the ceiling.",
+  "story": [
+   "A one-piece fiberglass tub and surround is common in older bathrooms, and it shows its age.",
+   "We replaced it with a new white bathtub and a gray marble-look tile surround that runs all the way to the ceiling, with a recessed niche and a new brushed shower valve and head. The family kept a tub, but it looks and feels new."
+  ],
+  "did": [
+   "Fiberglass unit removed",
+   "New bathtub",
+   "Marble-look tile surround to the ceiling",
+   "Recessed niche",
+   "New shower valve and head"
+  ],
+  "cover": 1,
+  "pairs": [
+   [
+    0,
+    1
+   ]
+  ],
+  "photos": [
+   {
+    "src": "assets/photos/bath-tub-before.jpg",
+    "w": 1200,
+    "h": 1600,
+    "alt": "Before: an old one-piece fiberglass tub and wall surround",
+    "label": "Before",
+    "portrait": true
+   },
+   {
+    "src": "assets/photos/bath-tub-after.jpg",
+    "w": 1200,
+    "h": 1600,
+    "alt": "New white bathtub with a gray marble-look tile surround to the ceiling, a recessed niche, and a brushed shower valve and head",
+    "label": "After",
+    "portrait": true
+   }
+  ],
+  "city": "",
+  "year": "",
+  "review": null
+ },
+ {
+  "slug": "project-gray-shaker-kitchen",
+  "order": 6,
+  "type": "Kitchen",
+  "service": "kitchen-remodeling",
+  "offer": "kitchen-remodel-offer",
+  "title": "Gray Shaker Kitchen with a Coffee Bar",
+  "summary": "Gray shaker cabinets with brass pulls, white quartz, a farmhouse sink and a peninsula, opened up to the living room.",
+  "story": [
+   "This kitchen was designed to be open, practical and warm.",
+   "Gray shaker cabinets with brass pulls and white quartz counters line the walls. A farmhouse sink with a brass pull-down faucet sits in the quartz peninsula, a built-in coffee bar with floating shelves sits nearby, and recessed lighting and wood-look flooring run through the open kitchen and living area."
+  ],
+  "did": [
+   "Gray shaker cabinets with brass pulls",
+   "White quartz counters and peninsula",
+   "Farmhouse sink and brass faucet",
+   "Built-in coffee bar with floating shelves",
+   "Recessed lighting",
+   "Wood-look flooring throughout"
+  ],
+  "cover": 0,
+  "pairs": [],
+  "photos": [
+   {
+    "src": "assets/photos/gray-shaker-kitchen-remodel.jpg",
+    "w": 1320,
+    "h": 863,
+    "alt": "Remodeled kitchen with gray shaker cabinets, brass pulls, white quartz countertops, a farmhouse sink with a brass faucet, and a stainless gas range",
+    "label": "",
+    "portrait": false
+   },
+   {
+    "src": "assets/photos/kitchen-peninsula-coffee-bar.jpg",
+    "w": 1320,
+    "h": 860,
+    "alt": "Kitchen with a white quartz peninsula and brass pull-down faucet, a built-in coffee bar with floating shelves, and gray shaker cabinets",
+    "label": "",
+    "portrait": false
+   },
+   {
+    "src": "assets/photos/open-concept-kitchen-living-room.jpg",
+    "w": 1293,
+    "h": 875,
+    "alt": "Open-concept kitchen and living room with gray shaker cabinets, a white peninsula, recessed lights, and gray wood-look flooring",
+    "label": "",
+    "portrait": false
+   }
+  ],
+  "city": "",
+  "year": "",
+  "review": null
+ },
+ {
+  "slug": "project-dark-wood-stone-kitchen",
+  "order": 7,
+  "type": "Kitchen",
+  "service": "kitchen-remodeling",
+  "offer": "kitchen-remodel-offer",
+  "title": "Dark Wood and Stone Kitchen with a Waterfall Island",
+  "summary": "Dark wood cabinets, a stone waterfall island with seating for four, and high windows in an open kitchen and living space.",
+  "story": [
+   "A modern kitchen built to gather around.",
+   "Dark wood flat-panel cabinets run to the ceiling, with tall pantry cabinets and a built-in microwave. The stone waterfall island seats four, the stone continues up the backsplash, and a row of high windows brings in light above the cabinets. Pendants over the island and recessed lights finish it, open to the living area."
+  ],
+  "did": [
+   "Dark wood flat-panel cabinets",
+   "Stone waterfall island with seating",
+   "Stone backsplash",
+   "Tall pantry cabinets and built-in microwave",
+   "Pendant and recessed lighting",
+   "Wood flooring"
+  ],
+  "cover": 0,
+  "pairs": [],
+  "photos": [
+   {
+    "src": "assets/photos/dark-wood-stone-kitchen.jpg",
+    "w": 1320,
+    "h": 865,
+    "alt": "Kitchen with dark wood cabinets, a stone waterfall island with four stools, pendant lights, and stainless appliances",
+    "label": "",
+    "portrait": false
+   },
+   {
+    "src": "assets/photos/kitchen-island-seating.jpg",
+    "w": 1320,
+    "h": 865,
+    "alt": "Stone island and backsplash with a built-in microwave, tall pantry cabinets, and high windows",
+    "label": "",
+    "portrait": false
+   },
+   {
+    "src": "assets/photos/open-kitchen-living-room.jpg",
+    "w": 1320,
+    "h": 874,
+    "alt": "Kitchen open to the living area, with a stone island, pendant and recessed lighting, and wood flooring",
+    "label": "",
+    "portrait": false
+   }
+  ],
+  "city": "",
+  "year": "",
+  "review": null
+ },
+ {
+  "slug": "project-finished-basement-soffits",
+  "order": 8,
+  "type": "Basement",
+  "service": "basement-remodeling",
+  "offer": null,
+  "title": "Finished Basement with Clean Soffit Lines",
+  "summary": "An unfinished basement turned into one big open living space, with soffits hiding beams and ducts, new doors and carpet.",
+  "story": [
+   "Basements usually have beams and ductwork running across the ceiling. The trick is to make them look intentional.",
+   "Here, soffits frame the ceiling around the beams and ducts, with recessed lights in between. New white doors lead to a bathroom and storage, a bifold closet adds storage, a black railing runs along the stairs, and beige carpet covers one big open space."
+  ],
+  "did": [
+   "Framing, insulation and drywall",
+   "Soffits around beams and ducts",
+   "Recessed lighting",
+   "Doors to bathroom and storage, bifold closet",
+   "Black stair railing",
+   "Carpet throughout"
+  ],
+  "cover": 1,
+  "pairs": [],
+  "photos": [
+   {
+    "src": "assets/photos/basement-soffit-doors.jpg",
+    "w": 1320,
+    "h": 824,
+    "alt": "Finished basement with beige walls, white doors, soffits along the ceiling, a black railing at the stairs, and beige carpet",
+    "label": "",
+    "portrait": false
+   },
+   {
+    "src": "assets/photos/basement-soffit-room.jpg",
+    "w": 1320,
+    "h": 816,
+    "alt": "One large finished basement room with soffits framing the ceiling and doors to a bathroom and storage",
+    "label": "",
+    "portrait": false
+   },
+   {
+    "src": "assets/photos/basement-soffit-closet.jpg",
+    "w": 1320,
+    "h": 812,
+    "alt": "Finished basement with clean soffit lines, recessed lights, bifold closet doors, and new carpet",
+    "label": "",
+    "portrait": false
+   }
+  ],
+  "city": "",
+  "year": "",
+  "review": null
+ },
+ {
+  "slug": "project-modern-basement-floating-stairs",
+  "order": 9,
+  "type": "Basement",
+  "service": "basement-remodeling",
+  "offer": null,
+  "title": "Modern Basement with Floating Stairs",
+  "summary": "A bright family room under new floating wood stairs with a black steel railing.",
+  "story": [
+   "The stairs are the centerpiece of this basement.",
+   "Floating wood treads with a black steel railing open up the room instead of closing it off. A gray accent wall, recessed lighting, a built-in ledge and patterned carpet make the space under and around the stairs a bright, open family room."
+  ],
+  "did": [
+   "Floating wood stairs",
+   "Black steel railing",
+   "Gray accent wall",
+   "Recessed lighting",
+   "Built-in ledge",
+   "Patterned carpet"
+  ],
+  "cover": 0,
+  "pairs": [],
+  "photos": [
+   {
+    "src": "assets/photos/basement-stairs-gray.jpg",
+    "w": 1320,
+    "h": 813,
+    "alt": "Modern basement with floating wood stairs, a black steel railing, a gray accent wall, recessed lighting, and patterned carpet",
+    "label": "",
+    "portrait": false
+   },
+   {
+    "src": "assets/photos/basement-stairs-open.jpg",
+    "w": 1320,
+    "h": 809,
+    "alt": "Bright open family room under the new stairs, with a built-in ledge and recessed lighting",
+    "label": "",
+    "portrait": false
+   }
+  ],
+  "city": "",
+  "year": "",
+  "review": null
+ }
+]
