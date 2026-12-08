@@ -426,7 +426,7 @@ document.querySelectorAll("[data-compare]").forEach((fig) => {
         name: `${val("first")} ${val("last")}`, phone: val("phone"), email: val("email"), address: val("address"),
         timing: form.elements.timing.value, contact: form.elements.contact.value,
         projects: [{ type: trade, desc: val("desc") || `${trade} remodel` }],
-        promo: form.dataset.promo, website: val("website"), page: location.pathname,
+        promo: form.dataset.promo, sms_consent: !!form.elements.sms_consent?.checked, website: val("website"), page: location.pathname,
       }),
     })
       .then((r) => r.json().catch(() => ({})).then((j) => ({ ok: r.ok && j.ok, error: j.error })))
@@ -506,7 +506,7 @@ document.querySelectorAll("[data-compare]").forEach((fig) => {
     fetch(form.dataset.endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...data, website: val("website"), page: location.pathname }),
+      body: JSON.stringify({ ...data, sms_consent: !!form.elements.sms_consent?.checked, website: val("website"), page: location.pathname }),
     })
       .then((r) => r.json().catch(() => ({})).then((j) => ({ ok: r.ok && j.ok, error: j.error })))
       .catch(() => ({ ok: false }))
