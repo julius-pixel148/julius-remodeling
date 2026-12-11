@@ -5,7 +5,21 @@
   "redirects": [
     { "source": "/flooring-interior-finish", "destination": "/flooring-installation", "permanent": true },
     { "source": "/doors-windows-repairs", "destination": "/door-replacement", "permanent": true },
-    { "source": "/promotions", "destination": "/specials", "permanent": true }
+    { "source": "/promotions", "destination": "/specials", "permanent": true },
+    { "source": "/areas-we-serve", "destination": "/service-areas", "permanent": true },
+    { "source": "/contact", "destination": "/#contact", "permanent": true },
+    { "source": "/reviews", "destination": "/#reviews", "permanent": true },
+    { "source": "/reviews/page/:n", "destination": "/#reviews", "permanent": true },
+    { "source": "/gallery", "destination": "/projects", "permanent": true },
+    { "source": "/blog", "destination": "/articles", "permanent": true },
+    { "source": "/blog/:path*", "destination": "/articles", "permanent": true },
+    { "source": "/decks-patios", "destination": "/decks", "permanent": true },
+    { "source": "/drywall-insulation", "destination": "/drywall-repair", "permanent": true },
+    { "source": "/flooring", "destination": "/flooring-installation", "permanent": true },
+    { "source": "/kitchen-bathroom-basement-remodeling", "destination": "/kitchen-remodeling", "permanent": true },
+    { "source": "/kitchen-refinishing", "destination": "/kitchen-remodeling", "permanent": true },
+    { "source": "/painting", "destination": "/interior-finish-carpentry", "permanent": true },
+    { "source": "/sitemap", "destination": "/", "permanent": true }
   ],
   "headers": [
     {
