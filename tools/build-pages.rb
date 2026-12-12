@@ -3265,14 +3265,41 @@ def project_page(p)
   HTML
 end
 
+# Projects list page: a featured project, a filterable grid of cards (before|after split thumbnails), browse-by-service links.
+PROJ_PLURAL = { "Kitchen" => "Kitchens", "Bathroom" => "Bathrooms", "Basement" => "Basements" }
+
+# Card thumbnail: before and after side by side when the job has a pair, otherwise the cover photo.
+def proj_thumb(p, lazy = true)
+  ph = p[:photos]
+  if p[:pairs].any?
+    b, a = p[:pairs].first
+    %(<span class="pc-img pc-split">#{proj_img(ph[b], "", lazy)}#{proj_img(ph[a], "", lazy)}<span class="mono pc-tag b">Before</span><span class="mono pc-tag a">After</span></span>)
+  else
+    %(<span class="pc-img">#{proj_img(ph[p[:cover]], "", lazy)}</span>)
+  end
+end
+
 def projects_hub
   types = PROJECTS.map { |p| p[:type] }.uniq
-  cards = PROJECTS.map { |p|
-    c = p[:photos][p[:cover]]
-    ba = p[:pairs].any? ? %(<span class="mono proj-badge">Before &amp; after</span>) : ""
-    %(<a class="proj-card" href="#{p[:slug]}.html" data-type="#{ah(p[:type])}"><span class="proj-card-img">#{proj_img(c)}#{ba}</span><span class="mono">#{ah(p[:type])}</span><h2>#{ah(p[:title])}</h2><p>#{ah(p[:summary])}</p><span class="go">See the project <span aria-hidden="true">→</span></span></a>)
-  }.join("\n        ")
-  ld = JSON.generate({ "@context" => "https://schema.org", "@type" => "CollectionPage", "name" => "Julius Remodeling Group projects", "url" => "https://www.juliusremodeling.com/projects" })
+  count = ->(t) { PROJECTS.count { |p| p[:type] == t } }
+  feat = PROJECTS.first
+  rest = PROJECTS.drop(1)
+  photos = PROJECTS.sum { |p| p[:photos].size }
+  pairs = PROJECTS.sum { |p| p[:pairs].size }
+  fph = feat[:photos]
+  fb, fa = feat[:pairs].first || [feat[:cover], feat[:cover]]
+  cards = rest.map { |p|
+    meta = [p[:city], p[:year]].reject { |x| x.to_s.empty? }.map { |x| ah(x) }.join(" · ")
+    %(<a class="proj-card" href="#{p[:slug]}.html" data-type="#{ah(p[:type])}">#{proj_thumb(p)}<span class="pc-body"><span class="mono pc-type">#{ah(p[:type])}#{meta.empty? ? "" : " · #{meta}"}</span><h3>#{ah(p[:title])}</h3><p>#{ah(p[:summary])}</p><span class="pc-foot"><span class="mono">#{p[:photos].size} photos#{p[:pairs].any? ? " · before &amp; after" : ""}</span><span class="go" aria-hidden="true">→</span></span></span></a>)
+  }.join("\n          ")
+  svc = types.map { |t|
+    s = PROJECTS.find { |p| p[:type] == t }[:service]
+    %(<a class="pb-svc" href="#{s}.html"><span class="mono">#{count.(t)} #{count.(t) == 1 ? "project" : "projects"}</span><b>#{ah(t)} remodeling</b><span class="go">See the service <span aria-hidden="true">→</span></span></a>)
+  }.join
+  ld = JSON.generate({ "@context" => "https://schema.org", "@type" => "CollectionPage", "name" => "Remodeling projects by Julius Remodeling Group",
+    "url" => "https://www.juliusremodeling.com/projects", "about" => { "@id" => "https://www.juliusremodeling.com/#business" },
+    "mainEntity" => { "@type" => "ItemList", "numberOfItems" => PROJECTS.size,
+      "itemListElement" => PROJECTS.each_with_index.map { |p, i| { "@type" => "ListItem", "position" => i + 1, "name" => p[:title], "url" => "https://www.juliusremodeling.com/#{p[:slug]}" } } } }).gsub("</", "<\\/")
   <<~HTML
     #{head_html("Remodeling Projects", "Finished kitchens, bathrooms and basements by Julius Remodeling Group, with before and after photos.", ld)}
     <body>
@@ -3280,20 +3307,51 @@ def projects_hub
 
     <main id="top">
 
-    <section class="dark page-top" aria-labelledby="h1">
+    <section class="dark page-top pb-top" aria-labelledby="h1">
       <div class="wrap">
-        <p class="eyebrow">Projects</p>
-        <h1 id="h1">Real homes, <em>real results.</em></h1>
-        <p class="lede">Kitchens, bathrooms and basements we've finished, with before and after photos and what we did on each one.</p>
+        <p class="eyebrow">Our work</p>
+        <h1 id="h1">Remodeling projects, <em>before &amp; after.</em></h1>
+        <p class="lede">Real kitchens, bathrooms and basements we've finished for homeowners in Seattle and the Eastside. Open any project to see the before and after photos, the story behind it, and exactly what we did.</p>
+        <dl class="pb-stats">
+          <div><dt class="mono">Projects shown</dt><dd>#{PROJECTS.size}</dd></div>
+          <div><dt class="mono">Photos</dt><dd>#{photos}</dd></div>
+          <div><dt class="mono">Before &amp; afters</dt><dd>#{pairs}</dd></div>
+          <div><dt class="mono">Projects completed</dt><dd>1,500+</dd></div>
+        </dl>
       </div>
     </section>
 
-    <section class="sheet sec">
+    <section class="sheet sec pb-sec" aria-label="Projects">
       <div class="wrap">
-        <div class="proj-filter" role="group" aria-label="Filter projects"><button type="button" aria-pressed="true" data-filter="">All</button>#{types.map { |t| %(<button type="button" aria-pressed="false" data-filter="#{ah(t)}">#{ah(t)}s</button>) }.join}</div>
-        <div class="proj-list">
-        #{cards}
+        <a class="pb-feat proj-card" href="#{feat[:slug]}.html" data-type="#{ah(feat[:type])}">
+          <span class="pb-feat-img">
+            <span class="pf-ph">#{proj_img(fph[fb], "", false)}<span class="mono pc-tag b">Before</span></span>
+            <span class="pf-ph">#{proj_img(fph[fa], "", false)}<span class="mono pc-tag a">After</span></span>
+          </span>
+          <span class="pb-feat-body">
+            <span class="mono pc-type">Featured · #{ah(feat[:type])}</span>
+            <h2>#{ah(feat[:title])}</h2>
+            <p>#{ah(feat[:summary])}</p>
+            <ul>#{feat[:did].first(4).map { |d| "<li>#{ah(d)}</li>" }.join}</ul>
+            <span class="btn btn-ink">See the full project <span class="ar" aria-hidden="true">→</span></span>
+          </span>
+        </a>
+
+        <div class="pb-bar">
+          <h2 class="pb-h">All projects</h2>
+          <div class="proj-filter" role="group" aria-label="Filter projects"><button type="button" aria-pressed="true" data-filter="">All <span>#{PROJECTS.size}</span></button>#{types.map { |t| %(<button type="button" aria-pressed="false" data-filter="#{ah(t)}">#{ah(PROJ_PLURAL[t] || "#{t}s")} <span>#{count.(t)}</span></button>) }.join}</div>
         </div>
+        <div class="proj-list">
+          #{cards}
+          <a class="pc-next" href="consultation.html"><span><span class="mono">Your home next</span><b>Picture your project <em>here.</em></b><p>Free consultation: we visit, measure, talk through ideas and budget, and send a written estimate.</p></span><span class="btn btn-brass">Book a free consultation <span class="ar" aria-hidden="true">→</span></span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet sec pb-svcs" aria-labelledby="svc-t">
+      <div class="wrap">
+        <div class="pb-svcs-head"><p class="eyebrow">Planning something similar?</p><h2 id="svc-t">Browse by <em>service.</em></h2></div>
+        <div class="pb-svc-list">#{svc}</div>
       </div>
     </section>
 
@@ -3462,7 +3520,7 @@ SEO = {
   "privacy-policy"            => ["Privacy Policy | #{BRAND}", nil],
   "404"                       => ["Page Not Found | #{BRAND}", nil],
 }
-SEO["projects"] = ["Remodeling Projects: Before &amp; After | #{BRAND}", nil]
+SEO["projects"] = ["Remodeling Projects: Before &amp; After | #{BRAND}", "Before and after photos of kitchen, bathroom and basement remodels we finished in Seattle and the Eastside, with the story and scope of each project."]
 PROJECTS.each { |p| t = ah(p[:title]); SEO[p[:slug]] = [t.length > 46 ? t : "#{t} | #{BRAND}", ah(p[:summary])] }
 SEO["articles"] = ["Remodeling Articles: Seattle &amp; Eastside | #{BRAND}", nil]
 ARTICLES.each { |a| t = ah(a[:title]); SEO[a[:slug]] = [t.length > 46 ? t : "#{t} | #{BRAND}", ah(a[:meta])] }
