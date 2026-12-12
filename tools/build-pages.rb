@@ -3281,20 +3281,17 @@ end
 
 def projects_hub
   types = PROJECTS.map { |p| p[:type] }.uniq
-  count = ->(t) { PROJECTS.count { |p| p[:type] == t } }
   feat = PROJECTS.first
   rest = PROJECTS.drop(1)
-  photos = PROJECTS.sum { |p| p[:photos].size }
-  pairs = PROJECTS.sum { |p| p[:pairs].size }
   fph = feat[:photos]
   fb, fa = feat[:pairs].first || [feat[:cover], feat[:cover]]
   cards = rest.map { |p|
     meta = [p[:city], p[:year]].reject { |x| x.to_s.empty? }.map { |x| ah(x) }.join(" · ")
-    %(<a class="proj-card" href="#{p[:slug]}.html" data-type="#{ah(p[:type])}">#{proj_thumb(p)}<span class="pc-body"><span class="mono pc-type">#{ah(p[:type])}#{meta.empty? ? "" : " · #{meta}"}</span><h3>#{ah(p[:title])}</h3><p>#{ah(p[:summary])}</p><span class="pc-foot"><span class="mono">#{p[:photos].size} photos#{p[:pairs].any? ? " · before &amp; after" : ""}</span><span class="go" aria-hidden="true">→</span></span></span></a>)
+    %(<a class="proj-card" href="#{p[:slug]}.html" data-type="#{ah(p[:type])}">#{proj_thumb(p)}<span class="pc-body"><span class="mono pc-type">#{ah(p[:type])}#{meta.empty? ? "" : " · #{meta}"}</span><h3>#{ah(p[:title])}</h3><p>#{ah(p[:summary])}</p><span class="pc-foot"><span class="mono">See the project</span><span class="go" aria-hidden="true">→</span></span></span></a>)
   }.join("\n          ")
   svc = types.map { |t|
     s = PROJECTS.find { |p| p[:type] == t }[:service]
-    %(<a class="pb-svc" href="#{s}.html"><span class="mono">#{count.(t)} #{count.(t) == 1 ? "project" : "projects"}</span><b>#{ah(t)} remodeling</b><span class="go">See the service <span aria-hidden="true">→</span></span></a>)
+    %(<a class="pb-svc" href="#{s}.html"><span class="mono">#{ah(t)}</span><b>#{ah(t)} remodeling</b><span class="go">See the service <span aria-hidden="true">→</span></span></a>)
   }.join
   ld = JSON.generate({ "@context" => "https://schema.org", "@type" => "CollectionPage", "name" => "Remodeling projects by Julius Remodeling Group",
     "url" => "https://www.juliusremodeling.com/projects", "about" => { "@id" => "https://www.juliusremodeling.com/#business" },
@@ -3312,12 +3309,6 @@ def projects_hub
         <p class="eyebrow">Our work</p>
         <h1 id="h1">Remodeling projects, <em>before &amp; after.</em></h1>
         <p class="lede">Real kitchens, bathrooms and basements we've finished for homeowners in Seattle and the Eastside. Open any project to see the before and after photos, the story behind it, and exactly what we did.</p>
-        <dl class="pb-stats">
-          <div><dt class="mono">Projects shown</dt><dd>#{PROJECTS.size}</dd></div>
-          <div><dt class="mono">Photos</dt><dd>#{photos}</dd></div>
-          <div><dt class="mono">Before &amp; afters</dt><dd>#{pairs}</dd></div>
-          <div><dt class="mono">Projects completed</dt><dd>1,500+</dd></div>
-        </dl>
       </div>
     </section>
 
@@ -3339,7 +3330,7 @@ def projects_hub
 
         <div class="pb-bar">
           <h2 class="pb-h">All projects</h2>
-          <div class="proj-filter" role="group" aria-label="Filter projects"><button type="button" aria-pressed="true" data-filter="">All <span>#{PROJECTS.size}</span></button>#{types.map { |t| %(<button type="button" aria-pressed="false" data-filter="#{ah(t)}">#{ah(PROJ_PLURAL[t] || "#{t}s")} <span>#{count.(t)}</span></button>) }.join}</div>
+          <div class="proj-filter" role="group" aria-label="Filter projects"><button type="button" aria-pressed="true" data-filter="">All</button>#{types.map { |t| %(<button type="button" aria-pressed="false" data-filter="#{ah(t)}">#{ah(PROJ_PLURAL[t] || "#{t}s")}</button>) }.join}</div>
         </div>
         <div class="proj-list">
           #{cards}

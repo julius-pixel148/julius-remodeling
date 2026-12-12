@@ -1536,12 +1536,6 @@ form.ef[hidden],.ef-done[hidden]{display:none}
 .proj-mini img{height:auto}
 /* projects list page */
 .pb-top .lede{max-width:60ch}
-.pb-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:clamp(32px,4vw,52px) 0 0;border-top:1px solid var(--rule-d)}
-.pb-stats div{padding:18px 18px 0 0}
-.pb-stats div + div{padding-left:18px;border-left:1px solid var(--rule-d)}
-.pb-stats dt{color:var(--gold);font-size:10.5px}
-.pb-stats dd{margin:6px 0 0;font:500 clamp(30px,3.4vw,46px)/1 var(--display);color:var(--ivory)}
-@media (max-width:640px){.pb-stats{grid-template-columns:1fr 1fr}.pb-stats div:nth-child(3){padding-left:0;border-left:0}.pb-stats div{padding-bottom:14px}}
 .pc-tag{position:absolute;top:12px;padding:6px 9px;font-size:10px;pointer-events:none}
 .pc-tag.b{left:12px;background:rgba(14,13,11,.82);color:var(--ivory)}
 .pc-tag.a{right:12px;background:var(--gold);color:var(--night)}
