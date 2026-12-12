@@ -53,16 +53,37 @@ SERVICE_GROUPS = [
 ALL = REMODELING + ADDITIONS + EXTERIOR + INTERIOR
 # City pages. Add or remove a city here and in CITY_PAGES (further down), then rebuild.
 AREAS = [
-  { slug: "remodeling-seattle-wa",       name: "Seattle" },
-  { slug: "remodeling-bellevue-wa",      name: "Bellevue" },
-  { slug: "remodeling-mercer-island-wa", name: "Mercer Island" },
-  { slug: "remodeling-kirkland-wa",      name: "Kirkland" },
-  { slug: "remodeling-redmond-wa",       name: "Redmond" },
-  { slug: "remodeling-sammamish-wa",     name: "Sammamish" },
-  { slug: "remodeling-issaquah-wa",      name: "Issaquah" },
-  { slug: "remodeling-bothell-wa",       name: "Bothell" },
-  { slug: "remodeling-renton-wa",        name: "Renton" },
-  { slug: "remodeling-shoreline-wa",     name: "Shoreline" },
+  { slug: "remodeling-seattle-wa", name: "Seattle", region: "Seattle &amp; North", menu: true },
+  { slug: "remodeling-bellevue-wa", name: "Bellevue", region: "Eastside", menu: true },
+  { slug: "remodeling-mercer-island-wa", name: "Mercer Island", region: "Eastside", menu: true },
+  { slug: "remodeling-kirkland-wa", name: "Kirkland", region: "Eastside", menu: true },
+  { slug: "remodeling-redmond-wa", name: "Redmond", region: "Eastside", menu: true },
+  { slug: "remodeling-sammamish-wa", name: "Sammamish", region: "Eastside", menu: true },
+  { slug: "remodeling-issaquah-wa", name: "Issaquah", region: "Eastside", menu: true },
+  { slug: "remodeling-bothell-wa", name: "Bothell", region: "Eastside", menu: true },
+  { slug: "remodeling-renton-wa", name: "Renton", region: "South King County", menu: true },
+  { slug: "remodeling-shoreline-wa", name: "Shoreline", region: "Seattle &amp; North", menu: true },
+  {slug: "remodeling-woodinville-wa", name: "Woodinville", region: "Eastside"},
+  {slug: "remodeling-newcastle-wa", name: "Newcastle", region: "Eastside"},
+  {slug: "remodeling-kenmore-wa", name: "Kenmore", region: "Seattle &amp; North"},
+  {slug: "remodeling-edmonds-wa", name: "Edmonds", region: "Snohomish County"},
+  {slug: "remodeling-lynnwood-wa", name: "Lynnwood", region: "Snohomish County"},
+  {slug: "remodeling-everett-wa", name: "Everett", region: "Snohomish County"},
+  {slug: "remodeling-monroe-wa", name: "Monroe", region: "Snohomish County"},
+  {slug: "remodeling-duvall-wa", name: "Duvall", region: "Snoqualmie Valley"},
+  {slug: "remodeling-carnation-wa", name: "Carnation", region: "Snoqualmie Valley"},
+  {slug: "remodeling-fall-city-wa", name: "Fall City", region: "Snoqualmie Valley"},
+  {slug: "remodeling-kent-wa", name: "Kent", region: "South King County"},
+  {slug: "remodeling-auburn-wa", name: "Auburn", region: "South King County"},
+  {slug: "remodeling-maple-valley-wa", name: "Maple Valley", region: "South King County"},
+  {slug: "remodeling-covington-wa", name: "Covington", region: "South King County"},
+  {slug: "remodeling-black-diamond-wa", name: "Black Diamond", region: "South King County"},
+  {slug: "remodeling-tacoma-wa", name: "Tacoma", region: "Pierce &amp; Thurston"},
+  {slug: "remodeling-puyallup-wa", name: "Puyallup", region: "Pierce &amp; Thurston"},
+  {slug: "remodeling-bonney-lake-wa", name: "Bonney Lake", region: "Pierce &amp; Thurston"},
+  {slug: "remodeling-spanaway-wa", name: "Spanaway", region: "Pierce &amp; Thurston"},
+  {slug: "remodeling-gig-harbor-wa", name: "Gig Harbor", region: "Pierce &amp; Thurston"},
+  {slug: "remodeling-olympia-wa", name: "Olympia", region: "Pierce &amp; Thurston"},
 ]
 LICENSE_URL = "https://secure.lni.wa.gov/verify/Detail.aspx?UBI=604945953&amp;LIC=JULIURG780NJ&amp;SAW="
 
@@ -85,7 +106,7 @@ def header(current, home: false)
         <nav class="menu" id="nav" aria-label="Main">
           <a href="projects.html"#{current == "projects" ? ' aria-current="page"' : ""}>Projects</a>
           <div class="dd svc"><a href="#{p}#services"#{svc_cur}>Services</a><div class="dd-panel two four">#{SERVICE_GROUPS.map { |(t, l)| %(<div><span class="mono">#{t}</span>#{links(l, current)}</div>) }.join}</div></div>
-          <div class="dd"><a href="service-areas.html"#{area_cur}>Areas</a><div class="dd-panel areas">#{links(AREAS, current)}<a href="service-areas.html">All service areas</a></div></div>
+          <div class="dd"><a href="service-areas.html"#{area_cur}>Areas</a><div class="dd-panel areas">#{links(AREAS.select { |a| a[:menu] }, current)}<a href="service-areas.html">All #{AREAS.size} service areas</a></div></div>
           <a href="specials.html"#{promo_cur}>Specials</a>
           <a href="about.html"#{current == "about" ? ' aria-current="page"' : ""}>About</a><a href="articles.html"#{current == "articles" ? ' aria-current="page"' : ""}>Articles</a><a href="#{p}#contact">Contact</a>
         </nav>
@@ -437,7 +458,7 @@ def footer(home: false, news: true)
           <div><h4 class="mono">Remodeling</h4><ul>#{li.(REMODELING)}</ul><h4 class="mono">Additions &amp; new builds</h4><ul>#{li.(ADDITIONS)}</ul></div>
           <div><h4 class="mono">Exterior &amp; outdoor</h4><ul>#{li.(EXTERIOR)}</ul></div>
           <div><h4 class="mono">Interior &amp; systems</h4><ul>#{li.(INTERIOR)}</ul></div>
-          <div><h4 class="mono"><a href="service-areas.html">Service areas</a></h4><ul>#{li.(AREAS)}</ul></div>
+          <div><h4 class="mono"><a href="service-areas.html">Service areas</a></h4><ul>#{li.(AREAS.select { |a| a[:menu] })}<li><a href="service-areas.html">All #{AREAS.size} service areas →</a></li></ul></div>
           <div><h4 class="mono">Contact</h4><ul><li><a href="tel:" data-tel data-k="phone">[Phone]</a></li><li><a href="mailto:ask@juliusremodeling.com" data-mail data-k="email">ask@juliusremodeling.com</a></li><li data-k="hours">[Business hours]</li><li><a href="#{GOOGLE_MAPS}" target="_blank" rel="noopener" data-k="address">[Address]</a></li><li><a href="#{LICENSE_URL}" target="_blank" rel="noopener">WA License <span data-k="license">[License #]</span> ↗</a></li><li data-k="insurance">[Insurance details]</li><li><a href="https://www.youtube.com/@Juliusremodelinggroup" target="_blank" rel="noopener">YouTube ↗</a></li><li><a href="#{IG_URL}" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="#{GOOGLE_URL}" target="_blank" rel="noopener">Google reviews ↗</a></li></ul></div>
         </div>
         <div class="legal mono"><span>© 2026 Julius Remodeling Group</span><span class="flinks"><a href="about.html">About us</a><a href="specials.html">Specials</a><a href="projects.html">Projects</a><a href="articles.html">Articles</a><a href="newsletter.html">Newsletter</a><a href="terms-and-conditions.html">Terms &amp; Conditions</a><a href="privacy-policy.html">Privacy Policy</a></span><span>Bellevue, WA · Serving Seattle &amp; the Eastside</span></div>
@@ -905,7 +926,7 @@ PAGES = [
     faq: [
       ["My cabinets are old. Should I paint them or replace them?", "If the cabinet boxes are solid and you like the layout, repainting with new hardware is the most budget-friendly way to transform the kitchen. If they are worn, water-damaged, or the layout does not work, replacing them with semi-custom or custom cabinets makes more sense. We will give you an honest recommendation at the consultation."],
       ["What's the difference between semi-custom and custom cabinets?", "Semi-custom cabinets come in standard sizes with many styles, finishes, and modifications. Custom cabinets are built to your exact dimensions and design, which suits unusual spaces, full-height storage, and one-of-a-kind islands. See the comparison above."],
-      ["Do I need to hire my own electrician and plumber?", "Yes. Electrical and plumbing work is managed by our team under our license, including new circuits, lighting, sink and appliance hookups, and moving lines for a new layout. Permits are coordinated when required."],
+      ["Do I need to hire my own electrician and plumber?", "No. Electrical and plumbing work is managed by our team under our license, including new circuits, lighting, sink and appliance hookups, and moving lines for a new layout. Permits are coordinated when required."],
       ["Can you move things around and change my kitchen's layout?", "Yes. Layout changes are worked out during design and planning, including any plumbing and electrical moves, and permits are coordinated when required."],
       ["Can you remodel the kitchen in my condo?", "Yes. Kitchens inside buildings also need HOA approvals, elevator bookings, and building rules handled. #{CONDO_LINK}."],
     ],
@@ -1033,7 +1054,7 @@ cards: [
     quote: :david,
     faq: [
       ["Can we keep living in the house during the remodel?", "It depends on the scope. We'll talk it through at your consultation and, where it makes sense, plan the work in phases so part of the house stays usable."],
-      ["Do I have to deal with the permits myself?", "Yes. We coordinate permits when required and prepare your project for construction before demolition begins."],
+      ["Do I have to deal with the permits myself?", "No. We coordinate permits when required and prepare your project for construction before demolition begins."],
       ["Can you remodel my whole condo?", "Yes. Full-unit condo and apartment renovations follow the same process, plus the building approvals. #{CONDO_LINK}."],
     ],
   },
@@ -2324,6 +2345,258 @@ CITY_PAGES = {
     photo: "bath-1", quote: :david,
     nearby: %w[remodeling-seattle-wa remodeling-bothell-wa remodeling-kirkland-wa],
   },
+  "remodeling-woodinville-wa" => {
+    h1: "Woodinville remodeling, <em>made for how you live.</em>",
+    lede: "Kitchens, bathrooms, basements, and whole-home remodels for Woodinville homes, from wine-country acreage to neighborhoods in the Hollywood District and Wellington.",
+    homes_h: "Woodinville homes, <em>room to grow.</em>",
+    homes: ["Many Woodinville homes sit on larger lots, with 1980s and 1990s houses that have good bones but builder-grade kitchens, original bathrooms, and unfinished bonus rooms or basements. Updating the kitchen, turning a tub into a walk-in shower, and finishing the lower level are some of the most common projects here.", "On bigger properties, outdoor work often comes up too: decks, patios, and landscaping can be planned together with the interior so the house and yard feel like one project."],
+    hoods: ["Hollywood District", "Wellington", "Leota", "Cottage Lake", "Downtown Woodinville"],
+    permits: "City of Woodinville (or King County for addresses outside city limits)",
+    condo: false,
+    photo: "kitchen-2",
+    quote: :david,
+    nearby: %w[remodeling-bothell-wa remodeling-kirkland-wa remodeling-redmond-wa],
+  },
+  "remodeling-newcastle-wa" => {
+    h1: "Newcastle remodeling, <em>close to home.</em>",
+    lede: "Kitchens, bathrooms, basements, and whole-home remodels for Newcastle homes, just minutes from our Bellevue office.",
+    homes_h: "Updating Newcastle's <em>family homes.</em>",
+    homes: ["Newcastle is mostly single-family neighborhoods built from the 1980s onward, many now ready for a second round of updates: a more open kitchen, a primary bathroom that feels like a retreat, and flooring that runs through the whole main level.", "Because it's next door to Bellevue and Renton, our crew is never far away, which keeps schedules tight and communication easy."],
+    hoods: ["Olympus", "China Creek", "Hazelwood", "Lake Boren"],
+    permits: "City of Newcastle",
+    condo: false,
+    photo: "bath-2",
+    quote: :rebecca,
+    nearby: %w[remodeling-bellevue-wa remodeling-renton-wa remodeling-issaquah-wa],
+  },
+  "remodeling-kenmore-wa" => {
+    h1: "Kenmore remodeling, <em>at the north end of the lake.</em>",
+    lede: "Kitchens, bathrooms, basements, and whole-home remodels for Kenmore houses, townhomes, and condos, from Inglewood to the Moorlands.",
+    homes_h: "Kenmore homes, <em>brought up to date.</em>",
+    homes: ["Kenmore has many mid-century ramblers and split-levels near the north end of Lake Washington, along with newer townhomes and condos near downtown. Older homes often need updated plumbing, electrical, and insulation along with the new kitchen or bathroom, and we plan for that before demolition.", "Split-levels here are great candidates for opening up the kitchen to the living room and finishing the lower level as a family room or guest suite."],
+    hoods: ["Inglewood", "Moorlands", "Arrowhead", "Downtown Kenmore"],
+    permits: "City of Kenmore",
+    condo: true,
+    photo: "laundry",
+    quote: :rebecca,
+    nearby: %w[remodeling-bothell-wa remodeling-shoreline-wa remodeling-kirkland-wa],
+  },
+  "remodeling-edmonds-wa" => {
+    h1: "Edmonds remodeling, <em>from the Bowl to Perrinville.</em>",
+    lede: "Kitchens, bathrooms, basements, and whole-home remodels for Edmonds houses and condos, from the waterfront to Westgate.",
+    homes_h: "Remodeling Edmonds <em>homes with character.</em>",
+    homes: ["Edmonds mixes older homes in and around the Bowl with mid-century houses on the hillsides, many with views worth opening up to. Kitchens that face the view, brighter bathrooms, and bigger windows are common requests here.", "Downtown Edmonds also has many condos, where HOA approvals, water shutoffs, and building rules are planned before any work starts."],
+    hoods: ["The Bowl", "Perrinville", "Seaview", "Westgate", "Five Corners"],
+    permits: "City of Edmonds",
+    condo: true,
+    photo: "kitchen-3",
+    quote: :david,
+    nearby: %w[remodeling-lynnwood-wa remodeling-shoreline-wa remodeling-kenmore-wa],
+  },
+  "remodeling-lynnwood-wa" => {
+    h1: "Lynnwood remodeling, <em>done right the first time.</em>",
+    lede: "Kitchens, bathrooms, basements, and whole-home remodels for Lynnwood houses, townhomes, and condos, from Alderwood to Meadowdale.",
+    homes_h: "Updating Lynnwood <em>homes and condos.</em>",
+    homes: ["Much of Lynnwood is 1960s and 1970s split-levels and ramblers, plus newer townhomes and condos near City Center. Older homes are often ready for a new kitchen, an updated bathroom, and flooring throughout, and many have a lower level that could become real living space.", "Condo and townhome remodels come with HOA approvals and building rules. We handle those as part of the project."],
+    hoods: ["Alderwood", "Meadowdale", "City Center", "Martha Lake", "Scriber Lake"],
+    permits: "City of Lynnwood",
+    condo: true,
+    photo: "bath-1",
+    quote: :rebecca,
+    nearby: %w[remodeling-edmonds-wa remodeling-everett-wa remodeling-bothell-wa],
+  },
+  "remodeling-everett-wa" => {
+    h1: "Everett remodeling, <em>old homes and new.</em>",
+    lede: "Kitchens, bathrooms, basements, and whole-home remodels for Everett homes, from historic North Everett to Silver Lake.",
+    homes_h: "Remodeling Everett's <em>historic and newer homes.</em>",
+    homes: ["North Everett is full of early-1900s homes with original layouts, old wiring, and plumbing that's reached the end of its life. We plan for what's behind the walls before demolition, so those updates are part of the scope and budget from day one.", "South Everett and Silver Lake have more 1970s to 2000s homes and condos, where kitchen and bath updates, new flooring, and finished basements are the usual starting point."],
+    hoods: ["North Everett", "Bayside", "Silver Lake", "Lowell", "View Ridge"],
+    permits: "City of Everett",
+    condo: true,
+    photo: "kitchen-1",
+    quote: :david,
+    nearby: %w[remodeling-lynnwood-wa remodeling-monroe-wa remodeling-edmonds-wa],
+  },
+  "remodeling-monroe-wa" => {
+    h1: "Monroe remodeling, <em>at the edge of the valley.</em>",
+    lede: "Kitchens, bathrooms, basements, and whole-home remodels for Monroe homes, from downtown to Fryelands and Lake Tye.",
+    homes_h: "Monroe homes, <em>ready for the next chapter.</em>",
+    homes: ["Monroe has older homes near downtown along with many newer subdivisions built in the last few decades. Newer houses are usually ready for kitchen, bath, and flooring upgrades, while older ones often need plumbing and electrical brought up to date too.", "Larger lots here make room for additions, garage conversions, and outdoor projects like decks and covered patios."],
+    hoods: ["Downtown Monroe", "Fryelands", "Lake Tye", "Woods Creek"],
+    permits: "City of Monroe",
+    condo: false,
+    photo: "floor-great",
+    quote: :rebecca,
+    nearby: %w[remodeling-duvall-wa remodeling-everett-wa remodeling-woodinville-wa],
+  },
+  "remodeling-duvall-wa" => {
+    h1: "Duvall remodeling, <em>small-town care.</em>",
+    lede: "Kitchens, bathrooms, basements, and whole-home remodels for Duvall homes, from Old Town to the hills above the valley.",
+    homes_h: "Remodeling homes in <em>the Snoqualmie Valley.</em>",
+    homes: ["Duvall homes range from older houses near Old Town to newer neighborhoods on the hillside. Many are ready for an updated kitchen, a walk-in shower in place of a tub, or a finished lower level for a growing family.", "Valley weather is hard on homes, so we pay extra attention to waterproofing, ventilation, and insulation, inside and out."],
+    hoods: ["Old Town Duvall", "Big Rock", "Cherry Valley"],
+    permits: "City of Duvall (or King County for addresses outside city limits)",
+    condo: false,
+    photo: "bath-2",
+    quote: :david,
+    nearby: %w[remodeling-carnation-wa remodeling-monroe-wa remodeling-redmond-wa],
+  },
+  "remodeling-carnation-wa" => {
+    h1: "Carnation remodeling, <em>built for valley living.</em>",
+    lede: "Kitchens, bathrooms, basements, and whole-home remodels for Carnation homes and the rural properties around town.",
+    homes_h: "Carnation homes, <em>inside and out.</em>",
+    homes: ["Carnation is a small town surrounded by farmland and rural lots, with homes ranging from older farmhouses to newer neighborhoods. Older houses often need updated plumbing, electrical, and insulation along with the new kitchen or bathroom.", "With more land comes more possibility: additions, ADUs, decks, and covered outdoor spaces are common here, and we plan them with the same care as the inside of the house."],
+    hoods: ["Downtown Carnation", "Tolt Hill", "Lake Marcel"],
+    permits: "City of Carnation (or King County for rural addresses)",
+    condo: false,
+    photo: "addition-rear-framing",
+    quote: :rebecca,
+    nearby: %w[remodeling-duvall-wa remodeling-fall-city-wa remodeling-sammamish-wa],
+  },
+  "remodeling-fall-city-wa" => {
+    h1: "Fall City remodeling, <em>on the river and up the hill.</em>",
+    lede: "Kitchens, bathrooms, basements, and whole-home remodels for Fall City homes and properties along the Snoqualmie River.",
+    homes_h: "Remodeling rural <em>Fall City homes.</em>",
+    homes: ["Fall City is an unincorporated community, so most permits go through King County rather than a city. We coordinate that process as part of preparing your project, before construction begins.", "Many homes here are on larger rural lots, often with older systems that need updating. Kitchens, bathrooms, additions, and outdoor living spaces are all common projects."],
+    hoods: ["Fall City", "Lake Alice", "Preston", "Snoqualmie River valley"],
+    permits: "King County Department of Local Services",
+    condo: false,
+    photo: "second-story-roof-crew",
+    quote: :david,
+    nearby: %w[remodeling-carnation-wa remodeling-issaquah-wa remodeling-sammamish-wa],
+  },
+  "remodeling-kent-wa" => {
+    h1: "Kent remodeling, <em>from the valley to East Hill.</em>",
+    lede: "Kitchens, bathrooms, basements, and whole-home remodels for Kent houses, townhomes, and condos, from downtown to Panther Lake.",
+    homes_h: "Updating Kent <em>homes, room by room.</em>",
+    homes: ["Kent has a wide mix of homes: mid-century ramblers on West Hill, 1970s to 1990s neighborhoods on East Hill, and newer townhomes and condos near Kent Station. Each needs a different starting point, and we'll recommend the level of work that fits your goals and budget.", "Common projects here include opening up the kitchen, converting a tub to a walk-in shower, new flooring throughout, and finishing a basement or garage space."],
+    hoods: ["East Hill", "West Hill", "Panther Lake", "Kent Station", "Meridian"],
+    permits: "City of Kent",
+    condo: true,
+    photo: "kitchen-1",
+    quote: :rebecca,
+    nearby: %w[remodeling-renton-wa remodeling-auburn-wa remodeling-covington-wa],
+  },
+  "remodeling-auburn-wa" => {
+    h1: "Auburn remodeling, <em>planned around your family.</em>",
+    lede: "Kitchens, bathrooms, basements, and whole-home remodels for Auburn homes, from Lea Hill to Lakeland Hills.",
+    homes_h: "Auburn homes, <em>brought up to date.</em>",
+    homes: ["Auburn has older homes near downtown along with large neighborhoods built in the last few decades on Lea Hill and Lakeland Hills. Newer homes are often ready for kitchen and bath upgrades, while older ones may also need plumbing, electrical, and insulation work.", "Whether it's one bathroom or the whole house, the scope and budget are agreed in writing before demolition."],
+    hoods: ["Lea Hill", "Lakeland Hills", "West Hill", "Downtown Auburn"],
+    permits: "City of Auburn",
+    condo: false,
+    photo: "bath-1",
+    quote: :david,
+    nearby: %w[remodeling-kent-wa remodeling-covington-wa remodeling-puyallup-wa],
+  },
+  "remodeling-maple-valley-wa" => {
+    h1: "Maple Valley remodeling, <em>near the lakes and trails.</em>",
+    lede: "Kitchens, bathrooms, basements, and whole-home remodels for Maple Valley homes, from Lake Wilderness to Four Corners.",
+    homes_h: "Maple Valley homes, <em>made to fit your family.</em>",
+    homes: ["Maple Valley is mostly family neighborhoods built from the 1980s onward, many with kitchens, bathrooms, and bonus rooms that are ready for a refresh. These projects often touch several rooms at once, which is where one design, one schedule, and one budget make the biggest difference.", "Larger lots also make room for decks, patios, and additions planned together with the interior work."],
+    hoods: ["Lake Wilderness", "Four Corners", "Elk Run", "Wilderness Village"],
+    permits: "City of Maple Valley",
+    condo: false,
+    photo: "kitchen-2",
+    quote: :rebecca,
+    nearby: %w[remodeling-covington-wa remodeling-black-diamond-wa remodeling-renton-wa],
+  },
+  "remodeling-covington-wa" => {
+    h1: "Covington remodeling, <em>done with care.</em>",
+    lede: "Kitchens, bathrooms, basements, and whole-home remodels for Covington homes, from Timberlane to the neighborhoods around town center.",
+    homes_h: "Updating Covington <em>family homes.</em>",
+    homes: ["Covington grew quickly over the last few decades, and many of its homes now have kitchens, bathrooms, and floors that are 20 or 30 years old. Updating them together gives the whole house a consistent, finished look.", "Tub-to-shower conversions, kitchen islands, and new flooring throughout the main level are some of the most common projects we plan here."],
+    hoods: ["Timberlane", "Covington town center", "Jenkins Creek", "Pipe Lake"],
+    permits: "City of Covington",
+    condo: false,
+    photo: "laundry",
+    quote: :david,
+    nearby: %w[remodeling-maple-valley-wa remodeling-kent-wa remodeling-auburn-wa],
+  },
+  "remodeling-black-diamond-wa" => {
+    h1: "Black Diamond remodeling, <em>old town to new homes.</em>",
+    lede: "Kitchens, bathrooms, basements, and whole-home remodels for Black Diamond homes, from the historic town center to Lake Sawyer.",
+    homes_h: "Remodeling Black Diamond <em>homes of every age.</em>",
+    homes: ["Black Diamond has historic homes near the old town center, lakefront houses around Lake Sawyer, and brand-new neighborhoods. Older homes often need systems brought up to date, while newer ones are ready for upgrades like a custom shower or a more functional kitchen.", "Being a little farther out doesn't change how we work: one point of contact, a written scope and budget, and a crew that keeps you informed."],
+    hoods: ["Old Town Black Diamond", "Lake Sawyer", "Ten Trails"],
+    permits: "City of Black Diamond",
+    condo: false,
+    photo: "bath-2",
+    quote: :rebecca,
+    nearby: %w[remodeling-maple-valley-wa remodeling-covington-wa remodeling-auburn-wa],
+  },
+  "remodeling-tacoma-wa" => {
+    h1: "Tacoma remodeling, <em>from the North End to the South Sound.</em>",
+    lede: "Kitchens, bathrooms, basements, and whole-home remodels for Tacoma houses, condos, and apartments, from Proctor and the Stadium District to South Tacoma.",
+    homes_h: "Remodeling Tacoma's <em>older homes.</em>",
+    homes: ["Tacoma's North End and Stadium District are full of early-1900s homes with original plumbing, wiring, and layouts that were never designed for how people live today. We plan for what's behind the walls before demolition, so those updates are part of the scope and budget from day one.", "Tacoma also has many condos and apartments downtown and along the waterfront, where HOA approvals and building rules are handled before any work starts."],
+    hoods: ["North End", "Proctor District", "Stadium District", "Old Town", "South Tacoma", "Hilltop"],
+    permits: "City of Tacoma",
+    condo: true,
+    photo: "kitchen-3",
+    quote: :david,
+    nearby: %w[remodeling-puyallup-wa remodeling-gig-harbor-wa remodeling-spanaway-wa],
+  },
+  "remodeling-puyallup-wa" => {
+    h1: "Puyallup remodeling, <em>valley to South Hill.</em>",
+    lede: "Kitchens, bathrooms, basements, and whole-home remodels for Puyallup homes, from downtown to South Hill and Sunrise.",
+    homes_h: "Puyallup homes, <em>updated for today.</em>",
+    homes: ["Downtown Puyallup has older homes with character, while South Hill and Sunrise are mostly newer neighborhoods built over the last few decades. Older homes often need plumbing and electrical updates; newer ones are usually ready for kitchen, bath, and flooring upgrades.", "We plan every project with a written scope and budget, agreed before demolition."],
+    hoods: ["South Hill", "Downtown Puyallup", "Sunrise", "North Puyallup"],
+    permits: "City of Puyallup (or Pierce County for addresses outside city limits)",
+    condo: true,
+    photo: "bath-1",
+    quote: :rebecca,
+    nearby: %w[remodeling-tacoma-wa remodeling-bonney-lake-wa remodeling-auburn-wa],
+  },
+  "remodeling-bonney-lake-wa" => {
+    h1: "Bonney Lake remodeling, <em>near Lake Tapps.</em>",
+    lede: "Kitchens, bathrooms, basements, and whole-home remodels for Bonney Lake and Lake Tapps homes.",
+    homes_h: "Bonney Lake homes, <em>made your own.</em>",
+    homes: ["Bonney Lake is mostly newer family neighborhoods, many with builder-grade finishes that are ready for an upgrade: a kitchen with better storage, a walk-in shower, and flooring that holds up to kids and pets.", "Around Lake Tapps, decks, covered patios, and outdoor living spaces are popular additions to any interior remodel."],
+    hoods: ["Lake Tapps", "Tehaleh", "Downtown Bonney Lake"],
+    permits: "City of Bonney Lake (or Pierce County for addresses outside city limits)",
+    condo: false,
+    photo: "kitchen-2",
+    quote: :david,
+    nearby: %w[remodeling-puyallup-wa remodeling-auburn-wa remodeling-black-diamond-wa],
+  },
+  "remodeling-spanaway-wa" => {
+    h1: "Spanaway remodeling, <em>planned and permitted.</em>",
+    lede: "Kitchens, bathrooms, basements, and whole-home remodels for Spanaway, Frederickson, and Elk Plain homes.",
+    homes_h: "Remodeling homes <em>in Spanaway.</em>",
+    homes: ["Spanaway is an unincorporated community, so permits go through Pierce County rather than a city. We coordinate that process as part of preparing your project, before construction begins.", "Homes here range from older houses near Spanaway Lake to newer neighborhoods in Frederickson. Kitchen and bathroom updates, new flooring, and making homes easier to live in as families grow are the most common projects."],
+    hoods: ["Spanaway Lake", "Frederickson", "Elk Plain"],
+    permits: "Pierce County Planning and Public Works",
+    condo: false,
+    photo: "laundry",
+    quote: :rebecca,
+    nearby: %w[remodeling-tacoma-wa remodeling-puyallup-wa remodeling-olympia-wa],
+  },
+  "remodeling-gig-harbor-wa" => {
+    h1: "Gig Harbor remodeling, <em>across the Narrows.</em>",
+    lede: "Kitchens, bathrooms, basements, and whole-home remodels for Gig Harbor homes, from the waterfront to Canterwood and Fox Island.",
+    homes_h: "Gig Harbor homes, <em>views and all.</em>",
+    homes: ["Gig Harbor has waterfront homes, view properties, and newer neighborhoods on the peninsula. Kitchens that open to the view, bigger windows, and primary bathrooms that feel like a retreat are common requests here.", "Salt air and coastal weather are tough on homes, so we pay close attention to waterproofing, flashing, and finishes that hold up."],
+    hoods: ["Downtown waterfront", "Canterwood", "Fox Island", "Peninsula"],
+    permits: "City of Gig Harbor (or Pierce County for addresses outside city limits)",
+    condo: false,
+    photo: "kitchen-1",
+    quote: :david,
+    nearby: %w[remodeling-tacoma-wa remodeling-puyallup-wa remodeling-olympia-wa],
+  },
+  "remodeling-olympia-wa" => {
+    h1: "Olympia remodeling, <em>at the south end of the Sound.</em>",
+    lede: "Kitchens, bathrooms, basements, and whole-home remodels for Olympia houses and condos, from the Eastside and Westside neighborhoods to South Capitol.",
+    homes_h: "Remodeling Olympia's <em>older and newer homes.</em>",
+    homes: ["Olympia's older neighborhoods near downtown and the Capitol have many early- and mid-1900s homes with original layouts and aging systems. We plan for what's behind the walls before demolition, so those updates are part of the scope and budget from the start.", "Newer homes on the Westside and around the edges of town are usually ready for kitchen, bathroom, and flooring upgrades."],
+    hoods: ["South Capitol", "Eastside", "Westside", "Bigelow", "Downtown Olympia"],
+    permits: "City of Olympia",
+    condo: true,
+    photo: "bath-2",
+    quote: :rebecca,
+    nearby: %w[remodeling-tacoma-wa remodeling-spanaway-wa remodeling-gig-harbor-wa],
+  },
 }
 
 def head_html(title, meta, ld)
@@ -2540,11 +2813,16 @@ def city_page(area)
   HTML
 end
 
+AREA_REGIONS = ["Eastside", "Seattle &amp; North", "Snohomish County", "Snoqualmie Valley", "South King County", "Pierce &amp; Thurston"]
 def areas_hub
-  cards = AREAS.map { |a|
+  card = ->(a) {
     c = CITY_PAGES[a[:slug]]
     %(<a class="area-card" href="#{a[:slug]}.html"><span class="mono">#{c[:hoods].first(3).join(' · ')}</span><b>#{a[:name]}</b><span class="go">Remodeling in #{a[:name]} <span aria-hidden="true">→</span></span></a>)
-  }.join("\n      ")
+  }
+  cards = AREA_REGIONS.map { |r|
+    list = AREAS.select { |a| a[:region] == r }
+    %(<div class="area-region"><h2 class="mono">#{r} <span>#{list.size} #{list.size == 1 ? "city" : "cities"}</span></h2><div class="area-grid">\n          #{list.map(&card).join("\n          ")}\n        </div></div>)
+  }.join("\n        ")
   ld = LD_BUSINESS.("[" + AREAS.map { |a| %({"@type":"City","name":"#{a[:name]}, WA"}) }.join(",") + "]", "https://www.juliusremodeling.com/service-areas")
   <<~HTML
     #{head_html("Service Areas: Seattle &amp; the Eastside", "Julius Remodeling Group serves Seattle, Bellevue, Mercer Island, Kirkland, Redmond, Sammamish, Issaquah, Bothell, Renton, and Shoreline with kitchen, bathroom, basement, and whole-home remodeling.", ld)}
@@ -2557,16 +2835,14 @@ def areas_hub
     <section class="dark page-top" aria-labelledby="h1">
       <div class="wrap">
         <p class="eyebrow">Service areas</p>
-        <h1 id="h1">Remodeling across Seattle <em>&amp; the Eastside.</em></h1>
-        <p class="lede">From our office on Bellevue Way NE, we remodel kitchens, bathrooms, basements, and whole homes in these cities and the neighborhoods around them. Choose your city to learn more.</p>
+        <h1 id="h1">Remodeling from Everett <em>to Olympia.</em></h1>
+        <p class="lede">From our office on Bellevue Way NE, we remodel kitchens, bathrooms, basements, and whole homes in #{AREAS.size} cities across Seattle, the Eastside, Snohomish County, the Snoqualmie Valley, South King County, Pierce County, and Olympia. Choose your city to learn more.</p>
       </div>
     </section>
 
     <section class="sheet sec" aria-label="Cities we serve" style="padding-top:clamp(56px,6vw,96px)">
       <div class="wrap">
-        <div class="area-grid">
-          #{cards}
-        </div>
+        #{cards}
         <a class="callout" href="consultation.html">
           <span class="mono">Not on the list?</span>
           <span class="ct">We may still be able to help with your project. <em>Book a free consultation</em> and tell us where you are.</span>
@@ -2587,13 +2863,15 @@ end
 
 # Home page "Areas we serve" section (inserted before the gold band, replaced on rebuild)
 def home_areas_section
-  cards = AREAS.map { |a| %(<a class="area-card" href="#{a[:slug]}.html"><span class="mono">#{CITY_PAGES[a[:slug]][:hoods].first(2).join(' · ')}</span><b>#{a[:name]}</b><span class="go">View <span aria-hidden="true">→</span></span></a>) }.join("\n      ")
+  more = AREAS.reject { |a| a[:menu] }
+  cards = AREAS.select { |a| a[:menu] }.map { |a| %(<a class="area-card" href="#{a[:slug]}.html"><span class="mono">#{CITY_PAGES[a[:slug]][:hoods].first(2).join(' · ')}</span><b>#{a[:name]}</b><span class="go">View <span aria-hidden="true">→</span></span></a>) }.join("\n      ")
+  cards += %(\n      <a class="area-card area-more" href="service-areas.html"><span class="mono">#{more.first(4).map { |a| a[:name] }.join(' · ')} and more</span><b>+#{more.size} more cities</b><span class="go">See all service areas <span aria-hidden="true">→</span></span></a>)
   <<~HTML.chomp
     <!-- AREAS -->
     <section class="sheet sec" id="areas" aria-labelledby="areas-t">
       <div class="wrap">
         <div class="head">
-          <div><p class="eyebrow">Service areas</p><h2 id="areas-t">Proudly remodeling <em>Seattle &amp; the Eastside.</em></h2></div>
+          <div><p class="eyebrow">Service areas</p><h2 id="areas-t">Proudly remodeling <em>Seattle, the Eastside &amp; beyond.</em></h2></div>
           <p>From our Bellevue office, we serve homeowners in these cities and the neighborhoods around them. <a href="service-areas.html" style="text-decoration:underline">See all service areas</a>.</p>
         </div>
         <div class="area-grid">
@@ -3832,6 +4110,8 @@ Dir.glob(File.join(ROOT, "*.html")).sort.each do |path|
     graph << { "@type" => "BreadcrumbList", "itemListElement" => crumbs.each_with_index.map { |(n, u), i| { "@type" => "ListItem", "position" => i + 1, "name" => n, "item" => u } } }
   end
   faqs = s.scan(%r{<summary><span class="mono">\d+</span>([^<]+)<span class="pm"[^>]*></span></summary>\s*<p>(.*?)</p>\s*</details>}m)
+  # "Sound familiar?" cards are questions in customers' own words, visible on the page, so they go in the FAQ schema too.
+  faqs += s.scan(%r{<div class="fam-card" role="listitem"><p class="fam-q">“(.*?)”</p><p class="fam-a">(.*?)</p>}m)
   if faqs.any?
     graph << { "@type" => "FAQPage", "mainEntity" => faqs.map { |q, a| { "@type" => "Question", "name" => jtext(q), "acceptedAnswer" => { "@type" => "Answer", "text" => jtext(a) } } } }
   end

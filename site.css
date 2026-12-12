@@ -1619,3 +1619,15 @@ form.ef[hidden],.ef-done[hidden]{display:none}
 .fam-more .fam-q{color:var(--ivory);font-style:normal}
 .fam-more .fam-a{color:rgba(247,244,238,.78)}
 .fam-more .h-link{color:var(--gold)}
+/* service-areas page: cities grouped by region */
+.area-region{display:grid;gap:16px;margin-bottom:clamp(36px,4vw,56px)}
+.area-region h2{font:500 12.5px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--brass);padding-bottom:12px;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;gap:12px}
+.area-region h2 span{color:var(--muted)}
+.area-card.area-more{background:var(--night);color:var(--ivory);border-color:var(--night)}
+.area-card.area-more .mono{color:var(--gold)}
+.area-region .area-grid{background:none;border:0;gap:12px}
+.area-region .area-card{border:1px solid var(--rule)}
+/* home: the "+N more cities" card fills the rest of the last row (10 core cities + 1) */
+.area-grid > .area-more:nth-child(11){grid-column:span 4}
+@media (max-width:1100px){.area-grid > .area-more:nth-child(11){grid-column:span 2}}
+@media (max-width:640px){.area-grid > .area-more:nth-child(11){grid-column:span 1}}
