@@ -382,6 +382,7 @@ GOOGLE_REVIEW = "https://g.page/r/CaVWQxysmQ43EBM/review"  # "Leave us a review"
 # the footer links on every page, and llms.txt. Add new ones here: ["Name", "public profile URL"].
 PROFILES = [
   ["Thumbtack", "https://www.thumbtack.com/wa/bellevue/general-contractors/julius-remodeling-group/service/472367563713339415"],
+  ["Houzz", "https://www.houzz.com/pro/julius-remodelinggroup"],
 ]
 GOOGLE_MAPS = "https://maps.google.com/?cid=3967277286247585445"
 GEO = { "@type" => "GeoCoordinates", "latitude" => 47.6179154, "longitude" => -122.2010982 }
