@@ -1602,3 +1602,20 @@ form.ef[hidden],.ef-done[hidden]{display:none}
 .cmp.tall{max-width:min(620px,100%);margin-inline:auto}
 .proj-pairs:has(.cmp.tall:nth-child(2)){grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 .proj-gallery figure:has(img[height]){min-width:0}
+/* "Sound familiar?" on service pages: homeowners' own words and our answers */
+.fam .head{margin-bottom:clamp(28px,3vw,44px)}
+.fam-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px)}
+@media (max-width:1020px){.fam-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.fam-list{grid-template-columns:1fr}}
+.fam-card{display:flex;flex-direction:column;gap:12px;padding:26px 26px 22px;background:var(--ivory);border:1px solid var(--rule);border-top:3px solid var(--gold)}
+.fam-q{margin:0;font:italic 500 clamp(23px,2vw,28px)/1.18 var(--display);color:var(--ink)}
+.fam-a{margin:0;flex:1;color:var(--muted);font-size:15px;line-height:1.6}
+.fam-card .h-link{align-self:flex-start;font-size:14px}
+.fam .rv,.fam.rv{opacity:1!important;transform:none!important;clip-path:none!important}
+.fam .head p:not(.eyebrow){color:#3b362e}
+.fam h2{color:var(--ink)}
+.fam-a{color:#3b362e}
+.fam-more{background:var(--night);border-color:var(--night);color:var(--ivory);text-decoration:none}
+.fam-more .fam-q{color:var(--ivory);font-style:normal}
+.fam-more .fam-a{color:rgba(247,244,238,.78)}
+.fam-more .h-link{color:var(--gold)}

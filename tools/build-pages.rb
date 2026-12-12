@@ -903,11 +903,11 @@ PAGES = [
     gallery: ["kitchen-wood", "kitchen-1", "kitchen-dark", "kitchen-2", "kitchen-dark-2", "kitchen-3"],
     quote: :david,
     faq: [
-      ["Should I repaint my cabinets or replace them?", "If the cabinet boxes are solid and you like the layout, repainting with new hardware is the most budget-friendly way to transform the kitchen. If they are worn, water-damaged, or the layout does not work, replacing them with semi-custom or custom cabinets makes more sense. We will give you an honest recommendation at the consultation."],
-      ["What is the difference between semi-custom and custom cabinets?", "Semi-custom cabinets come in standard sizes with many styles, finishes, and modifications. Custom cabinets are built to your exact dimensions and design, which suits unusual spaces, full-height storage, and one-of-a-kind islands. See the comparison above."],
-      ["Do you handle the electrical and plumbing?", "Yes. Electrical and plumbing work is managed by our team under our license, including new circuits, lighting, sink and appliance hookups, and moving lines for a new layout. Permits are coordinated when required."],
-      ["Can you change my kitchen's layout?", "Yes. Layout changes are worked out during design and planning, including any plumbing and electrical moves, and permits are coordinated when required."],
-      ["Do you remodel condo kitchens?", "Yes. Kitchens inside buildings also need HOA approvals, elevator bookings, and building rules handled. #{CONDO_LINK}."],
+      ["My cabinets are old. Should I paint them or replace them?", "If the cabinet boxes are solid and you like the layout, repainting with new hardware is the most budget-friendly way to transform the kitchen. If they are worn, water-damaged, or the layout does not work, replacing them with semi-custom or custom cabinets makes more sense. We will give you an honest recommendation at the consultation."],
+      ["What's the difference between semi-custom and custom cabinets?", "Semi-custom cabinets come in standard sizes with many styles, finishes, and modifications. Custom cabinets are built to your exact dimensions and design, which suits unusual spaces, full-height storage, and one-of-a-kind islands. See the comparison above."],
+      ["Do I need to hire my own electrician and plumber?", "Yes. Electrical and plumbing work is managed by our team under our license, including new circuits, lighting, sink and appliance hookups, and moving lines for a new layout. Permits are coordinated when required."],
+      ["Can you move things around and change my kitchen's layout?", "Yes. Layout changes are worked out during design and planning, including any plumbing and electrical moves, and permits are coordinated when required."],
+      ["Can you remodel the kitchen in my condo?", "Yes. Kitchens inside buildings also need HOA approvals, elevator bookings, and building rules handled. #{CONDO_LINK}."],
     ],
   },
 
@@ -959,11 +959,11 @@ PAGES = [
     extra: BATH_EXTRA + bath_upgrades_html,
     quote: :rebecca,
     faq: [
-      ["Do you build walk-in showers?", "Yes. Walk-in showers with custom tile, niches, and glass are one of our most requested projects. You can see two of them above."],
-      ["Can you convert my tub into a shower?", "Yes. Tub-to-shower conversions include removing the tub, waterproofing the new shower area, custom tile, and glass."],
+      ["Can you turn my bathtub into a walk-in shower?", "Yes. Tub-to-shower conversions include removing the tub, waterproofing the new shower area, custom tile, and glass. Walk-in showers with custom tile, niches, and glass are one of our most requested projects."],
+      ["Do I have to redo the whole bathroom, or can I just update it?", "You can just update it. A bathroom refresh keeps the layout and the shower and replaces what you see: vanity, counter, mirror, lighting, fixtures, and paint. We'll recommend the level of work that fits your goals and budget."],
       ["Why does waterproofing matter so much?", "Water that gets behind tile causes damage you don't see until it's expensive. Waterproofing is one of our specialties, and it's done before any tile goes on."],
-      ["Can you remodel just one bathroom?", "Yes. Whether it's a single powder room or every bathroom in the house, the process is the same: organized, transparent, and carefully executed."],
-      ["Do you remodel condo bathrooms?", "Yes, including the HOA approvals, water shutoffs, and building rules that come with it. #{CONDO_LINK}."],
+      ["Can you remodel just one small bathroom or powder room?", "Yes. Whether it's a single powder room or every bathroom in the house, the process is the same: organized, transparent, and carefully executed."],
+      ["Can you remodel a bathroom in my condo?", "Yes, including the HOA approvals, water shutoffs, and building rules that come with it. #{CONDO_LINK}."],
     ],
   },
 
@@ -1003,10 +1003,10 @@ cards: [
     quote: :david,
     faq: [
       ["Do I need a permit to finish my basement?", "Finishing a basement usually requires permits, especially for framing, electrical, and plumbing. We coordinate permits as part of the project, before construction begins."],
-      ["What if my basement has moisture?", "Moisture is the first thing we look at. Any signs of water are checked and addressed before walls and flooring go in, so the finished space stays dry."],
-      ["Can you add a bedroom in the basement?", "Often, yes. A basement bedroom needs an egress window or door and has to meet other code requirements. We cut the opening, dig the window well, and install the egress window as part of the project."],
-      ["Can you move a support beam or post?", "Often, yes. A structural engineer designs the new beam or post layout, we pull the permit, and we install temporary supports while the work is done."],
-      ["Can you add a bathroom, kitchenette, or laundry downstairs?", "Yes. When there's no drain where you need one, we cut and dig through the concrete slab to run a new drain line, then patch the floor. We plan the plumbing during design so everything drains and vents properly."],
+      ["My basement gets damp. Can it still be finished?", "Moisture is the first thing we look at. Any signs of water are checked and addressed before walls and flooring go in, so the finished space stays dry."],
+      ["Can we add a bedroom in the basement?", "Often, yes. A basement bedroom needs an egress window or door and has to meet other code requirements. We cut the opening, dig the window well, and install the egress window as part of the project."],
+      ["Can you get rid of the post in the middle of my basement?", "Often, yes. A structural engineer designs the new beam or post layout, we pull the permit, and we install temporary supports while the work is done."],
+      ["Can we put a bathroom, kitchenette, or laundry in the basement?", "Yes. When there's no drain where you need one, we cut and dig through the concrete slab to run a new drain line, then patch the floor. We plan the plumbing during design so everything drains and vents properly."],
       LICENSED_FAQ,
     ],
   },
@@ -1032,9 +1032,9 @@ cards: [
     gallery: ["kitchen-open", "bath-1", "bath-2", "kitchen-wood", "floor-great", "laundry"],
     quote: :david,
     faq: [
-      ["Can we stay in the house during the remodel?", "It depends on the scope. We'll talk it through at your consultation and, where it makes sense, plan the work in phases so part of the house stays usable."],
-      ["Do you handle permits?", "Yes. We coordinate permits when required and prepare your project for construction before demolition begins."],
-      ["Do you also remodel condos?", "Yes. Full-unit condo and apartment renovations follow the same process, plus the building approvals. #{CONDO_LINK}."],
+      ["Can we keep living in the house during the remodel?", "It depends on the scope. We'll talk it through at your consultation and, where it makes sense, plan the work in phases so part of the house stays usable."],
+      ["Do I have to deal with the permits myself?", "Yes. We coordinate permits when required and prepare your project for construction before demolition begins."],
+      ["Can you remodel my whole condo?", "Yes. Full-unit condo and apartment renovations follow the same process, plus the building approvals. #{CONDO_LINK}."],
     ],
   },
 
@@ -1069,10 +1069,10 @@ cards: [
     gallery: ["floor-great", "floor-plank", "floor-bedroom", "kitchen-3", "door-barn", "door-interior"],
     quote: :rebecca,
     faq: [
-      ["Which flooring is best for kitchens and bathrooms?", "Tile and luxury vinyl plank handle water best. Hardwood works beautifully in living spaces and bedrooms. We'll recommend options room by room."],
-      ["Do you remove the old flooring?", "Yes. Removal, haul-away, and subfloor prep are part of the job, so the new floor goes down flat and solid."],
-      ["Can the same floor run through several rooms?", "Yes. Running one floor through connected rooms makes a home feel larger and more cohesive, and we plan the layout so it flows."],
-      ["Do you do flooring as a standalone project?", "Yes. Flooring can be its own project, or part of a kitchen, bathroom, basement, or whole-home remodel."],
+      ["What's the best flooring for a kitchen or bathroom?", "Tile and luxury vinyl plank handle water best. Hardwood works beautifully in living spaces and bedrooms. We'll recommend options room by room."],
+      ["Will you tear out my old flooring?", "Yes. Removal, haul-away, and subfloor prep are part of the job, so the new floor goes down flat and solid."],
+      ["Can we have the same floor in every room?", "Yes. Running one floor through connected rooms makes a home feel larger and more cohesive, and we plan the layout so it flows."],
+      ["Can I just do new floors without remodeling anything else?", "Yes. Flooring can be its own project, or part of a kitchen, bathroom, basement, or whole-home remodel."],
     ],
   },
 
@@ -1097,9 +1097,9 @@ cards: [
     gallery: ["builtin-mudroom", "laundry"],
     quote: :rebecca,
     faq: [
-      ["Can you build custom built-ins?", "Yes. Built-ins, shelving, and finish carpentry are designed with you and built to fit the space."],
-      ["Do you take on painting and trim only?", "Yes. Fine trim and paint work is one of our specialties, whether it's a single room or the whole house."],
-      ["Can you update a fireplace?", "Yes. We build new surrounds, mantels, and feature walls around existing fireplaces."],
+      ["Can you build custom shelves and built-ins?", "Yes. Built-ins, shelving, and finish carpentry are designed with you and built to fit the space."],
+      ["Can I hire you just to paint and replace the trim?", "Yes. Fine trim and paint work is one of our specialties, whether it's a single room or the whole house."],
+      ["Can you make my old fireplace look modern?", "Yes. We build new surrounds, mantels, and feature walls around existing fireplaces."],
     ],
   },
 
@@ -1124,9 +1124,9 @@ cards: [
     gallery: ["door-barn", "door-interior"],
     quote: :rebecca,
     faq: [
-      ["Do you replace just the door or the frame too?", "Either. If the frame is in good shape, we can replace the door itself. If not, we install a new pre-hung door with its own frame."],
-      ["Can you change every interior door in the house?", "Yes. Updating all interior doors and hardware to one style is one of the most noticeable upgrades you can make."],
-      ["Do you paint and trim the new doors?", "Yes. Casing, trim, and paint are included, so the door matches the rest of the room."],
+      ["Do I need a new door frame, or just a new door?", "Either. If the frame is in good shape, we can replace the door itself. If not, we install a new pre-hung door with its own frame."],
+      ["Can you replace all the doors in my house at once?", "Yes. Updating all interior doors and hardware to one style is one of the most noticeable upgrades you can make."],
+      ["Will the new doors come painted and trimmed?", "Yes. Casing, trim, and paint are included, so the door matches the rest of the room."],
       LICENSED_FAQ,
     ],
   },
@@ -1152,9 +1152,9 @@ cards: [
     gallery: [],
     quote: :david,
     faq: [
-      ["Can you make a window bigger?", "Often, yes. Enlarging an opening means reframing the wall around it, and permits are coordinated when required."],
-      ["Do you replace windows in condos?", "In many buildings, windows are shared elements that need HOA approval. We coordinate with your building before any work starts. #{CONDO_LINK}."],
-      ["Do you finish the inside after the window is in?", "Yes. Trim, drywall repair, and paint are part of the job, so the room looks finished when we leave."],
+      ["Can you make my window bigger?", "Often, yes. Enlarging an opening means reframing the wall around it, and permits are coordinated when required."],
+      ["Can I replace the windows in my condo?", "In many buildings, windows are shared elements that need HOA approval. We coordinate with your building before any work starts. #{CONDO_LINK}."],
+      ["Who fixes the wall and trim after the new window goes in?", "Yes. Trim, drywall repair, and paint are part of the job, so the room looks finished when we leave."],
       LICENSED_FAQ,
     ],
   },
@@ -1180,9 +1180,9 @@ cards: [
     gallery: ["stairs-balusters"],
     quote: :rebecca,
     faq: [
-      ["Can you replace carpeted stairs with wood?", "Yes. We remove the carpet, then install new wood treads and risers finished to match your floors."],
-      ["Can you fix a loose or wobbly railing?", "Yes. Loose railings and balusters are re-secured or replaced so the rail is solid."],
-      ["Can you update just the railing?", "Yes. Swapping out balusters and handrails is a quick way to modernize a staircase without rebuilding it."],
+      ["Can you take the carpet off my stairs and put in wood?", "Yes. We remove the carpet, then install new wood treads and risers finished to match your floors."],
+      ["My stair railing is loose. Can you fix it?", "Yes. Loose railings and balusters are re-secured or replaced so the rail is solid."],
+      ["Can I update just the railing and keep the stairs?", "Yes. Swapping out balusters and handrails is a quick way to modernize a staircase without rebuilding it."],
       LICENSED_FAQ,
     ],
   },
@@ -1208,8 +1208,8 @@ cards: [
     gallery: [],
     quote: :david,
     faq: [
-      ["Do you take on smaller concrete jobs?", "Yes. From a single step to a full patio, concrete can be its own project or part of a larger remodel."],
-      ["Should I repair or replace damaged concrete?", "It depends on how widespread the damage is. We'll look at it and give you an honest recommendation."],
+      ["Will you do a small concrete job, like one step?", "Yes. From a single step to a full patio, concrete can be its own project or part of a larger remodel."],
+      ["My concrete is cracked. Should I repair it or replace it?", "It depends on how widespread the damage is. We'll look at it and give you an honest recommendation."],
       LICENSED_FAQ,
     ],
   },
@@ -1237,7 +1237,7 @@ cards: [
     faq: [
       ["Can you match my wall texture?", "Yes. We match common textures such as smooth, orange peel, and knockdown, so the repair blends in."],
       ["I have a water stain on my ceiling. Can you fix it?", "Yes. The source of the water has to be found and fixed first. Then we replace the damaged drywall, texture it, and paint."],
-      ["Do you take small drywall jobs?", "Yes. Drywall repair can be its own job, or part of a larger project."],
+      ["Will you come out for a small drywall job?", "Yes. Drywall repair can be its own job, or part of a larger project."],
     ],
   },
   # ============================== ADU & DADU
@@ -1260,9 +1260,9 @@ cards: [
     gallery: [],
     quote: :david,
     faq: [
-      ["What is the difference between an ADU and a DADU?", "An ADU (accessory dwelling unit) is a second, self-contained home on your property. A DADU is the detached kind: a separate backyard cottage. An attached ADU is part of the main house, such as a basement unit or an addition."],
-      ["Can I build an ADU on my lot?", "In most Seattle-area cities, yes, but the rules on size, height, setbacks, and parking vary by city and by lot. We check what applies to your property before any design work starts."],
-      ["Can I convert my garage or basement instead?", "Often, yes. Converting existing space can cost less than building new, as long as it can meet code for ceiling height, egress, insulation, and utilities. We'll tell you honestly which option makes more sense."],
+      ["What's the difference between an ADU and a DADU?", "An ADU (accessory dwelling unit) is a second, self-contained home on your property. A DADU is the detached kind: a separate backyard cottage. An attached ADU is part of the main house, such as a basement unit or an addition."],
+      ["Can I build an ADU or backyard cottage on my lot?", "In most Seattle-area cities, yes, but the rules on size, height, setbacks, and parking vary by city and by lot. We check what applies to your property before any design work starts."],
+      ["Can I turn my garage or basement into an ADU instead?", "Often, yes. Converting existing space can cost less than building new, as long as it can meet code for ceiling height, egress, insulation, and utilities. We'll tell you honestly which option makes more sense."],
       LICENSED_FAQ,
     ],
   },
@@ -1290,7 +1290,7 @@ cards: [
     faq: [
       ["Can my house support a second story?", "Many can, but it depends on the existing foundation and framing. A structural engineer reviews your home first, and we tell you what reinforcement, if any, is needed before you commit."],
       ["Can we live in the house during construction?", "Sometimes, for part of the project. Because the roof comes off, most families plan to move out for at least some of the work. We'll walk you through the schedule at the start."],
-      ["Is a second story better than a ground-level addition?", %(It depends on your lot and goals. Building up keeps your yard and works on smaller lots; building out is often simpler structurally. We'll compare both for your home. See <a href="home-additions.html" style="text-decoration:underline">home additions</a>.)],
+      ["Should we build up or build out?", %(It depends on your lot and goals. Building up keeps your yard and works on smaller lots; building out is often simpler structurally. We'll compare both for your home. See <a href="home-additions.html" style="text-decoration:underline">home additions</a>.)],
       LICENSED_FAQ,
     ],
   },
@@ -1316,8 +1316,8 @@ cards: [
     gallery: ["addition-rear-framing", "addition-hip-roof", "addition-family-room"],
     quote: :david,
     faq: [
-      ["What is a bump-out?", "A bump-out is a small addition, often just a few feet deep, that extends one room, such as a kitchen or bathroom. It adds space without the scope of a full room addition."],
-      ["Will the addition match my house?", "That's the goal. We match the roofline, siding, windows, and interior finishes wherever possible, so the addition doesn't look added on."],
+      ["What's a bump-out, and how is it different from an addition?", "A bump-out is a small addition, often just a few feet deep, that extends one room, such as a kitchen or bathroom. It adds space without the scope of a full room addition."],
+      ["Will the addition look like it was always part of my house?", "That's the goal. We match the roofline, siding, windows, and interior finishes wherever possible, so the addition doesn't look added on."],
       ["Do I need a permit for an addition?", "Yes. Additions need permits and inspections. We prepare the drawings and handle the permit process for you."],
       LICENSED_FAQ,
     ],
@@ -1344,9 +1344,9 @@ cards: [
     gallery: ["newbuild-modern-finished", "newbuild-two-story-framing", "newbuild-single-story-framing"],
     quote: :david,
     faq: [
-      ["Do I need my own architect?", "Not necessarily. If you already have one, we're happy to build from their plans. If not, we can bring in a designer and engineer we work with."],
-      ["Can you tear down my existing house and rebuild?", "Yes. A teardown rebuild starts with a demolition permit and utility disconnects, then proceeds like any new home build."],
-      ["How do you keep a new build on budget?", "We price the project from complete plans, agree on the budget before work starts, and put any changes in writing before they happen."],
+      ["Do I need to hire my own architect?", "Not necessarily. If you already have one, we're happy to build from their plans. If not, we can bring in a designer and engineer we work with."],
+      ["Can you tear down my old house and build a new one?", "Yes. A teardown rebuild starts with a demolition permit and utility disconnects, then proceeds like any new home build."],
+      ["How do I keep a new build from going over budget?", "We price the project from complete plans, agree on the budget before work starts, and put any changes in writing before they happen."],
       LICENSED_FAQ,
     ],
   },
@@ -1371,8 +1371,8 @@ cards: [
     quote: :rebecca,
     faq: [
       ["Do I need a new roof or just a repair?", %(Widespread curling, cracking, or missing shingles, moss damage, and repeated leaks usually mean it's time to replace. A single leak or a few damaged shingles can often be repaired; for repairs, our sister company #{SISTER_LINK} can help.)],
-      ["Asphalt or metal roofing?", "Asphalt shingles cost less up front. Metal costs more but lasts longer and sheds rain and moss well. We'll go over the trade-offs for your home and budget."],
-      ["Do you handle permits for a roof replacement?", "Yes. Where your city requires a permit for a re-roof, we apply for it and schedule the inspections."],
+      ["Should I get an asphalt or a metal roof?", "Asphalt shingles cost less up front. Metal costs more but lasts longer and sheds rain and moss well. We'll go over the trade-offs for your home and budget."],
+      ["Do I need a permit for a new roof?", "Yes. Where your city requires a permit for a re-roof, we apply for it and schedule the inspections."],
       LICENSED_FAQ,
     ],
   },
@@ -1396,9 +1396,9 @@ cards: [
     gallery: [],
     quote: :rebecca,
     faq: [
-      ["What siding works best in the Seattle climate?", "Fiber cement is a popular choice here because it resists rot, moisture, and fire. Wood looks great but needs more upkeep. Vinyl costs least. We'll help you compare."],
-      ["Can you replace just part of the siding?", %(For small damaged sections, our sister company #{SISTER_LINK} handles siding repairs. We focus on full and large-area replacements.)],
-      ["Should I replace my windows at the same time?", %(It's a good time to. With the siding off, the flashing around new windows can be done properly. See <a href="window-replacement.html" style="text-decoration:underline">window replacement</a>.)],
+      ["What siding holds up best to Seattle rain?", "Fiber cement is a popular choice here because it resists rot, moisture, and fire. Wood looks great but needs more upkeep. Vinyl costs least. We'll help you compare."],
+      ["Can you replace just the damaged part of my siding?", %(For small damaged sections, our sister company #{SISTER_LINK} handles siding repairs. We focus on full and large-area replacements.)],
+      ["Should I replace my windows at the same time as the siding?", %(It's a good time to. With the siding off, the flashing around new windows can be done properly. See <a href="window-replacement.html" style="text-decoration:underline">window replacement</a>.)],
       LICENSED_FAQ,
     ],
   },
@@ -1422,8 +1422,8 @@ cards: [
     gallery: [],
     quote: :rebecca,
     faq: [
-      ["Composite or wood decking?", "Composite costs more up front but doesn't need staining and resists rot. Wood costs less and looks natural but needs regular maintenance in our climate."],
-      ["Can you replace the boards but keep the frame?", "Sometimes. If the framing is sound, we can replace just the decking and railings. We inspect the frame first and tell you honestly."],
+      ["Should I get a composite or a wood deck?", "Composite costs more up front but doesn't need staining and resists rot. Wood costs less and looks natural but needs regular maintenance in our climate."],
+      ["Can you replace the deck boards and keep the frame?", "Sometimes. If the framing is sound, we can replace just the decking and railings. We inspect the frame first and tell you honestly."],
       ["Do I need a permit for a deck?", "Many decks do, especially ones attached to the house or above a certain height. We check your city's rules and handle the permit."],
       LICENSED_FAQ,
     ],
@@ -1448,7 +1448,7 @@ cards: [
     gallery: [],
     quote: :david,
     faq: [
-      ["Pavers or poured concrete?", %(Pavers cost more but can be repaired one piece at a time and come in many styles. Poured concrete costs less up front; see our <a href="concrete-work.html" style="text-decoration:underline">concrete</a> page for that option.)],
+      ["Should I get pavers or a poured concrete patio?", %(Pavers cost more but can be repaired one piece at a time and come in many styles. Poured concrete costs less up front; see our <a href="concrete-work.html" style="text-decoration:underline">concrete</a> page for that option.)],
       ["Will weeds grow between the pavers?", "Polymeric sand in the joints greatly reduces weeds and keeps the pavers locked in place."],
       ["Can you add a cover over the patio?", "Yes. We can build a covered area or pergola over a patio so you can use it year-round."],
       LICENSED_FAQ,
@@ -1474,9 +1474,9 @@ cards: [
     gallery: [],
     quote: :david,
     faq: [
-      ["How soon can I drive on new concrete?", "Usually about a week for ordinary cars, and longer for heavy vehicles. We'll give you exact timing for your pour and the weather."],
-      ["Can you widen my driveway?", "Often, yes, depending on your lot and your city's rules. We check before planning the new layout."],
-      ["Concrete or pavers for a driveway?", "Concrete costs less and is simple to maintain. Pavers cost more but are easy to repair and offer more design options."],
+      ["How long until I can drive on my new driveway?", "Usually about a week for ordinary cars, and longer for heavy vehicles. We'll give you exact timing for your pour and the weather."],
+      ["Can you make my driveway wider?", "Often, yes, depending on your lot and your city's rules. We check before planning the new layout."],
+      ["Should my driveway be concrete or pavers?", "Concrete costs less and is simple to maintain. Pavers cost more but are easy to repair and offer more design options."],
       LICENSED_FAQ,
     ],
   },
@@ -1500,9 +1500,9 @@ cards: [
     gallery: [],
     quote: :rebecca,
     faq: [
-      ["Are foundation cracks always serious?", "No. Thin hairline cracks from concrete shrinking are common. Wide, growing, or uneven cracks, sticking doors, and sloping floors are worth having checked."],
-      ["Do I need a structural engineer?", "For anything beyond minor cracks, yes. The engineer designs the repair, and we build it under permit."],
-      ["What is a seismic retrofit?", "It strengthens how an older house connects to its foundation, usually by bolting the frame to the foundation and bracing the crawl space walls. It's often recommended for older homes in our area."],
+      ["I found a crack in my foundation. Is it serious?", "No. Thin hairline cracks from concrete shrinking are common. Wide, growing, or uneven cracks, sticking doors, and sloping floors are worth having checked."],
+      ["Do I need a structural engineer for foundation repair?", "For anything beyond minor cracks, yes. The engineer designs the repair, and we build it under permit."],
+      ["What's a seismic retrofit, and does my house need one?", "It strengthens how an older house connects to its foundation, usually by bolting the frame to the foundation and bracing the crawl space walls. It's often recommended for older homes in our area."],
       LICENSED_FAQ,
     ],
   },
@@ -1526,9 +1526,9 @@ cards: [
     gallery: [],
     quote: :david,
     faq: [
-      ["Can you do the yard along with a deck or patio?", %(Yes, and it's the best way to do it. Planning the <a href="decks.html" style="text-decoration:underline">deck</a> or <a href="patios-and-pavers.html" style="text-decoration:underline">patio</a> and the landscaping together avoids tearing up new work later.)],
-      ["Do you install artificial turf?", "Yes. Artificial turf is a good option for shady or heavily used areas where grass struggles."],
-      ["Do retaining walls need a permit?", "Taller walls, and walls holding back a load such as a driveway, often need a permit and engineering. We check your city's rules."],
+      ["Can you do the yard at the same time as a deck or patio?", %(Yes, and it's the best way to do it. Planning the <a href="decks.html" style="text-decoration:underline">deck</a> or <a href="patios-and-pavers.html" style="text-decoration:underline">patio</a> and the landscaping together avoids tearing up new work later.)],
+      ["Can you put in artificial turf?", "Yes. Artificial turf is a good option for shady or heavily used areas where grass struggles."],
+      ["Do I need a permit for a retaining wall?", "Taller walls, and walls holding back a load such as a driveway, often need a permit and engineering. We check your city's rules."],
       LICENSED_FAQ,
     ],
   },
@@ -1552,9 +1552,9 @@ cards: [
     gallery: [],
     quote: :rebecca,
     faq: [
-      ["How tall can my fence be?", "It depends on your city and where the fence sits on your lot; front yards usually have lower limits. We check the rules for your address."],
-      ["Do I need to know my property line?", "Yes. We build along the line you confirm, and a survey is the surest way to know where it is."],
-      ["Can you remove my old fence?", "Yes. Removing and hauling away the old fence is part of a replacement."],
+      ["How tall am I allowed to build my fence?", "It depends on your city and where the fence sits on your lot; front yards usually have lower limits. We check the rules for your address."],
+      ["Do I need to know exactly where my property line is?", "Yes. We build along the line you confirm, and a survey is the surest way to know where it is."],
+      ["Will you tear out and haul away my old fence?", "Yes. Removing and hauling away the old fence is part of a replacement."],
       LICENSED_FAQ,
     ],
   },
@@ -1578,9 +1578,9 @@ cards: [
     gallery: [],
     quote: :rebecca,
     faq: [
-      ["Who does the plumbing work?", "Licensed plumbers, working under permit as part of our team. The work is inspected before the walls are closed."],
-      ["Do you handle small plumbing repairs?", %(For leaks, clogs, and other repairs, our sister company #{SISTER_LINK} is the right call. We focus on plumbing that's part of a remodel or upgrade.)],
-      ["Should I repipe my older home?", "If your home still has galvanized steel or polybutylene pipes, repiping is often worth it, especially if you're already opening walls for a remodel."],
+      ["Are your plumbers licensed?", "Licensed plumbers, working under permit as part of our team. The work is inspected before the walls are closed."],
+      ["I have a leak or a clog. Can you fix it?", %(For leaks, clogs, and other repairs, our sister company #{SISTER_LINK} is the right call. We focus on plumbing that's part of a remodel or upgrade.)],
+      ["My house is old. Does it need new pipes?", "If your home still has galvanized steel or polybutylene pipes, repiping is often worth it, especially if you're already opening walls for a remodel."],
       LICENSED_FAQ,
     ],
   },
@@ -1604,9 +1604,9 @@ cards: [
     gallery: [],
     quote: :david,
     faq: [
-      ["Who does the electrical work?", "Licensed electricians, working under permit as part of our team. The work is inspected before the walls are closed."],
-      ["Do you handle small electrical repairs?", %(For repairs and service calls, our sister company #{SISTER_LINK} is the right call. We focus on electrical work that's part of a remodel or upgrade.)],
-      ["Do I need a panel upgrade for an EV charger?", "Not always. It depends on your panel's capacity and what else it powers. We check your panel before installing the charger and tell you what's needed."],
+      ["Are your electricians licensed?", "Licensed electricians, working under permit as part of our team. The work is inspected before the walls are closed."],
+      ["Something electrical stopped working. Can you fix it?", %(For repairs and service calls, our sister company #{SISTER_LINK} is the right call. We focus on electrical work that's part of a remodel or upgrade.)],
+      ["Do I need a new electrical panel for an EV charger?", "Not always. It depends on your panel's capacity and what else it powers. We check your panel before installing the charger and tell you what's needed."],
       LICENSED_FAQ,
     ],
   },
@@ -1630,9 +1630,9 @@ cards: [
     gallery: [],
     quote: :david,
     faq: [
-      ["Is a heat pump a good choice in Seattle?", "Usually, yes. Our mild winters suit heat pumps well, and they cool the house in summer too."],
-      ["Can I heat and cool an addition without new ducts?", "Yes. A ductless mini-split is often the simplest way to heat and cool an addition, ADU, or converted space."],
-      ["Do you repair existing HVAC systems?", %(For service and repairs, our sister company #{SISTER_LINK} can help. We focus on new systems and replacements as part of a project.)],
+      ["Is a heat pump worth it in Seattle?", "Usually, yes. Our mild winters suit heat pumps well, and they cool the house in summer too."],
+      ["Can I heat and cool a room that has no ducts?", "Yes. A ductless mini-split is often the simplest way to heat and cool an addition, ADU, or converted space."],
+      ["My furnace or heat pump stopped working. Can you fix it?", %(For service and repairs, our sister company #{SISTER_LINK} can help. We focus on new systems and replacements as part of a project.)],
       LICENSED_FAQ,
     ],
   },
@@ -1656,9 +1656,9 @@ cards: [
     gallery: [],
     quote: :rebecca,
     faq: [
-      ["How do I know if my home needs more insulation?", "Cold rooms, drafts, high heating bills, and an attic where you can see the tops of the ceiling joists are all signs."],
-      ["Can you insulate walls without opening them?", "Often, yes. Insulation can be blown into closed walls through small holes that are patched afterward."],
-      ["Are there rebates for insulation?", "Some utilities offer rebates for insulation and air sealing. Check with yours; we can provide the project details they ask for."],
+      ["How do I know if my house needs more insulation?", "Cold rooms, drafts, high heating bills, and an attic where you can see the tops of the ceiling joists are all signs."],
+      ["Can you insulate my walls without tearing them open?", "Often, yes. Insulation can be blown into closed walls through small holes that are patched afterward."],
+      ["Can I get a rebate for adding insulation?", "Some utilities offer rebates for insulation and air sealing. Check with yours; we can provide the project details they ask for."],
       LICENSED_FAQ,
     ],
   },
@@ -1677,6 +1677,247 @@ PROCESS = <<~HTML
 HTML
 
 def strip_tags(s); s.gsub(/<[^>]+>/, ""); end
+
+# ---------------------------------------------------------------- "Sound familiar?" (service pages)
+# What homeowners actually say when they call, in their own words, with our answer and a link to proof.
+# Each entry: ["What they say", "Our answer", "link (page.html, or a full https:// address)", "Link text"]
+# Never put prices here. Small repairs (leaks, clogs, service calls) go to our sister company, Julius Services.
+SERVICES_URL = "https://www.juliusservices.com/"
+FAMILIAR = {
+  "kitchen-remodeling" => [
+    ["My cabinets are falling apart. The doors sag and the drawers keep breaking.", "If the cabinet boxes are still solid, we can often refinish them and replace the hinges, drawer slides, and hardware. If they're worn out or water-damaged, new cabinets make more sense. We'll tell you honestly which one fits.", "project-kitchen-cabinet-refinish-cherry-to-white.html", "See cabinets refinished instead of replaced"],
+    ["My kitchen feels dark and dated, but the layout works fine.", "Then you may not need to start over. Lighter cabinets, new counters, a backsplash, and better lighting can change the whole room without moving a single wall.", "project-kitchen-cabinet-refinish-cherry-to-white.html", "See a dark kitchen brightened"],
+    ["There's no counter space and two people can't cook at the same time.", "Layout changes are worked out during design: an island or peninsula, a better work triangle, and cabinets planned around how you actually cook.", "project-gray-shaker-kitchen.html", "See a kitchen opened up with a peninsula"],
+    ["I want to open up the kitchen to the living room.", "We plan the wall removal, any beam or post it needs, and the plumbing and electrical moves, and we coordinate permits when they're required.", "project-dark-wood-stone-kitchen.html", "See an open kitchen and living space"],
+    ["The sink cabinet has water damage and the floor feels soft.", "A slow leak under the sink can rot the cabinet floor and the subfloor below it. The leak gets fixed first, then we replace what's damaged. For a quick plumbing repair on its own, our sister company Julius Services can help.", "consultation.html", "Have us take a look"],
+    ["I'm scared of how much a new kitchen will cost.", "Every estimate we write lists each part of the job, so you can see where the money goes and choose where to spend and where to save.", "kitchen-remodel-offer.html", "See the current kitchen offer"],
+    ["The countertops are stained, chipped, and impossible to keep clean.", "We measure, fabricate, and install new quartz or natural stone countertops with clean seams and edges.", "consultation.html", "Book a free consultation"],
+    ["I can't see what I'm doing. The kitchen lighting is terrible.", "Recessed, pendant, and under-cabinet lighting, planned with the new circuits and outlets your kitchen needs.", "consultation.html", "Ask about kitchen lighting"],
+    ["We don't have enough outlets and the breaker trips when we run two appliances.", "Kitchens need dedicated circuits for today's appliances. We add new circuits and outlets as part of the remodel, with permits when required.", "electrical.html", "See our electrical work"],
+  ],
+  "bathroom-remodeling" => [
+    ["I hate my bathroom, but I don't even know where to start.", "That's where most people start. At a free consultation we look at your bathroom together, talk about what bugs you and what you'd love, and give you a written estimate. No pressure, no commitment.", "consultation.html", "Book a free consultation"],
+    ["I want to get rid of my tub and put in a walk-in shower.", "Tub-to-shower conversions are one of our most requested projects. We take out the tub, waterproof the new shower area, and finish it with custom tile, a niche, and glass.", "project-tub-to-shower-subway-tile.html", "See a tub-to-shower conversion"],
+    ["My bathroom looks like it's stuck in the '90s.", "You may not need to tear everything out. A refresh keeps the layout and updates what you see: vanity, counter, mirror, lighting, fixtures, and paint.", "project-blue-bathroom-marble-shower.html", "See a dated bathroom transformed"],
+    ["The grout keeps cracking and I think water is getting behind the tile.", "That's worth looking at soon. Water behind tile causes damage you can't see until it's expensive. Every shower we build gets a waterproofing system before any tile goes on.", "consultation.html", "Have us take a look"],
+    ["There's mold on the ceiling and the mirror fogs up every time.", "That usually means the bathroom isn't venting moisture out. We install a properly sized exhaust fan as part of a remodel to keep moisture out of the walls and ceiling.", "consultation.html", "Book a free consultation"],
+    ["Stepping over the tub is getting harder for us.", "A walk-in shower with a low or no curb, a bench, and grab bars makes the bathroom easier and safer to use every day, and it can still look beautiful.", "project-fiberglass-tub-to-tile-surround.html", "See a tub replaced with tile"],
+    ["How much is this going to cost me?", "It depends on the size of the bathroom and how much changes. We break down the main cost drivers in our Seattle pricing guide, and your estimate lists every part of the job.", "bathroom-remodel-cost-seattle-2026.html", "Read the bathroom cost guide"],
+    ["Our only bathroom is tiny and we're always fighting over it.", "Good planning makes a small bathroom work harder: a walk-in shower instead of a tub, a vanity with real storage, niches in the shower, and better lighting.", "consultation.html", "Book a free consultation"],
+    ["The vanity is falling apart and there's nowhere to put anything.", "We install new vanities with quartz or stone counters, mirrors, and storage planned around what you actually keep in the bathroom.", "consultation.html", "Book a free consultation"],
+    ["The toilet keeps running and the faucets drip.", "New toilets, faucets, shower valves, and hardware are part of every bathroom remodel, picked out with you up front. For a quick repair on its own, our sister company Julius Services can help.", "consultation.html", "Ask about new fixtures"],
+    ["The bathroom floor feels soft near the toilet or tub.", "A soft floor often means water has been getting underneath for a while. We open it up, repair the damage, and put down tile or other water-ready flooring.", "consultation.html", "Have us take a look"],
+  ],
+  "basement-remodeling" => [
+    ["Our basement is just storage and wasted space.", "It's often the easiest way to add living space without building on. A family room, guest suite, playroom, or home gym, finished like the rest of the house.", "project-finished-basement-soffits.html", "See a basement turned into living space"],
+    ["The basement is always cold and feels damp.", "Moisture is the first thing we look at. Any signs of water are checked and addressed before walls go up, then insulation goes in so the finished space stays dry and comfortable.", "consultation.html", "Have us take a look"],
+    ["We need another bedroom, but we don't want to move.", "A basement bedroom needs an egress window or door and has to meet code. We cut the opening, dig the window well, and install the egress window as part of the project.", "project-modern-basement-floating-stairs.html", "See a finished basement"],
+    ["There's a post right in the middle of the room.", "Support posts and beams can often be moved or replaced with a longer beam. The structural work is planned and permitted before construction starts.", "consultation.html", "Ask about your basement"],
+    ["The stairs down there are steep, dark, and ugly.", "New stairs and railings change how the whole basement feels. We rebuild them to code and finish them to match the space.", "project-modern-basement-floating-stairs.html", "See new basement stairs"],
+    ["Pipes and ducts hang everywhere and the ceiling looks unfinished.", "We build soffits around ducts, pipes, and beams so the ceiling has clean, finished lines throughout.", "project-finished-basement-soffits.html", "See clean soffit lines"],
+    ["We want a bathroom downstairs, but there's no drain there.", "We cut and dig through the concrete slab to run a new drain line, then patch the floor, so the bathroom, kitchenette, or laundry can go where you want it.", "consultation.html", "Ask about a basement bathroom"],
+    ["The kids need a place to play that isn't the living room.", "A finished basement can be a playroom, game room, home gym, or office, with the lighting and wiring each one needs.", "projects.html", "See our basement projects"],
+  ],
+  "whole-home-remodeling" => [
+    ["Everything in our house is dated, and we don't know which room to do first.", "Doing it as one project means one design, one schedule, and one budget, so every room fits together and nothing gets torn up twice.", "consultation.html", "Book a free consultation"],
+    ["We bought an older house and it needs everything.", "We plan the whole house at once: the systems behind the walls first, then the kitchen, baths, floors, and finishes, with one point of contact the whole way.", "consultation.html", "Talk through your house"],
+    ["The house doesn't work for our family anymore.", "Closed-off rooms, too few bathrooms, nowhere to put things. We look at how you live and redesign the layout around it.", "projects.html", "See our projects"],
+    ["Can we even live here while you work?", "Sometimes, for parts of the project. We'll plan the order of work with you so you know which rooms are out of use and when.", "consultation.html", "Ask about your project"],
+    ["We're tired of dealing with five different contractors.", "One management team handles everything, from demolition and plumbing to electrical, mechanical, and finishes, with one point of contact from start to finish.", "consultation.html", "Book a free consultation"],
+    ["I'm worried the budget will spiral out of control.", "The budget is agreed before demolition starts, and any change is put in writing before it happens.", "consultation.html", "See how we plan budgets"],
+  ],
+  "flooring-installation" => [
+    ["Our carpet is stained, old, and smells no matter how much we clean it.", "We pull it up, prep the subfloor, and install new flooring with clean transitions to the rest of the home.", "consultation.html", "Book a free consultation"],
+    ["The floor squeaks and feels bouncy when you walk on it.", "Squeaks and soft spots usually come from the subfloor. We fix and level it during prep, before the new floor goes down.", "consultation.html", "Have us take a look"],
+    ["Every room has a different floor and it looks choppy.", "One floor running through several rooms makes a home feel bigger and calmer. We plan the layout and transitions so it flows.", "projects.html", "See our projects"],
+    ["We have kids and pets. Which floor will actually hold up?", "We'll walk you through options that handle water, scratches, and heavy traffic, and recommend what fits each room.", "consultation.html", "Ask which floor fits"],
+    ["Our hardwood is scratched and worn through in spots.", "We install new hardwood, luxury vinyl plank, or tile, laid out so the pattern runs clean through every room.", "consultation.html", "Book a free consultation"],
+    ["The floor is uneven and the old vinyl is peeling up.", "We remove the old flooring, then check, repair, and level the subfloor before the new floor goes in.", "consultation.html", "Have us take a look"],
+  ],
+  "interior-finish-carpentry" => [
+    ["We have no storage and the house always feels cluttered.", "Custom built-ins, shelving, and cabinetry fit the space exactly and give everything a place.", "consultation.html", "Book a free consultation"],
+    ["The fireplace is an ugly brick wall from another decade.", "We can update a fireplace with new surrounds, tile, stone, a mantel, or a full feature wall.", "consultation.html", "Ask about your fireplace"],
+    ["The trim and walls are scuffed, chipped, and builder-basic.", "New trim, crown molding, wainscoting, and fresh paint make a plain room look finished and custom.", "consultation.html", "Book a free consultation"],
+    ["The paint is peeling and the walls look tired.", "We prep and paint walls, ceilings, trim, and doors for a clean finish that lasts.", "consultation.html", "Book a free consultation"],
+    ["I'm sick of looking at beige walls everywhere.", "Fresh color, a paneled or textured feature wall, and new trim can give a plain room real character.", "consultation.html", "Ask about painting"],
+  ],
+  "door-replacement" => [
+    ["Our front door is drafty, sticks, and looks worn out.", "A new entry door, fitted and sealed correctly, keeps the weather out and changes the look of the whole house from the street.", "consultation.html", "Book a free consultation"],
+    ["The interior doors are hollow, cheap, and don't close right.", "We can replace every interior door in the house with solid doors, new hardware, trim, and paint.", "consultation.html", "Ask about your doors"],
+    ["The sliding patio door is hard to open and lets cold air in.", "We replace patio and sliding doors with new units that open smoothly and seal properly.", "consultation.html", "Have us take a look"],
+    ["Our front door doesn't feel secure.", "New entry doors come installed square and sealed, with new locks and hardware.", "consultation.html", "Book a free consultation"],
+    ["The doors rub, stick, or won't latch.", "New doors are hung to swing and latch smoothly, and we can replace the frame too when it's out of square.", "consultation.html", "Have us take a look"],
+  ],
+  "window-replacement" => [
+    ["Our windows are drafty and the house is cold near them.", "Old or failing windows let heat out and cold air in. New windows, installed and sealed correctly, make the rooms around them more comfortable.", "consultation.html", "Book a free consultation"],
+    ["There's condensation and fog between the glass panes.", "That usually means the seal on the glass has failed. The window won't insulate the way it should, and replacing it is usually the fix.", "consultation.html", "Have us take a look"],
+    ["The windows are painted shut or won't stay open.", "We replace them with new windows that open, close, and lock the way they should.", "consultation.html", "Ask about your windows"],
+    ["The room is too dark. I wish the window was bigger.", "We can often make a window bigger or add a new opening, and we finish the inside with trim, drywall, and paint.", "consultation.html", "Ask about a bigger window"],
+    ["The window frames are rotting.", "Rotting frames let water in. We replace the windows and finish the trim and sills, inside and out.", "consultation.html", "Have us take a look"],
+    ["It's so loud inside. We hear every car that goes by.", "Old, drafty windows let in noise as well as cold. New windows, installed and sealed correctly, make a room more comfortable.", "consultation.html", "Ask about new windows"],
+  ],
+  "stairs-and-railings" => [
+    ["The railing is loose and wobbles when you grab it.", "A wobbly railing is a safety problem. We can tighten, rebuild, or replace it so it's solid again.", "consultation.html", "Have us take a look"],
+    ["The stairs creak and the carpet on them is worn out.", "We can replace carpeted stairs with wood treads and risers, and fix the squeaks while the stairs are open.", "consultation.html", "Book a free consultation"],
+    ["Our staircase looks so dated.", "New treads, balusters, a modern railing, and fresh stain or paint can make the stairs the best-looking part of the house.", "project-modern-basement-floating-stairs.html", "See new stairs and railing"],
+    ["The steps squeak with every step.", "Squeaky steps, loose railings, and worn treads are repairs we fix and make solid.", "consultation.html", "Have us take a look"],
+    ["I'm worried someone will fall on our stairs.", "Worn treads and loose or missing railings are real safety risks. We repair or rebuild them, with railings built solid.", "consultation.html", "Book a free consultation"],
+  ],
+  "concrete-work" => [
+    ["Our walkway is cracked and someone is going to trip.", "We repair or replace cracked and uneven walkways, steps, and landings so they're safe again.", "consultation.html", "Have us take a look"],
+    ["The front steps are crumbling.", "Crumbling concrete steps can usually be rebuilt. We form, pour, and finish new steps and landings.", "consultation.html", "Book a free consultation"],
+    ["Water pools on our patio slab every time it rains.", "That's a slope or drainage problem. A new slab is graded so water runs away from the house.", "consultation.html", "Ask about your concrete"],
+    ["Our concrete steps are too steep and uneven.", "We build new concrete steps and landings, solid and to code, so they're easier and safer to use.", "consultation.html", "Book a free consultation"],
+    ["We need a slab for a shed or a hot tub.", "We form and pour patios and slabs for outdoor living, sheds, and equipment.", "consultation.html", "Ask about a slab"],
+  ],
+  "drywall-repair" => [
+    ["There's a water stain on my ceiling.", "The source of the water has to be found and fixed first. Then we replace the damaged drywall, match the texture, and paint.", "consultation.html", "Have us take a look"],
+    ["We have holes and cracks in the walls we're embarrassed by.", "We patch holes and cracks, match the existing wall texture, and paint so you can't tell where the repair was.", "consultation.html", "Book a free consultation"],
+    ["A pipe leaked and they had to cut open the wall.", "Once the leak is fixed, we close up the wall, tape, texture, and paint it to match the rest of the room.", "consultation.html", "Book a free consultation"],
+    ["The patch doesn't match. You can see exactly where it was fixed.", "We match smooth, orange peel, or knockdown texture to the existing wall, then prime and paint so the repair blends in.", "consultation.html", "Book a free consultation"],
+    ["There are cracks running from the corners of our doors and windows.", "We repair cracks, replacing drywall where needed. If cracks keep coming back or are getting wider, it's worth having the foundation checked too.", "foundation-repair.html", "See foundation repair"],
+  ],
+  "adu-dadu" => [
+    ["Our parents are getting older and we want them close.", "An ADU or backyard cottage gives family their own space, kitchen, and entry, right on your property.", "consultation.html", "Book a free consultation"],
+    ["Housing is so expensive. Could we rent out part of our property?", "An ADU can be a rental unit. We start with whether your lot qualifies, then handle the design, permits, and construction.", "consultation.html", "Ask if your lot qualifies"],
+    ["Our grown kids moved back in and we're tripping over each other.", "A garage or basement conversion, or a new backyard unit, gives everyone their own space.", "consultation.html", "Talk through your options"],
+    ["I don't even know if our city allows an ADU on our lot.", "That's the first thing we check: your lot, zoning, setbacks, and utilities. Then we plan a size and layout that fits your budget and what your city allows.", "consultation.html", "Ask if your lot qualifies"],
+    ["The permit process for an ADU sounds like a nightmare.", "We handle the drawings, engineering, and permit applications, and answer the city's review comments along the way.", "consultation.html", "Book a free consultation"],
+  ],
+  "second-story-additions" => [
+    ["We need more bedrooms, but our lot is too small to build out.", "Building up adds space without giving up your yard. We start with engineering to confirm your house can support it.", "consultation.html", "Book a free consultation"],
+    ["We love our neighborhood. We just need more room.", "A second story lets you stay where you are and get the space you need, instead of moving.", "consultation.html", "Ask about building up"],
+    ["We're worried our house can't hold a second floor.", "A structural engineer reviews the foundation and framing first, and we reinforce what's needed to the engineer's plans.", "consultation.html", "Ask about your house"],
+  ],
+  "home-additions" => [
+    ["Our kitchen is too small and there's nowhere to expand inside.", "A bump-out or addition gives the kitchen, or any room, the extra space it needs, finished to match the rest of the house.", "consultation.html", "Book a free consultation"],
+    ["We work from home and have no office.", "A small addition can add an office, bedroom, or primary suite without moving.", "consultation.html", "Ask about an addition"],
+    ["I don't want an addition that looks tacked on.", "We match the roofline, siding, windows, and interior finishes so the addition looks like it was always there.", "consultation.html", "See how we plan additions"],
+    ["We need a primary suite with its own bathroom.", "An addition can add a bedroom, bathroom, and closet, with the plumbing, electrical, heating, and insulation extended into the new space.", "consultation.html", "Book a free consultation"],
+    ["I don't know how big we're allowed to build.", "We check the size and placement against your lot's rules during design, before drawings go in for permits.", "consultation.html", "Ask about your lot"],
+  ],
+  "new-construction" => [
+    ["Our old house costs more to fix than it's worth.", "Sometimes tearing down and rebuilding makes more sense than remodeling. We'll help you compare honestly.", "consultation.html", "Book a free consultation"],
+    ["We bought a lot and don't know where to start.", "We guide the whole process: planning, permits, site work, the build, and the finishes, with one team accountable for all of it.", "consultation.html", "Talk through your build"],
+    ["We're scared a new build will go way over budget.", "We price the project from complete plans, agree on the budget before work starts, and put any changes in writing before they happen.", "consultation.html", "See how we plan a build"],
+  ],
+  "roofing" => [
+    ["My roof is leaking.", "A single leak can often be repaired, and our sister company Julius Services handles roof repairs. If the roof keeps leaking or is near the end of its life, we replace it.", SERVICES_URL, "Get a roof repair from Julius Services"],
+    ["The shingles are curling, cracking, or falling off.", "Widespread curling, cracking, or missing shingles usually mean the roof is worn out and it's time to replace it.", "consultation.html", "Have us take a look"],
+    ["There's moss all over our roof.", "Moss holds water against the roof and can damage it over time. If the roof is already damaged, a new roof with proper ventilation is the long-term fix.", "consultation.html", "Book a free consultation"],
+    ["The gutters overflow and water drips down the siding.", "We replace gutters along with the roof so water is carried away from the house.", "consultation.html", "Ask about your roof"],
+    ["Water leaks in around the chimney or skylight.", "Flashing at chimneys, skylights, walls, and valleys is where most leaks start. A new roof comes with all new flashing and waterproof underlayment.", "consultation.html", "Have us take a look"],
+    ["The attic smells musty and I think there's mold up there.", "A poorly vented attic traps moisture. We install roof vents to keep the attic dry as part of a new roof.", "consultation.html", "Ask about attic ventilation"],
+  ],
+  "siding" => [
+    ["The siding is rotting, cracked, or peeling.", "We remove the old siding, inspect what's underneath, add a new weather barrier, and install new siding with trim and paint.", "consultation.html", "Book a free consultation"],
+    ["The paint won't last on our house anymore.", "When paint keeps failing, the siding underneath is often worn out. New siding can solve it for good.", "consultation.html", "Have us take a look"],
+    ["I'm worried water is getting into the walls.", "Damaged siding can let water in. We check behind it when it comes off and repair what we find before the new siding goes on. For a small damaged section, our sister company Julius Services handles siding repairs.", "consultation.html", "Have us take a look"],
+    ["Our house looks old and tired from the street.", "New siding, with fresh trim, soffits, and fascia, changes how the whole house looks from the curb.", "consultation.html", "Book a free consultation"],
+    ["Which siding will actually hold up to Seattle rain?", "We install fiber cement, wood, or vinyl siding over a new weather barrier, and we'll walk you through which fits your house.", "consultation.html", "Ask which siding fits"],
+  ],
+  "decks" => [
+    ["Our deck is rotting and feels unsafe.", "Soft boards, loose railings, and wobbly stairs are signs it's time. We inspect the frame first and tell you honestly whether to repair or rebuild.", "consultation.html", "Have us take a look"],
+    ["The deck boards are splintering and we're tired of staining every year.", "If the frame is sound, we can replace just the decking and railings, including with composite that doesn't need staining.", "consultation.html", "Book a free consultation"],
+    ["We never use the backyard. There's nowhere to sit.", "A new deck, with stairs, railings, and an optional cover, turns the backyard into an outdoor room you'll actually use.", "consultation.html", "Book a free consultation"],
+    ["The deck stairs and railing are wobbly.", "We rebuild stairs and railings to code so they're solid again.", "consultation.html", "Have us take a look"],
+    ["It rains too much here to use a deck.", "An optional cover or pergola lets you use the deck even when it's raining.", "consultation.html", "Ask about a covered deck"],
+  ],
+  "patios-and-pavers" => [
+    ["The backyard is just mud every time it rains.", "A paver patio with a proper base and grading gives you a solid, dry place to sit and walk.", "consultation.html", "Book a free consultation"],
+    ["Our old patio is cracked and weeds grow through it.", "We remove the old patio and build a new one on a compacted base, with joints that resist weeds.", "consultation.html", "Have us take a look"],
+    ["We want somewhere to sit outside even when it's raining.", "We can add a cover over the patio so you can use it most of the year.", "consultation.html", "Ask about a covered patio"],
+    ["The pavers are sinking and uneven.", "Sinking pavers usually mean the base underneath wasn't built right. We excavate and build a compacted gravel base sized for the load before laying new pavers.", "consultation.html", "Have us take a look"],
+    ["We want the backyard to feel like an outdoor living room.", "Pavers or natural stone in the pattern you choose, with steps, borders, and clean edges to your lawn and planting beds.", "consultation.html", "Book a free consultation"],
+  ],
+  "driveways" => [
+    ["Our driveway is cracked, sunken, and full of potholes.", "We tear out the old driveway, rebuild the base and drainage, and pour or lay a new one.", "consultation.html", "Book a free consultation"],
+    ["The driveway is too narrow for two cars.", "We can often widen a driveway and connect it cleanly to the street and walkways.", "consultation.html", "Ask about widening"],
+    ["Water pools at the bottom of the driveway.", "That's a drainage and slope problem. A new driveway is built with a base and drainage that move water away.", "consultation.html", "Have us take a look"],
+    ["Our driveway makes the whole house look bad.", "A new concrete or paver driveway, with clean connections to the street, garage, and walkways, makes a big difference from the curb.", "consultation.html", "Book a free consultation"],
+    ["Tree roots are lifting and cracking the driveway.", "We break out and haul away the damaged driveway and build a new one on a fresh compacted base.", "consultation.html", "Have us take a look"],
+  ],
+  "foundation-repair" => [
+    ["There's a crack in my foundation and I'm worried.", "Thin hairline cracks from concrete shrinking are common. Wide, growing, or uneven cracks are worth having checked.", "consultation.html", "Have us take a look"],
+    ["The doors are sticking and the floors are starting to slope.", "Those can be signs the foundation has moved. We assess it, bring in a structural engineer when needed, and repair and reinforce it.", "consultation.html", "Book an assessment"],
+    ["Water gets into our crawl space or basement.", "Drainage and waterproofing work keeps water away from the foundation.", "consultation.html", "Ask about drainage"],
+    ["I'm worried about what happens to our house in an earthquake.", "A seismic retrofit strengthens how the house is tied to its foundation, so it is better prepared for an earthquake.", "consultation.html", "Ask about a seismic retrofit"],
+    ["There's a gap between the wall and the floor or ceiling.", "Gaps and sloping floors can be signs of settlement. We inspect it and bring in a structural engineer when the problem calls for it.", "consultation.html", "Book an assessment"],
+    ["Our house is old and sits on a crawl space. Is that okay?", "Many older homes do. We check for cracks, settlement, and moisture, and recommend what's needed, from drainage to a seismic retrofit.", "consultation.html", "Have us take a look"],
+  ],
+  "landscaping" => [
+    ["Our yard floods and water runs toward the house.", "We regrade the yard and add drainage so water moves away from the house.", "consultation.html", "Have us take a look"],
+    ["The hill in our backyard is sliding and we can't use it.", "A retaining wall holds back the slope and can turn it into flat, usable yard.", "consultation.html", "Ask about a retaining wall"],
+    ["Our yard looks tired and overgrown.", "New planting, lawn, irrigation, and lighting, planned together, can make the yard something you're proud of.", "consultation.html", "Book a free consultation"],
+    ["Our lawn is patchy and full of weeds.", "We install new sod, artificial turf, or planting beds with plants that suit our climate.", "consultation.html", "Book a free consultation"],
+    ["The backyard is pitch black at night.", "Low-voltage lighting for paths and patios makes the yard safer and nicer to use after dark.", "consultation.html", "Ask about yard lighting"],
+  ],
+  "fencing" => [
+    ["Our fence is leaning, rotting, and falling down.", "We remove the old fence and set new posts, rails, and panels that stay straight.", "consultation.html", "Book a free consultation"],
+    ["We need privacy from the neighbors.", "We'll help you choose a fence height and style that gives you privacy and stays within local rules.", "consultation.html", "Ask about your fence"],
+    ["The dog keeps getting out.", "A new fence and gates with solid hardware keep pets and kids safely inside.", "consultation.html", "Book a free consultation"],
+    ["Our yard is on a slope and the old fence looks crooked.", "We set posts in concrete and build rails straight and level, even on slopes.", "consultation.html", "Book a free consultation"],
+    ["The gate sags and won't latch.", "We build walk and drive gates with sturdy hinges, latches, and locks.", "consultation.html", "Ask about a new gate"],
+  ],
+  "plumbing" => [
+    ["I have a leak.", "For leaks, clogs, and other quick repairs, our sister company Julius Services is the right call. We handle plumbing that's part of a remodel or upgrade.", SERVICES_URL, "Get a repair from Julius Services"],
+    ["Our water pressure is terrible and the water comes out rusty.", "In older homes, worn-out pipes are often the cause. Repiping the house replaces them all at once.", "consultation.html", "Ask about repiping"],
+    ["We run out of hot water every morning.", "We replace water heaters with new ones sized to keep up with your family.", "consultation.html", "Ask about water heaters"],
+    ["I want to move the sink or the shower to a different spot.", "Moving fixtures is part of many remodels. Our licensed plumbers do the work under permit.", "consultation.html", "Book a free consultation"],
+    ["Our house still has old galvanized pipes.", "Old galvanized pipes are a common cause of low pressure and rusty water. Whole-house repiping replaces them with new supply lines throughout.", "consultation.html", "Ask about repiping"],
+    ["We want a gas range or a gas fireplace.", "We run new gas lines for ranges, fireplaces, and heaters as part of a remodel or upgrade.", "consultation.html", "Book a free consultation"],
+  ],
+  "electrical" => [
+    ["The breakers keep tripping.", "If it happens all the time, your home may need more circuits or a panel upgrade. For a one-time repair or service call, our sister company Julius Services is the right call.", "consultation.html", "Ask about a panel upgrade"],
+    ["We want an EV charger in the garage.", "An EV charger often needs a new circuit and sometimes a panel upgrade. We plan and install both.", "consultation.html", "Ask about an EV charger"],
+    ["The house is too dark. There's barely any lighting.", "Recessed lights, pendants, and under-cabinet lighting can make every room brighter and nicer to be in.", "consultation.html", "Book a free consultation"],
+    ["Our house is old and I'm nervous about the wiring.", "Older wiring can be replaced as part of a remodel, done by licensed electricians under permit.", "consultation.html", "Have us take a look"],
+    ["Our house has old knob-and-tube wiring.", "We replace old or unsafe wiring, such as knob-and-tube, while the walls are open during a remodel.", "consultation.html", "Have us take a look"],
+    ["We want a heat pump, but I'm not sure our panel can handle it.", "New appliances, heat pumps, and EV chargers often need a larger panel or a service upgrade. We plan and install it.", "consultation.html", "Ask about a panel upgrade"],
+  ],
+  "hvac" => [
+    ["Some rooms are freezing and others are way too hot.", "Uneven temperatures often come from ductwork or an undersized system. A heat pump or ductless mini-split can fix problem rooms.", "consultation.html", "Book a free consultation"],
+    ["We have no air conditioning and summers are getting hotter.", "A heat pump heats in winter and cools in summer, which makes it a strong choice for Seattle homes.", "consultation.html", "Ask about heat pumps"],
+    ["Our furnace is old and our heating bills keep going up.", "We replace old furnaces and systems with efficient new ones. For repairs on your current system, our sister company Julius Services can help.", "consultation.html", "Ask about a replacement"],
+    ["The addition or bonus room never gets warm.", "A ductless mini-split can heat and cool a room without adding new ducts.", "consultation.html", "Ask about mini-splits"],
+    ["The air in the house feels stuffy and damp.", "Bathroom and kitchen exhaust, plus fresh-air ventilation, help control moisture and keep the air fresher.", "consultation.html", "Ask about ventilation"],
+    ["Our new ADU or addition needs heat.", "Ductless mini-splits heat and cool additions, ADUs, and rooms without ducts.", "consultation.html", "Book a free consultation"],
+  ],
+  "insulation" => [
+    ["My house is cold, even with the heat on.", "Cold rooms and drafts are classic signs of missing or thin insulation. We insulate attics, walls, and crawl spaces and seal the gaps where air leaks in.", "consultation.html", "Book a free consultation"],
+    ["Our heating bills are way too high.", "A lot of heat escapes through the attic and walls. Better insulation and air sealing help keep that heat inside.", "consultation.html", "Have us take a look"],
+    ["The floors are freezing.", "Cold floors often mean the crawl space or basement below isn't insulated. We insulate it so the floors above stay warmer.", "consultation.html", "Ask about crawl space insulation"],
+    ["I don't want you tearing open my walls.", "Often we don't have to. Insulation can be blown into closed walls through small holes that are patched afterward.", "consultation.html", "Ask how it works"],
+    ["Upstairs is way too hot in the summer.", "An under-insulated attic lets heat pour into the rooms below. Bringing it up to current levels keeps the house more comfortable year-round.", "consultation.html", "Have us take a look"],
+    ["I can feel drafts around the outlets and light fixtures.", "Air sealing closes the gaps around lights, pipes, and the attic hatch, where heated air escapes.", "consultation.html", "Ask about air sealing"],
+  ],
+}
+
+# "Sound familiar?" section: renders FAMILIAR[slug] on a service page.
+def familiar_html(items, short = nil)
+  return "" unless items
+  cards = items.map { |(q, a, href, txt)|
+    ext = href.to_s.start_with?("http") ? %( target="_blank" rel="noopener") : ""
+    %(<div class="fam-card" role="listitem"><p class="fam-q">“#{q}”</p><p class="fam-a">#{a}</p>#{href ? %(<a href="#{href}" class="h-link"#{ext}>#{txt} <span aria-hidden="true">#{ext.empty? ? "→" : "↗"}</span></a>) : ""}</div>)
+  }.join("\n          ")
+  # Fill a short last row (5, 8, 11 cards) with an invitation to describe anything else.
+  cards += %(\n          <a class="fam-card fam-more" role="listitem" href="consultation.html"><p class="fam-q">Something else bugging you about your home?</p><p class="fam-a">Tell us what's going on. We'll come out, take a look, and tell you honestly what we'd do about it.</p><span class="h-link">Book a free consultation <span aria-hidden="true">→</span></span></a>) if items.size % 3 == 2
+  <<~HTML
+    <!-- SOUND FAMILIAR -->
+    <section class="sheet sec fam" aria-labelledby="fam-t">
+      <div class="wrap">
+        <div class="head">
+          <div><p class="eyebrow">Sound familiar?</p><h2 id="fam-t">What we hear <em>every week.</em></h2></div>
+          <p>Most calls don't start with a service name. They start with a problem: something is leaking, breaking, cold, or just not working for you anymore. Here's what we hear most, and how we help.</p>
+        </div>
+        <div class="fam-list" role="list">
+          #{cards}
+        </div>
+      </div>
+    </section>
+
+  HTML
+end
 
 def options_html(o)
   return "" unless o
@@ -1850,7 +2091,7 @@ def page(pg)
       <div role="listitem"><span class="n"><i>vision</i></span><p>One coordinated team building to one clear design.</p></div>
     </div>
 
-    <!-- INCLUDED -->
+    #{familiar_html(FAMILIAR[pg[:slug]], pg[:short])}<!-- INCLUDED -->
     <section class="dark sec" aria-labelledby="incl-t">
       <div class="wrap">
         <div class="head">
